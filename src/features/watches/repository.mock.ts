@@ -1,14 +1,31 @@
 import { z } from 'zod';
 
-import { findOrThrow, simulate } from '@/mocks';
+import { buildFirstPosition, buildLinkedWatch, findOrThrow, nextMockId, simulate } from '@/mocks';
 import { AppError } from '@/shared/lib/errors';
+import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { WatchesRepository } from './repository';
 import { applySettingsPatch } from './rules';
-import { watchCommandSchema, watchSchema, watchSettingsPatchSchema } from './schemas';
+import {
+  linkWatchInputSchema,
+  newWatchSchema,
+  watchCommandSchema,
+  watchLinkSchema,
+  watchSchema,
+  watchSettingsPatchSchema,
+} from './schemas';
+import type { WatchLink } from './types';
 
-/** Simulated implementation: reads the active scenario's dataset. Outputs are validated (and copied) by Zod. */
+/** Seconds between the pairing request and the watch's first position (simulated). */
+const FIRST_POSITION_DELAY_S = 10;
+
+/**
+ * Simulated implementation: reads the active scenario's dataset. Outputs are validated (and copied) by Zod.
+ * Pairing: any 15-digit code works, except codes starting with 0 (unknown watch).
+ */
 export function createMockWatchesRepository(): WatchesRepository {
+  const pendingLinks = new Map<string, WatchLink>();
+
   return {
     getWatches: () => simulate((db) => z.array(watchSchema).parse(db.watches)),
 
@@ -32,6 +49,37 @@ export function createMockWatchesRepository(): WatchesRepository {
           throw new AppError('unsupported', 'Remote photo not supported');
         }
         return { acceptedAt: new Date().toISOString() };
+      }),
+
+    linkWatch: (registrationCode) =>
+      simulate(() => {
+        const { registrationCode: code } = linkWatchInputSchema.parse({ registrationCode });
+        if (code.startsWith('0')) throw new AppError('not_found', 'Unknown registration code');
+        const link = watchLinkSchema.parse({
+          linkId: nextMockId('link'),
+          firstPositionAt: new Date(Date.now() - FIRST_POSITION_DELAY_S * 1000).toISOString(),
+        });
+        pendingLinks.set(link.linkId, link);
+        return link;
+      }),
+
+    createWatch: (input) =>
+      simulate((db) => {
+        const data = newWatchSchema.parse(input);
+        const link = pendingLinks.get(data.linkId);
+        if (!link) throw new AppError('not_found', 'Unknown link');
+        pendingLinks.delete(data.linkId);
+        const watch = buildLinkedWatch({
+          id: nextMockId('watch'),
+          childName: data.childName,
+          operator: data.operator,
+          // The full number is never stored: only its masked form.
+          simPhoneMasked: maskCameroonPhone(data.simPhone),
+          now: new Date(),
+        });
+        db.watches = [...db.watches, watch];
+        db.lastPositions = [...db.lastPositions, buildFirstPosition(watch.id, new Date(link.firstPositionAt))];
+        return watchSchema.parse(watch);
       }),
   };
 }

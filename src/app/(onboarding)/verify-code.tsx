@@ -1,10 +1,19 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { VerifyCodeStep } from '@/features/auth';
 
-// Placeholder until step 4.3.
+function backToSignUp() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/sign-up');
+}
+
 export default function VerifyCodeScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.verifyCode')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  return (
+    <VerifyCodeStep
+      onBack={backToSignUp}
+      onEditPhone={backToSignUp}
+      // Replace: account creation cannot be reopened once the number is verified.
+      onVerified={() => router.replace('/prepare-watch')}
+    />
+  );
 }

@@ -58,6 +58,9 @@ export const verifyCodeSchema = z.object({
   code: z.string().regex(/^\d{6}$/, 'validation.codeIncomplete'),
 });
 
+/** Verify-code form: the phone comes from the pending verification. */
+export const codeFormSchema = verifyCodeSchema.pick({ code: true });
+
 /** Returned when an SMS code was sent. */
 export const codeChallengeSchema = z.object({
   phoneMasked: maskedPhoneSchema,

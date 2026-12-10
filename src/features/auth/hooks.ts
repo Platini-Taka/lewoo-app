@@ -6,7 +6,7 @@ import { useWatches } from '@/features/watches';
 
 import { authRepository } from './repository';
 import { resolveRedirect } from './routing';
-import { useSessionStore } from './sessionStore';
+import { ONBOARDING_STEPS, useSessionStore, type OnboardingStep } from './sessionStore';
 import type { AuthResult, AuthStatus, SignInInput, SignUpInput } from './types';
 
 export const authKeys = {
@@ -103,6 +103,11 @@ export function useVerifyCode() {
 /** Step 2: back to step 1 to change the number. */
 export function useEditPhone(): () => void {
   return useSessionStore((state) => state.editPhone);
+}
+
+/** "Step X of 5" for an onboarding screen. */
+export function useOnboardingProgress(step: OnboardingStep): { step: number; totalSteps: number } {
+  return { step: ONBOARDING_STEPS.indexOf(step) + 1, totalSteps: ONBOARDING_STEPS.length };
 }
 
 /** Steps 3 to 5 progress. */

@@ -1,10 +1,23 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { useAuthState, useOnboardingProgress, useWatchSetup } from '@/features/auth';
+import { ChildProfileStep } from '@/features/watches';
 
-// Placeholder until step 4.3.
 export default function ChildProfileScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.childProfile')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  const progress = useOnboardingProgress('child-profile');
+  const { draft } = useAuthState();
+  const { onboardingCompleted } = useWatchSetup();
+
+  return (
+    <ChildProfileStep
+      {...progress}
+      linkId={draft.linkId}
+      operator={draft.operator}
+      firstPositionAt={draft.firstPositionAt}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/link-watch'))}
+      onLinkWatch={() => router.replace('/link-watch')}
+      // The root layout then opens the map on the new child.
+      onCreated={onboardingCompleted}
+    />
+  );
 }

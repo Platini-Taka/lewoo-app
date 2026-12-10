@@ -109,6 +109,6 @@ Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'ic�
 
 - `npx tsc --noEmit` sans erreur.
 - `npx expo lint` sans erreur.
-- `npm test` (Jest + jest-expo) sans échec. Les tests de dépôt utilisent `setMockScenario()` de `mocks/testing.ts`.
+- `npm test` (Jest + jest-expo) sans échec. Les tests de dépôt utilisent `setMockScenario()` de `mocks/testing.ts`. Les tests de composants utilisent `renderWithProviders()` de `src/test/` (i18n en français, React Query sans relance ni minuteurs), et `await fireEvent…` (Testing Library 14).
 - L'application démarre avec `npx expo start`.
 - Résumer ce qui a été fait, ce qui reste, et toute décision prise à la place de l'utilisateur.

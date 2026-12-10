@@ -19,7 +19,8 @@
     },
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
-    "or": "ou"
+    "or": "ou",
+    "stepOf": "Étape {{current}} sur {{total}}"
   },
   "states": {
     "errorTitle": "Impossible de charger les données",
@@ -174,7 +175,10 @@
     "nameTooLong": "40 caractères maximum.",
     "termsRequired": "Acceptez les conditions pour continuer.",
     "codeIncomplete": "Entrez les 6 chiffres du code.",
-    "invalid": "Valeur invalide."
+    "invalid": "Valeur invalide.",
+    "regCodeInvalid": "Le code compte 15 chiffres.",
+    "childNameTooLong": "20 caractères maximum.",
+    "relationRequired": "Choisissez votre lien avec l'enfant."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -212,5 +216,102 @@
     "socialUnavailable": "Bientôt disponible.",
     "noAccount": "Pas encore de compte ?",
     "createAccount": "Créer un compte"
+  },
+  "signUp": {
+    "title": "Créer votre compte",
+    "subtitle": "Vous serez l'administrateur des montres que vous liez.",
+    "name": "Nom complet",
+    "namePlaceholder": "Ex. : Aïcha Ngono",
+    "phone": "Numéro de téléphone",
+    "phoneHelper": "Pour le code de vérification et les alertes SOS par SMS.",
+    "email": "E-mail (facultatif)",
+    "emailPlaceholder": "nom@exemple.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "8 caractères minimum",
+    "strength": {
+      "label": "Sécurité du mot de passe : {{level}}",
+      "weak": "faible",
+      "medium": "moyenne",
+      "strong": "forte"
+    },
+    "termsBefore": "J'accepte les ",
+    "terms": "conditions d'utilisation",
+    "termsAnd": " et la ",
+    "privacy": "politique de confidentialité",
+    "termsAfter": ", qui protège les données de mon enfant.",
+    "termsA11y": "J'accepte les conditions d'utilisation et la politique de confidentialité, qui protège les données de mon enfant.",
+    "submit": "Recevoir le code par SMS"
+  },
+  "verifyCode": {
+    "title": "Vérifiez votre numéro",
+    "subtitle": "Saisissez le code à {{length}} chiffres envoyé par SMS au {{phone}}.",
+    "codeLabel": "Code à {{length}} chiffres",
+    "resendIn": "Vous n'avez rien reçu ? Nouveau code dans {{time}}",
+    "resend": "Renvoyer le code",
+    "resent": "Nouveau code envoyé.",
+    "editPhone": "Modifier le numéro",
+    "submit": "Vérifier",
+    "devHint": "Simulation (développement uniquement) : le code valide est 123456."
+  },
+  "prepareWatch": {
+    "title": "Préparez la montre",
+    "subtitle": "Cochez chaque point avant de lier la montre.",
+    "operator": "Opérateur de la carte SIM",
+    "operators": {
+      "orange": "Orange",
+      "mtn": "MTN",
+      "camtel": "Camtel"
+    },
+    "apn": "Les réglages internet (APN) seront envoyés à la montre automatiquement.",
+    "checklist": {
+      "sim": {
+        "title": "Carte SIM insérée",
+        "description": "Montre éteinte pendant l'insertion, puce vers le haut."
+      },
+      "data": {
+        "title": "Forfait internet actif",
+        "description": "Au moins 100 Mo par mois, à confirmer selon l'usage."
+      },
+      "callerId": {
+        "title": "Présentation du numéro activée",
+        "description": "Nécessaire pour que la montre reconnaisse les appels."
+      },
+      "power": {
+        "title": "Montre allumée et chargée",
+        "description": "Au moins 30 % de batterie pour la première connexion."
+      }
+    },
+    "submit": "Tout est prêt",
+    "remaining_one": "Encore {{count}} point à valider.",
+    "remaining_other": "Encore {{count}} points à valider."
+  },
+  "linkWatch": {
+    "title": "Liez la montre",
+    "subtitle": "Scannez le QR code affiché sur la montre (Réglages › Code QR) ou au dos de sa boîte.",
+    "scanHint": "Placez le code dans le cadre",
+    "scanA11y": "Cadre de scan du QR code. Le scan par la caméra arrivera dans une prochaine version : saisissez le code d'enregistrement.",
+    "regCode": "Code d'enregistrement",
+    "regCodePlaceholder": "15 chiffres",
+    "regCodeHelper": "Inscrit sur l'étiquette de la montre (REG CODE).",
+    "submit": "Lier la montre"
+  },
+  "childProfile": {
+    "connected": "Montre connectée · première position reçue il y a {{seconds}} s",
+    "connectedNoTime": "Montre connectée",
+    "title": "Qui porte la montre ?",
+    "photo": "Photo",
+    "photoHelper": "Une photo aide à reconnaître l'enfant sur la carte. Facultatif.",
+    "photoA11y": "Photo de l'enfant : bientôt disponible.",
+    "childName": "Prénom de l'enfant",
+    "childNamePlaceholder": "Ex. : Nathan",
+    "sim": "Numéro de la carte SIM de la montre",
+    "relation": "Vous êtes",
+    "relations": {
+      "mother": "Maman",
+      "father": "Papa",
+      "guardian": "Tuteur"
+    },
+    "submit": "Terminer",
+    "missingLink": "Liez d'abord la montre pour créer le profil de l'enfant."
   }
 }

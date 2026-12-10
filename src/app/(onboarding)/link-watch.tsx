@@ -1,10 +1,21 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { useOnboardingProgress, useWatchSetup } from '@/features/auth';
+import { LinkWatchStep } from '@/features/watches';
 
-// Placeholder until step 4.3.
 export default function LinkWatchScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.linkWatch')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  const progress = useOnboardingProgress('link-watch');
+  const { watchLinked } = useWatchSetup();
+
+  return (
+    <LinkWatchStep
+      {...progress}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/prepare-watch'))}
+      onLinked={(link) => {
+        watchLinked(link.linkId, link.firstPositionAt);
+        router.push('/child-profile');
+      }}
+      onUnknownWatch={() => router.push('/watch/link-error')}
+    />
+  );
 }

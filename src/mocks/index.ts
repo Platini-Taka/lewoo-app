@@ -4,3 +4,4 @@ export { nextMockId } from './ids';
 export { findOrThrow, getMockDb, resetMockDb, setMockLatency, simulate } from './runtime';
 export { buildScenario } from './scenarios';
 export type { MockDb } from './types';
+export { buildFirstPosition, buildLinkedWatch } from './linking';

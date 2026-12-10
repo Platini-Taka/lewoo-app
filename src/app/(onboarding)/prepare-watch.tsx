@@ -1,10 +1,23 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { useAuthState, useOnboardingProgress, useWatchSetup } from '@/features/auth';
+import { PrepareWatchStep } from '@/features/watches';
 
-// Placeholder until step 4.3.
 export default function PrepareWatchScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.prepareWatch')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  const progress = useOnboardingProgress('prepare-watch');
+  const { draft } = useAuthState();
+  const { watchPrepared } = useWatchSetup();
+
+  return (
+    <PrepareWatchStep
+      {...progress}
+      initialOperator={draft.operator}
+      // First step after the account exists: back only if a screen of this flow is below.
+      onBack={router.canGoBack() ? () => router.back() : undefined}
+      onReady={(operator) => {
+        watchPrepared(operator);
+        router.push('/link-watch');
+      }}
+    />
+  );
 }

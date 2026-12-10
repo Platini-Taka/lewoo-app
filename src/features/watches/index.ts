@@ -1,4 +1,8 @@
+export { ChildProfileStep, LinkWatchStep, PrepareWatchStep } from './components';
+export type { ChildProfileStepProps, LinkWatchStepProps, PrepareWatchStepProps } from './components';
 export {
+  useCreateWatch,
+  useLinkWatch,
   useSelectWatch,
   useSelectedWatch,
   useUpdateWatchSettings,
@@ -8,6 +12,12 @@ export {
 } from './hooks';
 export type {
   Alarm,
+  ChildProfileFormInput,
+  GuardianRelation,
+  LinkWatchFormInput,
+  MobileOperator,
+  NewWatch,
+  WatchLink,
   LocationInterval,
   Watch,
   WatchCapabilities,

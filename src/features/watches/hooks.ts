@@ -3,7 +3,7 @@ import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/reac
 import { useAppStore } from '@/store';
 
 import { watchesRepository } from './repository';
-import type { Watch, WatchCommand, WatchSettingsPatch } from './types';
+import type { NewWatch, Watch, WatchCommand, WatchSettingsPatch } from './types';
 
 export const watchKeys = {
   all: ['watches'] as const,
@@ -67,5 +67,26 @@ export function useWatchCommand() {
   return useMutation({
     mutationFn: ({ watchId, command }: { watchId: string; command: WatchCommand }) =>
       watchesRepository.sendCommand(watchId, command),
+  });
+}
+
+/** Step 4: pairs a watch from its registration code. */
+export function useLinkWatch() {
+  return useMutation({ mutationFn: (registrationCode: string) => watchesRepository.linkWatch(registrationCode) });
+}
+
+/** Step 5: creates the child profile; the new watch becomes the selected one. */
+export function useCreateWatch() {
+  const queryClient = useQueryClient();
+  const selectWatch = useAppStore((state) => state.selectWatch);
+  return useMutation({
+    mutationFn: (input: NewWatch) => watchesRepository.createWatch(input),
+    onSuccess: (watch) => {
+      queryClient.setQueryData<Watch[]>(watchKeys.list(), (list) => [...(list ?? []), watch]);
+      queryClient.setQueryData(watchKeys.detail(watch.id), watch);
+      selectWatch(watch.id);
+      // Position, contacts…: reload what depends on the watch list.
+      void queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] !== watchKeys.all[0] });
+    },
   });
 }

@@ -19,7 +19,8 @@
     },
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "or": "or"
+    "or": "or",
+    "stepOf": "Step {{current}} of {{total}}"
   },
   "states": {
     "errorTitle": "Couldn't load the data",
@@ -174,7 +175,10 @@
     "nameTooLong": "40 characters maximum.",
     "termsRequired": "Accept the terms to continue.",
     "codeIncomplete": "Enter the 6 digits of the code.",
-    "invalid": "Invalid value."
+    "invalid": "Invalid value.",
+    "regCodeInvalid": "The code has 15 digits.",
+    "childNameTooLong": "20 characters maximum.",
+    "relationRequired": "Choose your relationship to the child."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -212,5 +216,102 @@
     "socialUnavailable": "Coming soon.",
     "noAccount": "No account yet?",
     "createAccount": "Create an account"
+  },
+  "signUp": {
+    "title": "Create your account",
+    "subtitle": "You will be the administrator of the watches you link.",
+    "name": "Full name",
+    "namePlaceholder": "E.g. Aïcha Ngono",
+    "phone": "Phone number",
+    "phoneHelper": "For the verification code and SOS alerts by SMS.",
+    "email": "E-mail (optional)",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "strength": {
+      "label": "Password strength: {{level}}",
+      "weak": "weak",
+      "medium": "medium",
+      "strong": "strong"
+    },
+    "termsBefore": "I accept the ",
+    "terms": "terms of use",
+    "termsAnd": " and the ",
+    "privacy": "privacy policy",
+    "termsAfter": ", which protects my child's data.",
+    "termsA11y": "I accept the terms of use and the privacy policy, which protects my child's data.",
+    "submit": "Get the code by SMS"
+  },
+  "verifyCode": {
+    "title": "Verify your number",
+    "subtitle": "Enter the {{length}}-digit code sent by SMS to {{phone}}.",
+    "codeLabel": "{{length}}-digit code",
+    "resendIn": "Nothing received? New code in {{time}}",
+    "resend": "Resend the code",
+    "resent": "New code sent.",
+    "editPhone": "Change the number",
+    "submit": "Verify",
+    "devHint": "Simulation (development only): the valid code is 123456."
+  },
+  "prepareWatch": {
+    "title": "Prepare the watch",
+    "subtitle": "Tick each item before linking the watch.",
+    "operator": "SIM card operator",
+    "operators": {
+      "orange": "Orange",
+      "mtn": "MTN",
+      "camtel": "Camtel"
+    },
+    "apn": "Internet settings (APN) will be sent to the watch automatically.",
+    "checklist": {
+      "sim": {
+        "title": "SIM card inserted",
+        "description": "Watch off while inserting, chip facing up."
+      },
+      "data": {
+        "title": "Data plan active",
+        "description": "At least 100 MB per month, depending on use."
+      },
+      "callerId": {
+        "title": "Caller ID enabled",
+        "description": "Needed for the watch to recognise calls."
+      },
+      "power": {
+        "title": "Watch on and charged",
+        "description": "At least 30% battery for the first connection."
+      }
+    },
+    "submit": "All set",
+    "remaining_one": "{{count}} more item to tick.",
+    "remaining_other": "{{count}} more items to tick."
+  },
+  "linkWatch": {
+    "title": "Link the watch",
+    "subtitle": "Scan the QR code shown on the watch (Settings › QR code) or on the back of its box.",
+    "scanHint": "Place the code inside the frame",
+    "scanA11y": "QR code scan frame. Camera scanning will come in a later version: enter the registration code.",
+    "regCode": "Registration code",
+    "regCodePlaceholder": "15 digits",
+    "regCodeHelper": "Printed on the watch label (REG CODE).",
+    "submit": "Link the watch"
+  },
+  "childProfile": {
+    "connected": "Watch connected · first position received {{seconds}} s ago",
+    "connectedNoTime": "Watch connected",
+    "title": "Who wears the watch?",
+    "photo": "Photo",
+    "photoHelper": "A photo helps recognise the child on the map. Optional.",
+    "photoA11y": "Child photo: coming soon.",
+    "childName": "Child's first name",
+    "childNamePlaceholder": "E.g. Nathan",
+    "sim": "Watch SIM card number",
+    "relation": "You are",
+    "relations": {
+      "mother": "Mum",
+      "father": "Dad",
+      "guardian": "Guardian"
+    },
+    "submit": "Finish",
+    "missingLink": "Link the watch first to create the child profile."
   }
 }

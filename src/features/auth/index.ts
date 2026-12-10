@@ -1,10 +1,19 @@
-export { SignInForm, WelcomeIllustration, type SignInFormProps } from './components';
+export {
+  SignInForm,
+  SignUpStep,
+  VerifyCodeStep,
+  WelcomeIllustration,
+  type SignInFormProps,
+  type SignUpStepProps,
+  type VerifyCodeStepProps,
+} from './components';
 export {
   useAuthHydrated,
   useAuthRedirect,
   useAuthState,
   useAuthStatus,
   useEditPhone,
+  useOnboardingProgress,
   useRequestPasswordReset,
   useResendCode,
   useResetOnboarding,
@@ -16,5 +25,5 @@ export {
   useWatchSetup,
 } from './hooks';
 export { ONBOARDING_STEPS } from './sessionStore';
-export type { MobileOperator, OnboardingStep, PendingVerification, WatchSetupDraft } from './sessionStore';
+export type { OnboardingStep, PendingVerification, WatchSetupDraft } from './sessionStore';
 export type { AuthResult, AuthStatus, CodeChallenge, Session, SignInInput, SignUpInput, VerifyCodeInput } from './types';

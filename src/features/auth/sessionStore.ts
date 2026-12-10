@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { MobileOperator } from '@/features/watches';
 import { secureStateStorage } from '@/shared/lib/secureStorage';
 
 import type { AuthResult, AuthStatus, CodeChallenge, Session } from './types';
@@ -8,8 +9,6 @@ import type { AuthResult, AuthStatus, CodeChallenge, Session } from './types';
 /** Onboarding steps, in order ("Étape X sur 5"). Values are the route names in app/(onboarding). */
 export const ONBOARDING_STEPS = ['sign-up', 'verify-code', 'prepare-watch', 'link-watch', 'child-profile'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
-
-export type MobileOperator = 'orange' | 'mtn' | 'camtel';
 
 /** SMS code sent during sign-up. */
 export interface PendingVerification {

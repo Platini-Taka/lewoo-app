@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { SignInForm } from '@/features/auth';
 import { spacing, usePlatformTokens } from '@/shared/theme';
-import { AppText, Button, FormScreen, TextDivider, TextLink } from '@/shared/ui';
+import { AppText, Button, FormScreen, ScreenHeading, TextDivider, TextLink } from '@/shared/ui';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
@@ -13,12 +13,7 @@ export default function SignInScreen() {
 
   return (
     <FormScreen onBack={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))}>
-      <View style={styles.heading}>
-        <AppText variant={tokens.header.titleVariant} accessibilityRole="header">
-          {t('signIn.title')}
-        </AppText>
-        <AppText color="textSecondary">{t('signIn.subtitle')}</AppText>
-      </View>
+      <ScreenHeading title={t('signIn.title')} subtitle={t('signIn.subtitle')} />
       <SignInForm onForgotPassword={() => router.push('/forgot-password')} />
       <TextDivider label={t('common.or')} />
       {/* Third-party sign-in: shown as in the mockups, no effect in this phase. */}
@@ -37,7 +32,6 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { gap: 6 },
   footer: {
     marginTop: 'auto',
     flexDirection: 'row',

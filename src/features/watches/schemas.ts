@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { idSchema, isoDateTimeSchema, timeOfDaySchema, weekdaySchema } from '@/shared/lib/schemas';
+import { idSchema, isoDateTimeSchema, maskedPhoneSchema, timeOfDaySchema, weekdaySchema } from '@/shared/lib/schemas';
 
 /** What the watch hardware allows. Defaults: capabilities.ts. */
 export const watchCapabilitiesSchema = z.object({
@@ -15,9 +15,11 @@ export const watchCapabilitiesSchema = z.object({
   remotePhoto: z.boolean(),
 });
 
+export const mobileOperatorSchema = z.enum(['orange', 'mtn', 'camtel']);
+
 export const watchNetworkSchema = z.object({
   type: z.enum(['4g', '3g', '2g', 'none']),
-  operator: z.enum(['orange', 'mtn', 'camtel']),
+  operator: mobileOperatorSchema,
   /** 0 (no signal) to 4 bars. */
   signal: z.number().int().min(0).max(4),
 });
@@ -61,6 +63,8 @@ export const watchSchema = z
     network: watchNetworkSchema,
     capabilities: watchCapabilitiesSchema,
     settings: watchSettingsSchema,
+    /** Number of the watch's SIM card, masked. */
+    simPhoneMasked: maskedPhoneSchema.optional(),
   })
   .refine((watch) => watch.settings.alarms.length <= watch.capabilities.maxAlarms, {
     message: 'More alarms than the watch supports',
@@ -74,3 +78,40 @@ export const watchSettingsPatchSchema = watchSettingsSchema.partial();
  * is in progress: there is no silent listening and no hidden photo.
  */
 export const watchCommandSchema = z.enum(['ring', 'take_photo', 'power_off', 'locate_now']);
+
+/** "REG CODE" printed on the watch label: 15 digits. */
+export const registrationCodeSchema = z
+  .string()
+  .transform((value) => value.replace(/\s/g, ''))
+  .pipe(z.string().min(1, 'validation.required').regex(/^\d{15}$/, 'validation.regCodeInvalid'));
+
+export const linkWatchInputSchema = z.object({ registrationCode: registrationCodeSchema });
+
+/** The watch answered: it can now be given a child profile. */
+export const watchLinkSchema = z.object({
+  linkId: idSchema,
+  firstPositionAt: isoDateTimeSchema,
+});
+
+export const guardianRelationSchema = z.enum(['mother', 'father', 'guardian']);
+
+/** Child profile form (step 5). */
+export const childProfileSchema = z.object({
+  childName: z.string().trim().min(2, 'validation.nameTooShort').max(20, 'validation.childNameTooLong'),
+  simPhone: z
+    .string()
+    .trim()
+    .min(1, 'validation.required')
+    .transform((value) => value.replace(/\s/g, ''))
+    .pipe(z.string().regex(/^6\d{8}$/, 'validation.phoneInvalid')),
+  relation: z.enum(guardianRelationSchema.options, 'validation.relationRequired'),
+});
+
+export const newWatchSchema = z.object({
+  linkId: idSchema,
+  childName: z.string().trim().min(2).max(20),
+  /** National number, 9 digits. Only its masked form is kept. */
+  simPhone: z.string().regex(/^6\d{8}$/),
+  relation: guardianRelationSchema,
+  operator: mobileOperatorSchema,
+});

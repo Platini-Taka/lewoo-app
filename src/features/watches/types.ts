@@ -2,6 +2,12 @@ import type { z } from 'zod';
 
 import type {
   alarmSchema,
+  childProfileSchema,
+  guardianRelationSchema,
+  linkWatchInputSchema,
+  mobileOperatorSchema,
+  newWatchSchema,
+  watchLinkSchema,
   locationIntervalSchema,
   watchCapabilitiesSchema,
   watchCommandSchema,
@@ -19,3 +25,10 @@ export type WatchSettingsPatch = z.infer<typeof watchSettingsPatchSchema>;
 export type LocationInterval = z.infer<typeof locationIntervalSchema>;
 export type Alarm = z.infer<typeof alarmSchema>;
 export type WatchCommand = z.infer<typeof watchCommandSchema>;
+export type MobileOperator = z.infer<typeof mobileOperatorSchema>;
+export type GuardianRelation = z.infer<typeof guardianRelationSchema>;
+export type WatchLink = z.infer<typeof watchLinkSchema>;
+export type NewWatch = z.infer<typeof newWatchSchema>;
+/** Form values (before Zod transforms). */
+export type LinkWatchFormInput = z.input<typeof linkWatchInputSchema>;
+export type ChildProfileFormInput = z.input<typeof childProfileSchema>;

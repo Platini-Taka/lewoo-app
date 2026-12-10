@@ -48,6 +48,8 @@ export const colors = {
   illustrationPeach: '#FFE4DC',
   watchBezel: '#A5B4FC',
   watchHeart: '#FF8A6B',
+  /** Text on the dark QR scan frame. */
+  scanHint: '#C7D2FE',
 
   /** Android Material surfaces. */
   androidAppBar: '#F3F2FA',
