@@ -47,6 +47,8 @@ src/
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
 - Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / carte) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement.
 - Préférences du compte (notifications, conservation de l'historique) : `store/preferencesStore.ts`, Zustand persisté via `shared/lib/secureStorage.ts`, conservées après redémarrage. Les alertes SOS ne sont pas désactivables.
+- Abonnement : prix et limites des formules dans `shared/config/subscription.ts` (seul endroit). Paiement entièrement simulé : aucune donnée de carte saisie, validation mobile money simulée.
+- Invitation d'un adulte : lien profond `lewoo://invitation/<token>` (route `(auth)/invitation/[token]`, ouverte quel que soit l'état de session). Jeton de démonstration `demo-invitation` dans le menu de développement.
 - SOS : un SOS non pris en charge ouvre l'écran plein `sos/[alertId]` (`useOpenActiveSos()` dans `_layout.tsx`). Lien profond prévu pour les notifications push : `lewoo://sos/<alertId>` (schéma `lewoo` dans app.json).
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
 - La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.

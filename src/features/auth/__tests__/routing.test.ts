@@ -17,6 +17,14 @@ describe('resolveRedirect', () => {
     expect(resolveRedirect({ ...base, ...at('(onboarding)', 'prepare-watch') })).toBe('/welcome');
   });
 
+  it('an invitation link opens whatever the session state', () => {
+    const invitation = at('(auth)', 'invitation', '[token]');
+    expect(resolveRedirect({ ...base, ...invitation })).toBeNull();
+    expect(resolveRedirect({ ...base, status: 'onboarding', step: 'link-watch', hasSession: true, ...invitation })).toBeNull();
+    expect(resolveRedirect({ ...base, status: 'signedIn', hasSession: true, hasWatch: true, ...invitation })).toBeNull();
+    expect(resolveRedirect({ ...base, status: 'signedIn', hasSession: true, hasWatch: true, ...at('(auth)', 'sign-in') })).toBe('/map');
+  });
+
   it('developer routes are always reachable', () => {
     expect(resolveRedirect({ ...base, ...at('dev') })).toBeNull();
     expect(resolveRedirect({ ...base, ...at('catalog') })).toBeNull();

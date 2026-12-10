@@ -196,7 +196,9 @@
     "zoneNameTooLong": "30 characters maximum.",
     "alertRequired": "Choose at least one alert.",
     "contactNameTooLong": "20 characters maximum (watch screen).",
-    "messageTooLong": "Too long for the watch screen."
+    "messageTooLong": "Too long for the watch screen.",
+    "passwordMismatch": "The two passwords do not match.",
+    "childRequired": "Choose at least one child."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -345,7 +347,8 @@
     "call": "Video call",
     "activity": "Activity",
     "myWatches": "My watches",
-    "linkError": "QR code not recognised"
+    "linkError": "QR code not recognised",
+    "invitation": "Received invitation (link)"
   },
   "time": {
     "justNow": "just now",
@@ -940,5 +943,110 @@
         "step3": "Check that the watch is online and its volume is not at the minimum."
       }
     }
+  },
+  "forgotPassword": {
+    "title": "Forgot password",
+    "changeTitle": "Change password",
+    "subtitle": "Enter your number: we will text you a code to choose a new password.",
+    "codeSent": "Code sent to {{phone}}.",
+    "phone": "Phone number",
+    "sendCode": "Get a code",
+    "codeA11y_one": "{{count}}-digit code",
+    "codeA11y_other": "{{count}}-digit code",
+    "editPhone": "Change number",
+    "newPassword": "New password",
+    "confirm": "Confirm password",
+    "submit": "Change password",
+    "success": "Password changed. Sign in with the new one."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "subtitle": "Choose the plan that suits your family.",
+    "current": "Current plan",
+    "free": {
+      "price": "0 FCFA",
+      "f1": "Location, zones and SOS alerts",
+      "f2": "1 watch",
+      "f3": "2 adults"
+    },
+    "plus": {
+      "price": "{{price}} FCFA per month",
+      "f1": "Full trip history",
+      "f2": "Unlimited watches and adults",
+      "f3": "Priority support"
+    },
+    "method": "Payment method",
+    "methods": {
+      "orange_money": "Orange Money",
+      "mtn_momo": "MTN MoMo",
+      "card": "Bank card"
+    },
+    "cardNote": "No card details are entered in the app: you will approve the payment with your bank.",
+    "momoNumber": "{{method}} account number",
+    "pay": "Pay",
+    "confirmTitle": "Upgrade to Lewoo Plus?",
+    "confirmMessage": "{{price}} FCFA per month, paid with {{method}}. Cancel anytime.",
+    "approveTitle": "Approve the payment",
+    "approveMomo": "Approve the payment on your phone with your {{method}} PIN. A request was sent to {{phone}}.",
+    "approveCard": "Approve the payment with your bank.",
+    "simulated": "Simulation: no real payment is made.",
+    "approved": "I approved the payment",
+    "paid": "Welcome to Lewoo Plus!",
+    "cancel": "Cancel Lewoo Plus",
+    "cancelTitle": "Cancel Lewoo Plus?",
+    "cancelMessage": "You will go back to the Free plan: limited history, 1 watch and 2 adults.",
+    "cancelConfirm": "Cancel plan",
+    "keep": "Keep Lewoo Plus",
+    "cancelAnytime": "Cancel anytime, free of charge."
+  },
+  "invite": {
+    "title": "Invite an adult",
+    "subtitle": "They will get a text with a link to join.",
+    "name": "First name",
+    "phone": "Phone",
+    "role": "Role",
+    "roleDetails": {
+      "parent": "Sees the location, gets alerts and sends messages. Cannot change the watch.",
+      "viewer": "Sees the location and gets SOS alerts. Cannot change anything."
+    },
+    "children": "Children",
+    "send": "Send invitation",
+    "adminOnly": "Only the family admin can invite other adults.",
+    "roles": {
+      "parent": "Parent",
+      "viewer": "Read only"
+    }
+  },
+  "memberActions": {
+    "remove": "Remove access",
+    "cancelInvite": "Cancel invitation",
+    "removeTitle": "Remove {{name}}'s access?",
+    "removeMessage": "{{name}} will no longer see the children's location or get alerts.",
+    "transfer": "Transfer the admin role",
+    "transferTitle": "Make {{name}} the admin?",
+    "transferMessage": "{{name}} will manage the watch, contacts and adults. You will become Parent.",
+    "transferConfirm": "Transfer",
+    "manage": "Manage {{name}}"
+  },
+  "invitation": {
+    "title": "Invitation",
+    "message": "{{name}} invites you to follow {{children}}",
+    "role": "Role: {{role}}",
+    "rightsTitle": "You will be able to",
+    "rights": {
+      "location": "See the live location",
+      "alerts": "Get SOS and zone alerts",
+      "sosOnly": "Get SOS alerts",
+      "messages": "Send messages to the watch"
+    },
+    "leave": "You can stop following at any time.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "declined": "Invitation declined. {{name}} will be told.",
+    "notFound": "This invitation does not exist or has expired. Ask for a new link.",
+    "answered": "You have already answered this invitation.",
+    "and": "and",
+    "declineTitle": "Decline the invitation?",
+    "declineMessage": "{{name}} will have to send a new invitation if you change your mind."
   }
 }

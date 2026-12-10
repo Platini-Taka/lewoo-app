@@ -8,7 +8,7 @@ import { usePreferencesStore } from '@/store';
 import { authRepository } from './repository';
 import { resolveRedirect } from './routing';
 import { ONBOARDING_STEPS, useSessionStore, type OnboardingStep } from './sessionStore';
-import type { AuthResult, AuthStatus, SignInInput, SignUpInput } from './types';
+import type { AuthResult, AuthStatus, PaymentRequest, ResetPasswordInput, SignInInput, SignUpInput } from './types';
 
 export const authKeys = {
   session: ['auth', 'session'] as const,
@@ -123,6 +123,10 @@ export function useRequestPasswordReset() {
   return useMutation({ mutationFn: (phone: string) => authRepository.requestPasswordReset(phone) });
 }
 
+export function useResetPassword() {
+  return useMutation({ mutationFn: (input: ResetPasswordInput) => authRepository.resetPassword(input) });
+}
+
 export function useSignOut() {
   const queryClient = useQueryClient();
   const signOut = useSessionStore((state) => state.signOut);
@@ -158,5 +162,27 @@ export function useDeleteAccount() {
       resetPreferences();
       queryClient.clear();
     },
+  });
+}
+
+/** Lewoo Plus, step 1: asks the provider for a payment to approve on the phone. */
+export function useStartPlusPayment() {
+  return useMutation({ mutationFn: (request: PaymentRequest) => authRepository.startPlusPayment(request) });
+}
+
+/** Lewoo Plus, step 2: payment approved, the session now shows the new plan. */
+export function useConfirmPlusPayment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (reference: string) => authRepository.confirmPlusPayment(reference),
+    onSuccess: (session) => queryClient.setQueryData(authKeys.session, session),
+  });
+}
+
+export function useCancelPlus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => authRepository.cancelPlus(),
+    onSuccess: (session) => queryClient.setQueryData(authKeys.session, session),
   });
 }

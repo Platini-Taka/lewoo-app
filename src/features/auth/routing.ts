@@ -37,6 +37,7 @@ function isStep(name: string | undefined, steps: readonly OnboardingStep[]): boo
 
 /**
  * Where the user must be sent, or null to stay on the current route.
+ * - invitation links: always shown;
  * - signed out: (auth) screens and the first sign-up step only;
  * - sign-up in progress: the onboarding steps already reached;
  * - signed in without a watch: the watch set-up steps;
@@ -46,6 +47,8 @@ function isStep(name: string | undefined, steps: readonly OnboardingStep[]): boo
 export function resolveRedirect({ status, step, hasSession, hasWatch, segments }: RedirectInput): AuthRedirect | null {
   const [group, screen] = segments;
   if (group != null && ALWAYS_ALLOWED.has(group)) return null;
+  // An invitation link (lewoo://invitation/<token>) opens whatever the session state.
+  if (group === '(auth)' && screen === 'invitation') return null;
   const isLinkError = group === 'watch' && screen === 'link-error';
 
   if (status === 'signedOut') {

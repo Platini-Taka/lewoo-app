@@ -70,3 +70,36 @@ export const codeChallengeSchema = z.object({
   /** Seconds before "resend code" is allowed. */
   resendAfterS: z.number().int().nonnegative(),
 });
+
+/** Forgot password, step 1: the account phone. */
+export const resetPhoneFormSchema = z.object({ phone: nationalPhoneSchema });
+
+/** Forgot password, step 2: SMS code and the new password, typed twice. */
+export const resetPasswordFormSchema = z
+  .object({
+    code: z.string().regex(/^\d{6}$/, 'validation.codeIncomplete'),
+    password: passwordSchema,
+    confirm: z.string().min(1, 'validation.required'),
+  })
+  .refine((value) => value.password === value.confirm, { message: 'validation.passwordMismatch', path: ['confirm'] });
+
+/** Sent to the repository: never stored on the phone. */
+export const resetPasswordSchema = z.object({
+  phone: nationalPhoneSchema,
+  code: z.string().regex(/^\d{6}$/),
+  password: passwordSchema,
+});
+
+/** Subscription payment form: mobile money needs the account number; card details are never typed here. */
+export const paymentFormSchema = z.discriminatedUnion('method', [
+  z.object({ method: z.literal('orange_money'), phone: nationalPhoneSchema }),
+  z.object({ method: z.literal('mtn_momo'), phone: nationalPhoneSchema }),
+  z.object({ method: z.literal('card'), phone: z.string().optional() }),
+]);
+
+/** A payment waiting for the user's approval on the phone (mobile money PIN). */
+export const pendingPaymentSchema = z.object({
+  reference: z.string().min(1),
+  method: z.enum(['orange_money', 'mtn_momo', 'card']),
+  phoneMasked: maskedPhoneSchema.nullable(),
+});

@@ -1,4 +1,4 @@
-import type { LocationView, Member } from '@/features/access';
+import type { Invitation, LocationView, Member } from '@/features/access';
 import { ROLE_RIGHTS } from '@/features/access/rights';
 import type { Alert } from '@/features/alerts';
 import type { Session } from '@/features/auth';
@@ -336,4 +336,13 @@ export function buildLocationViews(now: Date): LocationView[] {
     { id: 'view-2', memberId: MEMBER_MOM_ID, memberName: 'Maman', childName: 'Nathan', viewedAt: iso(minutesBefore(70, now)) },
     { id: 'view-3', memberId: MEMBER_AUNT_ID, memberName: 'Tante Mireille', childName: 'Grâce', viewedAt: iso(latestAt(18, 5, minutesBefore(24 * 60, now))) },
   ];
+}
+
+// ---------------------------------------------------------------- invitations
+
+/** Token of the sample invitation (developer menu: lewoo://invitation/demo-invitation). */
+export const DEMO_INVITATION_TOKEN = 'demo-invitation';
+
+export function buildInvitations(): Invitation[] {
+  return [{ token: DEMO_INVITATION_TOKEN, inviterName: 'Aïcha', childNames: ['Nathan'], role: 'parent', status: 'pending' }];
 }

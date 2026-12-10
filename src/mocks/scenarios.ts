@@ -14,6 +14,7 @@ import {
   buildMessages,
   buildNathanAtSchool,
   buildNathanTrip,
+  buildInvitations,
   buildLocationViews,
   buildNathanWatch,
   momSession,
@@ -46,6 +47,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
       members: buildMembers().filter((member) => member.id === MEMBER_MOM_ID),
       activities: [],
       locationViews: [],
+      invitations: [],
     };
   }
 
@@ -62,6 +64,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
     members: buildMembers(),
     activities: buildActivities(now),
     locationViews: buildLocationViews(now),
+    invitations: buildInvitations(),
   };
 
   switch (scenario) {

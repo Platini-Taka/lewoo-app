@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-import { nextMockId, simulate } from '@/mocks';
+import { findOrThrow, nextMockId, simulate } from '@/mocks';
 import { AppError } from '@/shared/lib/errors';
 import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { AccessRepository } from './repository';
 import { ROLE_RIGHTS } from './rights';
-import { locationViewSchema, memberSchema, newInvitationSchema } from './schemas';
+import { invitationSchema, locationViewSchema, memberSchema, newInvitationSchema } from './schemas';
 import type { MemberRole } from './types';
 
 const ROLE_ORDER: Record<MemberRole, number> = { admin: 0, parent: 1, viewer: 2 };
@@ -35,9 +35,49 @@ export function createMockAccessRepository(): AccessRepository {
           rights: ROLE_RIGHTS[data.role],
           phoneMasked,
           status: 'invited',
+          watchIds: data.watchIds,
         });
         db.members = [...db.members, created];
         return created;
+      }),
+
+    removeMember: (memberId) =>
+      simulate((db) => {
+        const me = db.members.find((member) => member.id === db.session?.userId);
+        if (!me?.rights.manageMembers) throw new AppError('unauthorized', 'Only an admin can remove access');
+        const target = db.members.find((member) => member.id === memberId);
+        if (!target) throw new AppError('not_found', 'Unknown member');
+        if (target.id === me.id || target.role === 'admin') throw new AppError('invalid_input', 'The admin cannot be removed');
+        db.members = db.members.filter((member) => member.id !== memberId);
+      }),
+
+    transferAdmin: (memberId) =>
+      simulate((db) => {
+        const me = db.members.find((member) => member.id === db.session?.userId);
+        if (!me || me.role !== 'admin') throw new AppError('unauthorized', 'Only the admin can transfer the role');
+        const target = db.members.find((member) => member.id === memberId);
+        if (!target) throw new AppError('not_found', 'Unknown member');
+        if (target.status !== 'active' || target.id === me.id) throw new AppError('invalid_input', 'Choose an active adult');
+        db.members = db.members.map((member) => {
+          if (member.id === target.id) return { ...member, role: 'admin', rights: ROLE_RIGHTS.admin };
+          if (member.id === me.id) return { ...member, role: 'parent', rights: ROLE_RIGHTS.parent };
+          return member;
+        });
+        return z.array(memberSchema).parse(db.members);
+      }),
+
+    getInvitation: (token) =>
+      simulate((db) =>
+        invitationSchema.parse(findOrThrow(db.invitations, (invitation) => invitation.token === token, 'Invitation')),
+      ),
+
+    respondToInvitation: (token, accept) =>
+      simulate((db) => {
+        const invitation = findOrThrow(db.invitations, (item) => item.token === token, 'Invitation');
+        if (invitation.status !== 'pending') throw new AppError('invalid_input', 'Invitation already answered');
+        const updated = { ...invitation, status: accept ? ('accepted' as const) : ('declined' as const) };
+        db.invitations = db.invitations.map((item) => (item.token === token ? updated : item));
+        return invitationSchema.parse(updated);
       }),
 
     getLocationViews: () =>

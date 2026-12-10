@@ -1,10 +1,8 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { InviteMemberView } from '@/features/access';
 
-// "Coming soon" until step 6.
 export default function InviteScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.invite')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/family'))} />;
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/family'));
+  return <InviteMemberView onBack={back} onSent={back} />;
 }

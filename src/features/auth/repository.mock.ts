@@ -7,6 +7,9 @@ import {
   authResultSchema,
   codeChallengeSchema,
   nationalPhoneSchema,
+  paymentFormSchema,
+  pendingPaymentSchema,
+  resetPasswordSchema,
   sessionSchema,
   signInSchema,
   signUpSchema,
@@ -83,9 +86,45 @@ export function createMockAuthRepository(): AuthRepository {
 
     requestPasswordReset: (phone) => simulate(() => challenge(nationalPhoneSchema.parse(phone))),
 
+    resetPassword: (input) =>
+      simulate(() => {
+        const data = resetPasswordSchema.parse(input);
+        if (!__DEV__ || data.code !== DEV_VALID_CODE) {
+          throw new AppError('invalid_code', 'Wrong verification code');
+        }
+        // Simulated: the password is checked, then dropped. It is never stored.
+      }),
+
     signOut: () =>
       simulate((db) => {
         db.session = null;
+      }),
+
+    startPlusPayment: (request) =>
+      simulate((db) => {
+        const data = paymentFormSchema.parse(request);
+        if (!db.session) throw new AppError('unauthorized', 'Not signed in');
+        // Simulated: no payment provider is called, no money moves.
+        return pendingPaymentSchema.parse({
+          reference: nextMockId('pay'),
+          method: data.method,
+          phoneMasked: data.method === 'card' ? null : maskCameroonPhone(data.phone),
+        });
+      }),
+
+    confirmPlusPayment: (reference) =>
+      simulate((db) => {
+        if (!db.session) throw new AppError('unauthorized', 'Not signed in');
+        if (!reference) throw new AppError('invalid_input', 'Unknown payment');
+        db.session = { ...db.session, plan: 'plus' };
+        return sessionSchema.parse(db.session);
+      }),
+
+    cancelPlus: () =>
+      simulate((db) => {
+        if (!db.session) throw new AppError('unauthorized', 'Not signed in');
+        db.session = { ...db.session, plan: 'free' };
+        return sessionSchema.parse(db.session);
       }),
 
     deleteAccount: () =>

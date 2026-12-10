@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { ForgotPasswordView } from '@/features/auth';
 
-// "Coming soon" screen (later step).
 export default function ForgotPasswordScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.forgotPassword')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  return (
+    <ForgotPasswordView
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/sign-in'))}
+      onDone={() => router.replace({ pathname: '/sign-in', params: { reset: 'done' } })}
+    />
+  );
 }

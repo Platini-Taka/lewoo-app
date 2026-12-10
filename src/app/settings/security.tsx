@@ -1,10 +1,9 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { ForgotPasswordView } from '@/features/auth';
 
-// "Coming soon" until step 6, lot B.
+/** Signed in: change the password with an SMS code (same flow as "forgot password"). */
 export default function SecurityScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.security')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/settings'))} />;
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/settings'));
+  return <ForgotPasswordView mode="change" onBack={back} onDone={back} />;
 }

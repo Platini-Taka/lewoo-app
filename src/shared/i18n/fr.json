@@ -196,7 +196,9 @@
     "zoneNameTooLong": "30 caractères maximum.",
     "alertRequired": "Choisissez au moins une alerte.",
     "contactNameTooLong": "20 caractères maximum (écran de la montre).",
-    "messageTooLong": "Trop long pour l'écran de la montre."
+    "messageTooLong": "Trop long pour l'écran de la montre.",
+    "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+    "childRequired": "Choisissez au moins un enfant."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -345,7 +347,8 @@
     "call": "Appel vidéo",
     "activity": "Activité",
     "myWatches": "Mes montres",
-    "linkError": "QR code non reconnu"
+    "linkError": "QR code non reconnu",
+    "invitation": "Invitation reçue (lien)"
   },
   "time": {
     "justNow": "à l'instant",
@@ -940,5 +943,110 @@
         "step3": "Vérifiez que la montre est en ligne et que son volume n'est pas au minimum."
       }
     }
+  },
+  "forgotPassword": {
+    "title": "Mot de passe oublié",
+    "changeTitle": "Changer le mot de passe",
+    "subtitle": "Entrez votre numéro : nous vous envoyons un code par SMS pour choisir un nouveau mot de passe.",
+    "codeSent": "Code envoyé au {{phone}}.",
+    "phone": "Numéro de téléphone",
+    "sendCode": "Recevoir un code",
+    "codeA11y_one": "Code à {{count}} chiffre",
+    "codeA11y_other": "Code à {{count}} chiffres",
+    "editPhone": "Modifier le numéro",
+    "newPassword": "Nouveau mot de passe",
+    "confirm": "Confirmer le mot de passe",
+    "submit": "Changer le mot de passe",
+    "success": "Mot de passe changé. Connectez-vous avec le nouveau."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "subtitle": "Choisissez la formule adaptée à votre famille.",
+    "current": "Formule actuelle",
+    "free": {
+      "price": "0 FCFA",
+      "f1": "Position, zones et alertes SOS",
+      "f2": "1 montre",
+      "f3": "2 adultes"
+    },
+    "plus": {
+      "price": "{{price}} FCFA par mois",
+      "f1": "Historique complet des trajets",
+      "f2": "Montres et adultes illimités",
+      "f3": "Assistance prioritaire"
+    },
+    "method": "Moyen de paiement",
+    "methods": {
+      "orange_money": "Orange Money",
+      "mtn_momo": "MTN MoMo",
+      "card": "Carte bancaire"
+    },
+    "cardNote": "Aucune donnée de carte n'est saisie dans l'application : vous validerez le paiement auprès de votre banque.",
+    "momoNumber": "Numéro du compte {{method}}",
+    "pay": "Payer",
+    "confirmTitle": "Passer à Lewoo Plus ?",
+    "confirmMessage": "{{price}} FCFA par mois, payés avec {{method}}. Résiliable à tout moment.",
+    "approveTitle": "Validez le paiement",
+    "approveMomo": "Validez le paiement sur votre téléphone avec votre code secret {{method}}. Une demande a été envoyée au {{phone}}.",
+    "approveCard": "Validez le paiement auprès de votre banque.",
+    "simulated": "Simulation : aucun paiement réel n'est effectué.",
+    "approved": "J'ai validé le paiement",
+    "paid": "Bienvenue dans Lewoo Plus !",
+    "cancel": "Résilier Lewoo Plus",
+    "cancelTitle": "Résilier Lewoo Plus ?",
+    "cancelMessage": "Vous reviendrez à la formule Gratuite : historique limité, 1 montre et 2 adultes.",
+    "cancelConfirm": "Résilier",
+    "keep": "Garder Lewoo Plus",
+    "cancelAnytime": "Résiliable à tout moment, sans frais."
+  },
+  "invite": {
+    "title": "Inviter un adulte",
+    "subtitle": "Il recevra un SMS avec un lien pour rejoindre le suivi.",
+    "name": "Prénom",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "roleDetails": {
+      "parent": "Voit la position, reçoit les alertes et envoie des messages. Ne modifie pas la montre.",
+      "viewer": "Voit la position et reçoit les alertes SOS. Ne peut rien modifier."
+    },
+    "children": "Enfants concernés",
+    "send": "Envoyer l'invitation",
+    "adminOnly": "Seul l'administrateur de la famille peut inviter d'autres adultes.",
+    "roles": {
+      "parent": "Parent",
+      "viewer": "Lecture seule"
+    }
+  },
+  "memberActions": {
+    "remove": "Retirer l'accès",
+    "cancelInvite": "Annuler l'invitation",
+    "removeTitle": "Retirer l'accès de {{name}} ?",
+    "removeMessage": "{{name}} ne verra plus la position des enfants et ne recevra plus les alertes.",
+    "transfer": "Transférer le rôle d'administrateur",
+    "transferTitle": "Faire de {{name}} l'administrateur ?",
+    "transferMessage": "{{name}} gérera la montre, les contacts et les adultes. Vous deviendrez Parent.",
+    "transferConfirm": "Transférer",
+    "manage": "Gérer {{name}}"
+  },
+  "invitation": {
+    "title": "Invitation",
+    "message": "{{name}} vous invite à suivre {{children}}",
+    "role": "Rôle : {{role}}",
+    "rightsTitle": "Vous pourrez",
+    "rights": {
+      "location": "Voir la position en temps réel",
+      "alerts": "Recevoir les alertes SOS et de zone",
+      "sosOnly": "Recevoir les alertes SOS",
+      "messages": "Envoyer des messages à la montre"
+    },
+    "leave": "Vous pourrez quitter le suivi à tout moment.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "declined": "Invitation refusée. {{name}} en sera informée.",
+    "notFound": "Cette invitation n'existe pas ou a expiré. Demandez un nouveau lien.",
+    "answered": "Vous avez déjà répondu à cette invitation.",
+    "and": "et",
+    "declineTitle": "Refuser l'invitation ?",
+    "declineMessage": "{{name}} devra vous envoyer une nouvelle invitation si vous changez d'avis."
   }
 }

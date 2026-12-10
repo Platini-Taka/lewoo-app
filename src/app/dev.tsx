@@ -127,6 +127,13 @@ function DevMenuScreen() {
             title={t('devScreens.linkError')}
             leading={<Icon name="qr-code-outline" color="primary" />}
             onPress={() => router.push('/watch/link-error')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.invitation')}
+            subtitle="lewoo://invitation/demo-invitation"
+            leading={<Icon name="mail-open-outline" color="primary" />}
+            onPress={() => router.push({ pathname: '/invitation/[token]', params: { token: 'demo-invitation' } })}
           />
         </Card>
 
