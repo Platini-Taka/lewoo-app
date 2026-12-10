@@ -11,7 +11,15 @@
     "continue": "Continuer",
     "back": "Retour",
     "close": "Fermer",
-    "optional": "facultatif"
+    "optional": "facultatif",
+    "language": "Langue",
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "or": "ou"
   },
   "states": {
     "errorTitle": "Impossible de charger les données",
@@ -165,7 +173,8 @@
     "nameTooShort": "2 caractères minimum.",
     "nameTooLong": "40 caractères maximum.",
     "termsRequired": "Acceptez les conditions pour continuer.",
-    "codeIncomplete": "Entrez les 6 chiffres du code."
+    "codeIncomplete": "Entrez les 6 chiffres du code.",
+    "invalid": "Valeur invalide."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -178,5 +187,30 @@
     "watch_offline": "La montre est hors ligne.",
     "unsupported": "Cette montre ne prend pas en charge cette fonction.",
     "unknown": "Une erreur est survenue. Réessayez."
+  },
+  "welcome": {
+    "illustrationLabel": "Illustration : une montre d'enfant affiche « Nathan est à l'école » et « Message vocal reçu ».",
+    "atSchool": "Nathan est à l'école",
+    "voiceReceived": "Message vocal reçu",
+    "title": "Gardez le lien avec votre enfant, où qu'il soit.",
+    "subtitle": "Position en temps réel, alerte SOS immédiate, appels et messages avec sa montre.",
+    "createAccount": "Créer un compte",
+    "haveAccount": "J'ai déjà un compte"
+  },
+  "signIn": {
+    "title": "Connexion",
+    "subtitle": "Heureux de vous revoir.",
+    "identifier": "Téléphone ou e-mail",
+    "identifierPlaceholder": "6XX XX XX XX ou nom@exemple.com",
+    "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "submit": "Se connecter",
+    "social": {
+      "apple": "Continuer avec Apple",
+      "google": "Continuer avec Google"
+    },
+    "socialUnavailable": "Bientôt disponible.",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte"
   }
 }

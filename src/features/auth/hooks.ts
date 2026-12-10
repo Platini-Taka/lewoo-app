@@ -69,10 +69,6 @@ export function useSignIn() {
   });
 }
 
-export function useStartSignUp(): () => void {
-  return useSessionStore((state) => state.startSignUp);
-}
-
 /** Step 1: creates the account and sends the SMS code. */
 export function useSignUp() {
   const codeSent = useSessionStore((state) => state.codeSent);

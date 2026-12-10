@@ -11,7 +11,15 @@
     "continue": "Continue",
     "back": "Back",
     "close": "Close",
-    "optional": "optional"
+    "optional": "optional",
+    "language": "Language",
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "or": "or"
   },
   "states": {
     "errorTitle": "Couldn't load the data",
@@ -165,7 +173,8 @@
     "nameTooShort": "At least 2 characters.",
     "nameTooLong": "40 characters maximum.",
     "termsRequired": "Accept the terms to continue.",
-    "codeIncomplete": "Enter the 6 digits of the code."
+    "codeIncomplete": "Enter the 6 digits of the code.",
+    "invalid": "Invalid value."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -178,5 +187,30 @@
     "watch_offline": "The watch is offline.",
     "unsupported": "This watch does not support this feature.",
     "unknown": "Something went wrong. Try again."
+  },
+  "welcome": {
+    "illustrationLabel": "Illustration: a child's watch shows \"Nathan is at school\" and \"Voice message received\".",
+    "atSchool": "Nathan is at school",
+    "voiceReceived": "Voice message received",
+    "title": "Stay connected with your child, wherever they are.",
+    "subtitle": "Real-time location, instant SOS alerts, calls and messages with their watch.",
+    "createAccount": "Create an account",
+    "haveAccount": "I already have an account"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "subtitle": "Good to see you again.",
+    "identifier": "Phone or e-mail",
+    "identifierPlaceholder": "6XX XX XX XX or name@example.com",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "submit": "Sign in",
+    "social": {
+      "apple": "Continue with Apple",
+      "google": "Continue with Google"
+    },
+    "socialUnavailable": "Coming soon.",
+    "noAccount": "No account yet?",
+    "createAccount": "Create an account"
   }
 }

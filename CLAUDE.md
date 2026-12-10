@@ -43,7 +43,7 @@ src/
 - Les écrans n'importent JAMAIS `mocks/` directement. Ils passent par les hooks du domaine (useWatches, useAlerts…), branchés sur React Query.
 - `repository.ts` : l'interface du dépôt et son unique point de branchement (`export const xRepository = createMockXRepository()`). `repository.mock.ts` : l'implémentation simulée, qui passe par `simulate()` de `mocks/` (délai 300–800 ms, erreur réseau en scénario `error`). Une implémentation HTTP remplacera la ligne de branchement sans toucher aux hooks. Chaque écran gère les états chargement, erreur et vide.
 - Les sorties des dépôts sont validées par les schémas Zod du domaine. Les règles métier liées aux capacités de la montre sont dans `features/<domaine>/rules.ts` et lèvent une `AppError` (`shared/lib/errors.ts`) avec un code (`limit_reached`, `invalid_input`, `network`…).
-- `index.ts` d'un domaine n'exporte que les hooks et les types publics.
+- `index.ts` d'un domaine n'exporte que les hooks, les types publics et les composants de `components/` (jamais le dépôt, le store ni les schémas).
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
 - Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / carte) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement.
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.

@@ -1,3 +1,4 @@
+export { SignInForm, WelcomeIllustration, type SignInFormProps } from './components';
 export {
   useAuthHydrated,
   useAuthRedirect,
@@ -11,7 +12,6 @@ export {
   useSignIn,
   useSignOut,
   useSignUp,
-  useStartSignUp,
   useVerifyCode,
   useWatchSetup,
 } from './hooks';

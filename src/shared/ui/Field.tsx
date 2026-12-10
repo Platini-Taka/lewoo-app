@@ -1,9 +1,10 @@
-import type { ComponentRef, Ref } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colors, fontFamily, spacing, textVariants, usePlatformTokens } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { useRevealFocusedInput } from './FormScreen';
 import { Icon } from './Icon';
 
 export interface FieldProps
@@ -30,11 +31,14 @@ export interface FieldProps
   helper?: string;
   /** Validation message. Shown in orange: red is reserved for SOS. */
   error?: string;
+  /** Element at the end of the box, e.g. the show / hide password button. */
+  trailing?: ReactNode;
   ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
-export function Field({ label, prefix, helper, error, ref, editable = true, ...inputProps }: FieldProps) {
+export function Field({ label, prefix, helper, error, trailing, ref, editable = true, ...inputProps }: FieldProps) {
   const tokens = usePlatformTokens();
+  const revealFocusedInput = useRevealFocusedInput();
   const hasError = Boolean(error);
   const message = error ?? helper;
 
@@ -73,8 +77,10 @@ export function Field({ label, prefix, helper, error, ref, editable = true, ...i
           accessibilityHint={message}
           accessibilityState={{ disabled: !editable }}
           maxFontSizeMultiplier={1.6}
+          onFocus={revealFocusedInput}
           {...inputProps}
         />
+        {trailing}
       </View>
       {message ? (
         <View style={styles.message} accessibilityLiveRegion={hasError ? 'polite' : 'none'}>

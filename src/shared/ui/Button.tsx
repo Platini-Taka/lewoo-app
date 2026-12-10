@@ -6,7 +6,7 @@ import { colors, spacing, usePlatformTokens, type ColorName } from '@/shared/the
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
 
 export interface ButtonProps {
   label: string;
@@ -29,6 +29,8 @@ const variants: Record<
 > = {
   primary: { background: colors.primary, foreground: 'onPrimary', border: colors.primary, ripple: colors.primaryDark },
   secondary: { background: colors.surfaceMuted, foreground: 'text', border: colors.surfaceMuted, ripple: colors.border },
+  // White with a light border ("I already have an account", "Continue with Apple").
+  outline: { background: colors.surface, foreground: 'text', border: colors.border, ripple: colors.surfaceMuted },
   // Outlined red, as "Turn off remotely" in the mockups. Red stays reserved for SOS / destructive actions.
   danger: { background: colors.transparent, foreground: 'sos', border: colors.sosBorder, ripple: colors.sosBackground },
 };

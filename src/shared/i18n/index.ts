@@ -39,3 +39,5 @@ void i18n.use(initReactI18next).init({
 });
 
 export { i18n };
+
+export { useErrorText } from './errors';

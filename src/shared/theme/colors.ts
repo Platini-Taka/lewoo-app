@@ -43,6 +43,12 @@ export const colors = {
   accentPeach: '#FFE7E0',
   accentPeachText: '#B3361A',
 
+  /** Welcome illustration. */
+  illustrationMint: '#DCFCE7',
+  illustrationPeach: '#FFE4DC',
+  watchBezel: '#A5B4FC',
+  watchHeart: '#FF8A6B',
+
   /** Android Material surfaces. */
   androidAppBar: '#F3F2FA',
   androidActivePill: '#E0DEFF',

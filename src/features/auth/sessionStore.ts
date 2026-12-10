@@ -44,7 +44,6 @@ interface PersistedSessionState {
 interface SessionState extends PersistedSessionState {
   /** True once the persisted state was read back from secure storage. */
   hydrated: boolean;
-  startSignUp: () => void;
   codeSent: (phone: string, challenge: CodeChallenge, now?: Date) => void;
   editPhone: () => void;
   verified: (result: AuthResult) => void;
@@ -79,9 +78,6 @@ export const useSessionStore = create<SessionState>()(
     (set) => ({
       ...SIGNED_OUT,
       hydrated: false,
-
-      startSignUp: () =>
-        set((state) => (state.status === 'signedOut' ? { ...SIGNED_OUT, status: 'onboarding', step: 'sign-up' } : {})),
 
       codeSent: (phone, challenge, now = new Date()) =>
         set({
