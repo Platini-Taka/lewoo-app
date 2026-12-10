@@ -5,28 +5,50 @@ import { setMockScenario } from '@/mocks/testing';
 import { authRepository } from '../repository';
 
 describe('auth repository', () => {
-  it('signs in and returns a session with a masked number', async () => {
+  it('signs in with a phone and returns a masked number and a simulated token', async () => {
     setMockScenario('normal');
-    const session = await authRepository.signIn({ phone: '699001122', password: 'motdepasse' });
-    expect(session.phoneMasked).toBe('+237 6•• •• 11 22');
+    const result = await authRepository.signIn({ identifier: '699 00 11 22', password: 'motdepasse' });
+    expect(result.session.phoneMasked).toBe('+237 6•• •• 11 22');
+    expect(result.accessToken).toMatch(/^sim_/);
+    expect(JSON.stringify(result)).not.toContain('motdepasse');
   });
 
-  it('refuses a malformed phone or a short password', async () => {
+  it('signs in with an e-mail', async () => {
     setMockScenario('normal');
-    await expect(authRepository.signIn({ phone: '12', password: 'motdepasse' })).rejects.toMatchObject({
+    const result = await authRepository.signIn({ identifier: 'parent@example.com', password: 'x' });
+    expect(result.session.userId).toBeTruthy();
+  });
+
+  it('refuses a malformed identifier or an empty password', async () => {
+    setMockScenario('normal');
+    await expect(authRepository.signIn({ identifier: '12', password: 'motdepasse' })).rejects.toMatchObject({
       code: 'invalid_credentials',
     });
-    await expect(authRepository.signIn({ phone: '699001122', password: 'court' })).rejects.toMatchObject({
+    await expect(authRepository.signIn({ identifier: '699001122', password: '' })).rejects.toMatchObject({
       code: 'invalid_credentials',
     });
   });
 
-  it('SMS code: 000000 is rejected, another 6-digit code is accepted', async () => {
+  it('sign-up sends a 6-digit code to the masked number', async () => {
     setMockScenario('normal');
-    await expect(authRepository.verifyCode({ phone: '699001122', code: '000000' })).rejects.toMatchObject({
+    const challenge = await authRepository.signUp({
+      name: 'Aïcha',
+      phone: '699001122',
+      email: '',
+      password: 'motdepasse',
+      acceptedTerms: true,
+    });
+    expect(challenge).toEqual({ phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 });
+    await expect(authRepository.resendCode('699001122')).resolves.toMatchObject({ codeLength: 6 });
+  });
+
+  it('SMS code: only 123456 is accepted (development builds)', async () => {
+    setMockScenario('normal');
+    await expect(authRepository.verifyCode({ phone: '699001122', code: '482913' })).rejects.toMatchObject({
       code: 'invalid_code',
     });
-    await expect(authRepository.verifyCode({ phone: '699001122', code: '482913' })).resolves.toHaveProperty('userId');
+    const result = await authRepository.verifyCode({ phone: '699001122', code: '123456' });
+    expect(result.session.phoneMasked).toBe('+237 6•• •• 11 22');
   });
 
   it('signs out', async () => {

@@ -1,2 +1,20 @@
-export { useRequestPasswordReset, useSession, useSignIn, useSignOut, useSignUp, useVerifyCode } from './hooks';
-export type { CodeChallenge, Session, SignInInput, SignUpInput, VerifyCodeInput } from './types';
+export {
+  useAuthHydrated,
+  useAuthRedirect,
+  useAuthState,
+  useAuthStatus,
+  useEditPhone,
+  useRequestPasswordReset,
+  useResendCode,
+  useResetOnboarding,
+  useSession,
+  useSignIn,
+  useSignOut,
+  useSignUp,
+  useStartSignUp,
+  useVerifyCode,
+  useWatchSetup,
+} from './hooks';
+export { ONBOARDING_STEPS } from './sessionStore';
+export type { MobileOperator, OnboardingStep, PendingVerification, WatchSetupDraft } from './sessionStore';
+export type { AuthResult, AuthStatus, CodeChallenge, Session, SignInInput, SignUpInput, VerifyCodeInput } from './types';

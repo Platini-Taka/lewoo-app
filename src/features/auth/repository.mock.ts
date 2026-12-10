@@ -1,18 +1,29 @@
-import { MEMBER_MOM_ID, simulate } from '@/mocks';
+import { MEMBER_MOM_ID, nextMockId, simulate } from '@/mocks';
 import { AppError } from '@/shared/lib/errors';
 import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { AuthRepository } from './repository';
-import { codeChallengeSchema, sessionSchema, signInSchema, signUpSchema, verifyCodeSchema } from './schemas';
-import type { CodeChallenge } from './types';
+import {
+  authResultSchema,
+  codeChallengeSchema,
+  nationalPhoneSchema,
+  sessionSchema,
+  signInSchema,
+  signUpSchema,
+  verifyCodeSchema,
+} from './schemas';
+import type { AuthResult, CodeChallenge } from './types';
 
 /**
- * Simulated auth: any well-formed phone and password are accepted, any 6-digit code
- * works except "000000", which simulates a wrong code. No credential is stored.
+ * Simulated auth. No SMS is sent, no credential is stored.
+ * - Sign-in: any well-formed identifier and password are accepted.
+ * - SMS code: only "123456", and only in development builds. Any other code fails.
  */
-const WRONG_CODE = '000000';
+const DEV_VALID_CODE = '123456';
 const CODE_LENGTH = 6;
 const RESEND_AFTER_S = 30;
+/** Masked number shown when signing in with an e-mail (the account's phone). */
+const ACCOUNT_PHONE_MASKED = '+237 6•• •• 41 12';
 
 function challenge(phone: string): CodeChallenge {
   return codeChallengeSchema.parse({
@@ -22,6 +33,10 @@ function challenge(phone: string): CodeChallenge {
   });
 }
 
+function simulatedToken(): string {
+  return `sim_${nextMockId('token')}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function createMockAuthRepository(): AuthRepository {
   let pendingName = 'Aïcha';
 
@@ -29,15 +44,17 @@ export function createMockAuthRepository(): AuthRepository {
     getSession: () => simulate((db) => (db.session ? sessionSchema.parse(db.session) : null)),
 
     signIn: (input) =>
-      simulate((db) => {
+      simulate((db): AuthResult => {
         const result = signInSchema.safeParse(input);
-        if (!result.success) throw new AppError('invalid_credentials', 'Invalid phone or password');
-        db.session = sessionSchema.parse({
+        if (!result.success) throw new AppError('invalid_credentials', 'Invalid identifier or password');
+        const phone = result.data.identifier.replace(/\s/g, '');
+        const session = sessionSchema.parse({
           userId: MEMBER_MOM_ID,
           name: 'Aïcha',
-          phoneMasked: maskCameroonPhone(result.data.phone),
+          phoneMasked: /^6\d{8}$/.test(phone) ? maskCameroonPhone(phone) : ACCOUNT_PHONE_MASKED,
         });
-        return db.session;
+        db.session = session;
+        return authResultSchema.parse({ session, accessToken: simulatedToken() });
       }),
 
     signUp: (input) =>
@@ -47,19 +64,24 @@ export function createMockAuthRepository(): AuthRepository {
         return challenge(data.phone);
       }),
 
+    resendCode: (phone) => simulate(() => challenge(nationalPhoneSchema.parse(phone))),
+
     verifyCode: (input) =>
-      simulate((db) => {
+      simulate((db): AuthResult => {
         const data = verifyCodeSchema.parse(input);
-        if (data.code === WRONG_CODE) throw new AppError('invalid_code', 'Wrong verification code');
-        db.session = sessionSchema.parse({
+        if (!__DEV__ || data.code !== DEV_VALID_CODE) {
+          throw new AppError('invalid_code', 'Wrong verification code');
+        }
+        const session = sessionSchema.parse({
           userId: MEMBER_MOM_ID,
           name: pendingName,
           phoneMasked: maskCameroonPhone(data.phone),
         });
-        return db.session;
+        db.session = session;
+        return authResultSchema.parse({ session, accessToken: simulatedToken() });
       }),
 
-    requestPasswordReset: (phone) => simulate(() => challenge(phone)),
+    requestPasswordReset: (phone) => simulate(() => challenge(nationalPhoneSchema.parse(phone))),
 
     signOut: () =>
       simulate((db) => {

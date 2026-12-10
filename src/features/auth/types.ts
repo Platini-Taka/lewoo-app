@@ -1,9 +1,20 @@
 import type { z } from 'zod';
 
-import type { codeChallengeSchema, sessionSchema, signInSchema, signUpSchema, verifyCodeSchema } from './schemas';
+import type {
+  authResultSchema,
+  codeChallengeSchema,
+  sessionSchema,
+  signInSchema,
+  signUpSchema,
+  verifyCodeSchema,
+} from './schemas';
 
 export type Session = z.infer<typeof sessionSchema>;
-export type SignInInput = z.infer<typeof signInSchema>;
-export type SignUpInput = z.infer<typeof signUpSchema>;
-export type VerifyCodeInput = z.infer<typeof verifyCodeSchema>;
+export type AuthResult = z.infer<typeof authResultSchema>;
+/** Form values (before Zod transforms). */
+export type SignInInput = z.input<typeof signInSchema>;
+export type SignUpInput = z.input<typeof signUpSchema>;
+export type VerifyCodeInput = z.input<typeof verifyCodeSchema>;
 export type CodeChallenge = z.infer<typeof codeChallengeSchema>;
+
+export type AuthStatus = 'signedOut' | 'onboarding' | 'signedIn';

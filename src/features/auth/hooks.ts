@@ -1,7 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { router, useSegments } from 'expo-router';
+import { useEffect } from 'react';
+
+import { useWatches } from '@/features/watches';
 
 import { authRepository } from './repository';
-import type { Session, SignInInput, SignUpInput, VerifyCodeInput } from './types';
+import { resolveRedirect } from './routing';
+import { useSessionStore } from './sessionStore';
+import type { AuthResult, AuthStatus, SignInInput, SignUpInput } from './types';
 
 export const authKeys = {
   session: ['auth', 'session'] as const,
@@ -11,24 +17,104 @@ export function useSession() {
   return useQuery({ queryKey: authKeys.session, queryFn: () => authRepository.getSession(), staleTime: Infinity });
 }
 
-function useSessionMutation<TInput>(mutationFn: (input: TInput) => Promise<Session>) {
+/** Session state kept on the phone: status, onboarding step reached, pending SMS code, watch set-up draft. */
+export function useAuthState() {
+  const status = useSessionStore((state) => state.status);
+  const step = useSessionStore((state) => state.step);
+  const verification = useSessionStore((state) => state.verification);
+  const draft = useSessionStore((state) => state.draft);
+  const hydrated = useSessionStore((state) => state.hydrated);
+  return { status, step, verification, draft, hydrated };
+}
+
+export function useAuthStatus(): AuthStatus {
+  return useSessionStore((state) => state.status);
+}
+
+/** True once the stored session has been read: render routes only after that. */
+export function useAuthHydrated(): boolean {
+  return useSessionStore((state) => state.hydrated);
+}
+
+/** Keeps the user on the routes allowed by the session (see routing.ts). Call once, in the root layout. */
+export function useAuthRedirect(): void {
+  const segments = useSegments();
+  const status = useSessionStore((state) => state.status);
+  const step = useSessionStore((state) => state.step);
+  const hasSession = useSessionStore((state) => state.session != null);
+  const watches = useWatches({ enabled: status === 'signedIn' });
+  // A failing watch list must not lock the user out: the tabs show the error and a retry.
+  const hasWatch = watches.isError ? true : watches.data === undefined ? undefined : watches.data.length > 0;
+  const target = resolveRedirect({ status, step, hasSession, hasWatch, segments });
+
+  useEffect(() => {
+    if (target) router.replace(target);
+  }, [target]);
+}
+
+function useApplyAuthResult() {
   const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn,
-    onSuccess: (session) => queryClient.setQueryData(authKeys.session, session),
-  });
+  return (result: AuthResult) => queryClient.setQueryData(authKeys.session, result.session);
 }
 
 export function useSignIn() {
-  return useSessionMutation((input: SignInInput) => authRepository.signIn(input));
+  const apply = useApplyAuthResult();
+  const signedIn = useSessionStore((state) => state.signedIn);
+  return useMutation({
+    mutationFn: (input: SignInInput) => authRepository.signIn(input),
+    onSuccess: (result) => {
+      apply(result);
+      signedIn(result);
+    },
+  });
 }
 
-export function useVerifyCode() {
-  return useSessionMutation((input: VerifyCodeInput) => authRepository.verifyCode(input));
+export function useStartSignUp(): () => void {
+  return useSessionStore((state) => state.startSignUp);
 }
 
+/** Step 1: creates the account and sends the SMS code. */
 export function useSignUp() {
-  return useMutation({ mutationFn: (input: SignUpInput) => authRepository.signUp(input) });
+  const codeSent = useSessionStore((state) => state.codeSent);
+  return useMutation({
+    mutationFn: (input: SignUpInput) => authRepository.signUp(input),
+    onSuccess: (challenge, input) => codeSent(input.phone.replace(/\s/g, ''), challenge),
+  });
+}
+
+/** Step 2: resends the SMS code to the pending number. */
+export function useResendCode() {
+  const codeSent = useSessionStore((state) => state.codeSent);
+  return useMutation({
+    mutationFn: (phone: string) => authRepository.resendCode(phone),
+    onSuccess: (challenge, phone) => codeSent(phone, challenge),
+  });
+}
+
+/** Step 2: checks the SMS code, then the user is signed in (watch set-up still to do). */
+export function useVerifyCode() {
+  const apply = useApplyAuthResult();
+  const verified = useSessionStore((state) => state.verified);
+  return useMutation({
+    mutationFn: (input: { phone: string; code: string }) => authRepository.verifyCode(input),
+    onSuccess: (result) => {
+      apply(result);
+      verified(result);
+    },
+  });
+}
+
+/** Step 2: back to step 1 to change the number. */
+export function useEditPhone(): () => void {
+  return useSessionStore((state) => state.editPhone);
+}
+
+/** Steps 3 to 5 progress. */
+export function useWatchSetup() {
+  const watchPrepared = useSessionStore((state) => state.watchPrepared);
+  const watchLinked = useSessionStore((state) => state.watchLinked);
+  const onboardingCompleted = useSessionStore((state) => state.onboardingCompleted);
+  return { watchPrepared, watchLinked, onboardingCompleted };
 }
 
 export function useRequestPasswordReset() {
@@ -37,9 +123,23 @@ export function useRequestPasswordReset() {
 
 export function useSignOut() {
   const queryClient = useQueryClient();
+  const signOut = useSessionStore((state) => state.signOut);
   return useMutation({
     mutationFn: () => authRepository.signOut(),
-    // Nothing from the previous account may stay on screen.
-    onSuccess: () => queryClient.clear(),
+    // Signed out locally even if the network call fails: nothing from the account may stay on screen.
+    onSettled: () => {
+      signOut();
+      queryClient.clear();
+    },
   });
+}
+
+/** Developer menu: back to sign-up step 1, as a new user. */
+export function useResetOnboarding(): () => void {
+  const queryClient = useQueryClient();
+  const reset = useSessionStore((state) => state.resetOnboarding);
+  return () => {
+    reset();
+    queryClient.clear();
+  };
 }

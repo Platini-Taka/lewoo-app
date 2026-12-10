@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 /**
  * Long press on its content opens the hidden developer menu (/dev).
@@ -9,8 +9,10 @@ import { Pressable } from 'react-native';
 export function DevMenuTrigger({ children }: { children: ReactNode }) {
   if (!__DEV__) return <>{children}</>;
   return (
-    <Pressable onLongPress={() => router.push('/dev')} delayLongPress={600} accessible={false}>
+    <Pressable onLongPress={() => router.push('/dev')} delayLongPress={600} accessible={false} style={styles.fill}>
       {children}
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({ fill: { flex: 1 } });

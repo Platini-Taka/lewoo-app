@@ -11,8 +11,8 @@ export const watchKeys = {
   detail: (watchId: string) => [...watchKeys.all, 'detail', watchId] as const,
 };
 
-export function useWatches() {
-  return useQuery({ queryKey: watchKeys.list(), queryFn: () => watchesRepository.getWatches() });
+export function useWatches({ enabled = true }: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: watchKeys.list(), queryFn: () => watchesRepository.getWatches(), enabled });
 }
 
 export function useWatch(watchId: string | undefined) {

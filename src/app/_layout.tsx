@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { useAuthHydrated, useAuthRedirect } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { createQueryClient } from '@/shared/lib/queryClient';
 import { colors, devicePlatform, getPlatformTokens } from '@/shared/theme';
@@ -44,6 +45,16 @@ function FontLoadingScreen() {
   );
 }
 
+/** Routes, kept on the screens allowed by the session (welcome, onboarding step reached, or the app). */
+function RootNavigator() {
+  useAuthRedirect();
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }}>
+      <Stack.Screen name="dev" options={{ presentation: 'modal' }} />
+    </Stack>
+  );
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_400Regular,
@@ -53,8 +64,10 @@ export default function RootLayout() {
     PlusJakartaSans_800ExtraBold,
   });
   const [queryClient] = useState(createQueryClient);
+  const authHydrated = useAuthHydrated();
   // A font error must not block the app: it falls back to the system font.
-  const ready = fontsLoaded || fontError != null;
+  // The stored session is read first, so the first screen shown is already the right one.
+  const ready = (fontsLoaded || fontError != null) && authHydrated;
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -66,9 +79,7 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <ThemeProvider value={navigationTheme}>
             <StatusBar style="dark" />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }}>
-              <Stack.Screen name="dev" options={{ presentation: 'modal' }} />
-            </Stack>
+            <RootNavigator />
           </ThemeProvider>
         </QueryClientProvider>
       ) : (

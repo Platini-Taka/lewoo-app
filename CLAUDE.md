@@ -45,6 +45,7 @@ src/
 - Les sorties des dépôts sont validées par les schémas Zod du domaine. Les règles métier liées aux capacités de la montre sont dans `features/<domaine>/rules.ts` et lèvent une `AppError` (`shared/lib/errors.ts`) avec un code (`limit_reached`, `invalid_input`, `network`…).
 - `index.ts` d'un domaine n'exporte que les hooks et les types publics.
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
+- Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / carte) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement.
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
 - La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.
 - Les capacités de la montre (15 contacts, 3 numéros SOS, 3 zones, rayon minimum 200 m, message vocal 15 s, texte 30 caractères, 3 réveils) sont des valeurs par défaut dans `features/watches`, attachées à chaque montre simulée : aucune constante en dur dans les écrans.

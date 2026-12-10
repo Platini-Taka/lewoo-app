@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuthState, useResetOnboarding, useSignOut } from '@/features/auth';
 import { useSelectWatch, useSelectedWatch } from '@/features/watches';
 import { spacing, usePlatformTokens } from '@/shared/theme';
 import {
@@ -28,6 +29,9 @@ function DevMenuScreen() {
   const [scenario, setScenario] = useScenario();
   const { watch, watches, isPending, isError, refetch } = useSelectedWatch();
   const selectWatch = useSelectWatch();
+  const auth = useAuthState();
+  const signOut = useSignOut();
+  const resetOnboarding = useResetOnboarding();
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: tokens.background }]} edges={['top', 'bottom']}>
@@ -50,6 +54,40 @@ function DevMenuScreen() {
             subtitle={t('dev.catalog.description')}
             leading={<Icon name="grid-outline" color="primary" />}
             onPress={() => router.push('/catalog')}
+          />
+        </Card>
+
+        <AppText variant="overline" color="textSecondary" accessibilityRole="header">
+          {t('devSession.title')}
+        </AppText>
+        <Card padding="none" style={styles.list}>
+          <ListRow
+            title={t('devSession.status', { status: t(`devSession.statuses.${auth.status}`) })}
+            subtitle={auth.step ? t('devSession.step', { step: auth.step }) : undefined}
+            leading={<Icon name="person-circle-outline" color="primary" />}
+            showChevron={false}
+            divider
+          />
+          <ListRow
+            title={t('devSession.signOut')}
+            subtitle={t('devSession.signOutHint')}
+            leading={<Icon name="log-out-outline" color="primary" />}
+            showChevron={false}
+            onPress={() => {
+              signOut.mutate();
+              router.back();
+            }}
+            divider
+          />
+          <ListRow
+            title={t('devSession.resetOnboarding')}
+            subtitle={t('devSession.resetOnboardingHint')}
+            leading={<Icon name="refresh-outline" color="primary" />}
+            showChevron={false}
+            onPress={() => {
+              resetOnboarding();
+              router.back();
+            }}
           />
         </Card>
 

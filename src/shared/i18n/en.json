@@ -130,5 +130,53 @@
   "comingSoon": {
     "title": "Coming soon",
     "message": "This screen arrives in a future version."
+  },
+  "screens": {
+    "welcome": "Welcome",
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot password",
+    "signUp": "Create an account",
+    "verifyCode": "Verification code",
+    "prepareWatch": "Prepare the watch",
+    "linkWatch": "Link the watch",
+    "childProfile": "Child profile",
+    "linkError": "Watch not recognised"
+  },
+  "devSession": {
+    "title": "Simulated session",
+    "status": "Status: {{status}}",
+    "statuses": {
+      "signedOut": "signed out",
+      "onboarding": "sign-up in progress",
+      "signedIn": "signed in"
+    },
+    "step": "Step reached: {{step}}",
+    "signOut": "Sign out",
+    "signOutHint": "Back to the welcome screen.",
+    "resetOnboarding": "Reset sign-up",
+    "resetOnboardingHint": "Start again at step 1, as a new user."
+  },
+  "validation": {
+    "required": "Required field.",
+    "phoneInvalid": "Enter 9 digits starting with 6.",
+    "emailInvalid": "Invalid e-mail address.",
+    "identifierInvalid": "Enter a 9-digit number or an e-mail address.",
+    "passwordTooShort": "At least 8 characters.",
+    "nameTooShort": "At least 2 characters.",
+    "nameTooLong": "40 characters maximum.",
+    "termsRequired": "Accept the terms to continue.",
+    "codeIncomplete": "Enter the 6 digits of the code."
+  },
+  "errors": {
+    "network": "Cannot connect. Check your network and try again.",
+    "not_found": "Item not found.",
+    "invalid_input": "Some information is invalid.",
+    "limit_reached": "Limit reached for this watch.",
+    "invalid_credentials": "Wrong identifier or password.",
+    "invalid_code": "Wrong code. Check the SMS you received and try again.",
+    "unauthorized": "You do not have the rights for this action.",
+    "watch_offline": "The watch is offline.",
+    "unsupported": "This watch does not support this feature.",
+    "unknown": "Something went wrong. Try again."
   }
 }

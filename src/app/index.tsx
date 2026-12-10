@@ -1,6 +1,6 @@
-import { Redirect } from 'expo-router';
+import { LoadingState } from '@/shared/ui';
 
-// The map is the home screen.
-export default function Index() {
-  return <Redirect href="/map" />;
+// Entry route: the root layout redirects to welcome, the reached onboarding step or the map (see features/auth/routing.ts).
+export default function IndexScreen() {
+  return <LoadingState />;
 }
