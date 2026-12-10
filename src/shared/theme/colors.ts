@@ -38,6 +38,11 @@ export const colors = {
   sos: '#C0281C',
   sosBackground: '#FDE8E6',
   sosBorder: '#E2C2BE',
+  /** Darker red: banner inside the SOS header, pressed state. */
+  sosDark: '#9E1F15',
+  /** Text on the red SOS header (≥ 4.5:1 on #C0281C). */
+  onSos: '#FFFFFF',
+  onSosMuted: '#FDE8E6',
 
   /** Second child accent (avatar). */
   accentPeach: '#FFE7E0',

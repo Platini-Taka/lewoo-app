@@ -148,7 +148,9 @@ export function FormScreen({ children, onBack, headerAccessory, footer }: FormSc
           {headerAccessory}
         </View>
       ) : null}
-      <KeyboardAvoidingView behavior={tokens.keyboardBehavior} style={styles.flex}>
+      {/* "padding" on both platforms (Expo keyboard guide): Android apps are edge-to-edge, the window
+          no longer resizes for the keyboard; "height" made the form unusable on Android. */}
+      <KeyboardAvoidingView behavior="padding" style={styles.flex}>
         <FormScrollContext.Provider value={context}>
           <ScrollView
             ref={scrollRef}

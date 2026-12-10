@@ -6,7 +6,7 @@ import { colors, spacing, usePlatformTokens, type ColorName } from '@/shared/the
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'sos';
 
 export interface ButtonProps {
   label: string;
@@ -33,6 +33,8 @@ const variants: Record<
   outline: { background: colors.surface, foreground: 'text', border: colors.border, ripple: colors.surfaceMuted },
   // Outlined red, as "Turn off remotely" in the mockups. Red stays reserved for SOS / destructive actions.
   danger: { background: colors.transparent, foreground: 'sos', border: colors.sosBorder, ripple: colors.sosBackground },
+  // Filled red: only for the SOS screen's main action ("Call Nathan").
+  sos: { background: colors.sos, foreground: 'onPrimary', border: colors.sos, ripple: colors.sosDark },
 };
 
 export function Button({

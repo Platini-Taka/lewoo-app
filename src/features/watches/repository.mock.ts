@@ -63,6 +63,14 @@ export function createMockWatchesRepository(): WatchesRepository {
         return link;
       }),
 
+    reachOfflineWatch: (watchId, method) =>
+      simulate((db) => {
+        findOrThrow(db.watches, (item) => item.id === watchId, 'Watch');
+        if (method !== 'wake_sms' && method !== 'voice_call') throw new AppError('invalid_input', 'Unknown method');
+        // Simulated: nothing is sent.
+        return { sentAt: new Date().toISOString() };
+      }),
+
     createWatch: (input) =>
       simulate((db) => {
         const data = newWatchSchema.parse(input);

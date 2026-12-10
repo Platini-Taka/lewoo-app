@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { useOpenActiveSos } from '@/features/alerts';
 import { useAuthHydrated, useAuthRedirect } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { createQueryClient } from '@/shared/lib/queryClient';
@@ -48,9 +49,11 @@ function FontLoadingScreen() {
 /** Routes, kept on the screens allowed by the session (welcome, onboarding step reached, or the app). */
 function RootNavigator() {
   useAuthRedirect();
+  useOpenActiveSos();
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }}>
       <Stack.Screen name="dev" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="sos/[alertId]" options={{ presentation: 'fullScreenModal' }} />
     </Stack>
   );
 }

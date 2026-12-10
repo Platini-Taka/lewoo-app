@@ -3,6 +3,7 @@ export type { ChildProfileStepProps, LinkWatchStepProps, PrepareWatchStepProps }
 export {
   useCreateWatch,
   useLinkWatch,
+  useReachOfflineWatch,
   useSelectWatch,
   useSelectedWatch,
   useUpdateWatchSettings,
@@ -17,6 +18,7 @@ export type {
   LinkWatchFormInput,
   MobileOperator,
   NewWatch,
+  ReachMethod,
   WatchLink,
   LocationInterval,
   Watch,

@@ -19,11 +19,38 @@ const alertPositionSchema = z.object({
   placeLabel: z.string().min(1),
 });
 
+/** Steps of an SOS, in order: shown as a timeline and shared with every adult. */
+export const sosEventSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('pressed'), at: isoDateTimeSchema, source: locationSourceSchema }),
+  z.object({ kind: z.literal('alert_sent'), at: isoDateTimeSchema, recipientCount: z.number().int().nonnegative() }),
+  z.object({
+    kind: z.literal('call'),
+    at: isoDateTimeSchema,
+    contactName: z.string().min(1),
+    status: z.enum(['no_answer', 'in_progress', 'answered']),
+  }),
+  z.object({ kind: z.literal('sms_fallback'), at: isoDateTimeSchema }),
+  z.object({ kind: z.literal('handled'), at: isoDateTimeSchema, memberId: idSchema }),
+]);
+
+/** The call the watch is making right now (it dials the SOS numbers in order). */
+const sosCallSchema = z.object({
+  contactName: z.string().min(1),
+  sosOrder: z.number().int().min(1),
+  sosCount: z.number().int().min(1),
+});
+
 /** Details depend on the alert type (discriminated by `type`). */
 export const alertSchema = z.discriminatedUnion('type', [
   alertBase.extend({
     type: z.literal('sos'),
-    details: z.object({ position: alertPositionSchema }),
+    details: z.object({
+      position: alertPositionSchema,
+      currentCall: sosCallSchema.nullable(),
+      /** Adults who received the alert (the current user included). */
+      notifiedMemberIds: z.array(idSchema),
+      timeline: z.array(sosEventSchema),
+    }),
   }),
   alertBase.extend({
     type: z.literal('geofence_enter'),

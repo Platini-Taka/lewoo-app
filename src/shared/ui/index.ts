@@ -28,3 +28,4 @@ export { CodeInput, type CodeInputProps } from './CodeInput';
 export { ScreenHeading } from './ScreenHeading';
 export { StatusBanner, type StatusBannerTone } from './StatusBanner';
 export { StepScreen, type StepScreenProps } from './StepScreen';
+export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';

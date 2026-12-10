@@ -75,7 +75,9 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
 }
 
 function applySos(db: MockDb, now: Date): void {
-  const pressedAt = iso(minutesBefore(1, now));
+  const pressed = minutesBefore(1, now);
+  const pressedAt = iso(pressed);
+  const after = (seconds: number) => iso(new Date(pressed.getTime() + seconds * 1000));
   const position = {
     lat: PLACES.sosSpot.lat,
     lng: PLACES.sosSpot.lng,
@@ -96,7 +98,19 @@ function applySos(db: MockDb, now: Date): void {
     createdAt: pressedAt,
     read: false,
     handledBy: null,
-    details: { position },
+    details: {
+      position,
+      // The watch dials SOS 1, then 2, then 3. Maman did not answer: it is calling Papa.
+      currentCall: { contactName: 'Papa', sosOrder: 2, sosCount: 3 },
+      notifiedMemberIds: db.members.map((member) => member.id),
+      timeline: [
+        { kind: 'pressed', at: pressedAt, source: 'gps' },
+        { kind: 'alert_sent', at: after(2), recipientCount: db.members.length },
+        { kind: 'sms_fallback', at: after(3) },
+        { kind: 'call', at: after(5), contactName: 'Maman', status: 'no_answer' },
+        { kind: 'call', at: after(40), contactName: 'Papa', status: 'in_progress' },
+      ],
+    },
   });
 }
 

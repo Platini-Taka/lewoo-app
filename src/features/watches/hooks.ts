@@ -3,7 +3,7 @@ import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/reac
 import { useAppStore } from '@/store';
 
 import { watchesRepository } from './repository';
-import type { NewWatch, Watch, WatchCommand, WatchSettingsPatch } from './types';
+import type { NewWatch, ReachMethod, Watch, WatchCommand, WatchSettingsPatch } from './types';
 
 export const watchKeys = {
   all: ['watches'] as const,
@@ -88,5 +88,13 @@ export function useCreateWatch() {
       // Position, contacts…: reload what depends on the watch list.
       void queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] !== watchKeys.all[0] });
     },
+  });
+}
+
+/** Offline watch: wake-up SMS or voice call to its SIM card (simulated). */
+export function useReachOfflineWatch() {
+  return useMutation({
+    mutationFn: ({ watchId, method }: { watchId: string; method: ReachMethod }) =>
+      watchesRepository.reachOfflineWatch(watchId, method),
   });
 }

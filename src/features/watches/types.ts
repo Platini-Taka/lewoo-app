@@ -32,3 +32,6 @@ export type NewWatch = z.infer<typeof newWatchSchema>;
 /** Form values (before Zod transforms). */
 export type LinkWatchFormInput = z.input<typeof linkWatchInputSchema>;
 export type ChildProfileFormInput = z.input<typeof childProfileSchema>;
+
+/** Ways to reach an offline watch through its SIM card. */
+export type ReachMethod = 'wake_sms' | 'voice_call';

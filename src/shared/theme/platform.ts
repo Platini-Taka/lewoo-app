@@ -57,8 +57,8 @@ export interface PlatformTokens {
   };
   /** Android shows a floating "Locate" button on the map. */
   showLocateFab: boolean;
-  /** KeyboardAvoidingView behaviour for forms. */
-  keyboardBehavior: 'padding' | 'height';
+  /** Closing a full-screen modal (SOS): iOS chevron + "Back", Android cross + "Close". */
+  modalClose: { icon: 'chevron-back' | 'close'; label: 'back' | 'close' };
   /** Third-party sign-in offered on this platform (no effect in this phase). */
   socialSignIn: { provider: 'apple' | 'google'; icon: 'logo-apple' | 'logo-google' };
 }
@@ -99,7 +99,7 @@ const iosTokens: PlatformTokens = {
     paddingTop: 6,
   },
   showLocateFab: false,
-  keyboardBehavior: 'padding',
+  modalClose: { icon: 'chevron-back', label: 'back' },
   socialSignIn: { provider: 'apple', icon: 'logo-apple' },
 };
 
@@ -139,7 +139,7 @@ const androidTokens: PlatformTokens = {
     paddingTop: 12,
   },
   showLocateFab: true,
-  keyboardBehavior: 'height',
+  modalClose: { icon: 'close', label: 'close' },
   socialSignIn: { provider: 'google', icon: 'logo-google' },
 };
 

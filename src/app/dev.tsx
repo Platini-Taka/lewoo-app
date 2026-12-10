@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useActiveSos } from '@/features/alerts';
 import { useAuthState, useResetOnboarding, useSignOut } from '@/features/auth';
 import { useSelectWatch, useSelectedWatch } from '@/features/watches';
 import { spacing, usePlatformTokens } from '@/shared/theme';
@@ -32,6 +33,7 @@ function DevMenuScreen() {
   const auth = useAuthState();
   const signOut = useSignOut();
   const resetOnboarding = useResetOnboarding();
+  const activeSos = useActiveSos({ enabled: auth.status === 'signedIn' });
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: tokens.background }]} edges={['top', 'bottom']}>
@@ -54,6 +56,35 @@ function DevMenuScreen() {
             subtitle={t('dev.catalog.description')}
             leading={<Icon name="grid-outline" color="primary" />}
             onPress={() => router.push('/catalog')}
+          />
+        </Card>
+
+        <AppText variant="overline" color="textSecondary" accessibilityRole="header">
+          {t('devScreens.title')}
+        </AppText>
+        <Card padding="none" style={styles.list}>
+          <ListRow
+            title={t('devScreens.notifications')}
+            leading={<Icon name="notifications-outline" color="primary" />}
+            onPress={() => router.push('/notifications')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.sos')}
+            subtitle={activeSos ? undefined : t('devScreens.sosHint')}
+            leading={<Icon name="alert-circle-outline" color="sos" />}
+            onPress={
+              activeSos
+                ? () => router.push({ pathname: '/sos/[alertId]', params: { alertId: activeSos.id } })
+                : undefined
+            }
+            divider
+          />
+          <ListRow
+            title={t('devScreens.offline')}
+            subtitle={t('devScreens.offlineHint')}
+            leading={<Icon name="cloud-offline-outline" color="primary" />}
+            onPress={() => router.push('/watch/offline')}
           />
         </Card>
 

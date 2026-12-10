@@ -20,7 +20,8 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "or": "or",
-    "stepOf": "Step {{current}} of {{total}}"
+    "stepOf": "Step {{current}} of {{total}}",
+    "and": "and"
   },
   "states": {
     "errorTitle": "Couldn't load the data",
@@ -149,7 +150,9 @@
     "prepareWatch": "Prepare the watch",
     "linkWatch": "Link the watch",
     "childProfile": "Child profile",
-    "linkError": "Watch not recognised"
+    "linkError": "Watch not recognised",
+    "call": "Video call",
+    "help": "Help and support"
   },
   "devSession": {
     "title": "Simulated session",
@@ -313,5 +316,145 @@
     },
     "submit": "Finish",
     "missingLink": "Link the watch first to create the child profile."
+  },
+  "devScreens": {
+    "title": "Screens",
+    "notifications": "Notifications",
+    "sos": "Active SOS alert",
+    "sosHint": "Choose the \"SOS in progress\" scenario.",
+    "offline": "Offline watch",
+    "offlineHint": "\"Offline watch\" scenario for Grâce."
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} min ago",
+    "minutesAgo_other": "{{count}} min ago",
+    "hoursAgo_one": "{{count}} h ago",
+    "hoursAgo_other": "{{count}} h ago",
+    "hoursMinutesAgo": "{{hours}} h {{minutes}} ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "todayAt": "today at {{time}}",
+    "yesterdayAt": "yesterday at {{time}}",
+    "dateAt": "on {{date}} at {{time}}"
+  },
+  "sources": {
+    "gps": "GPS",
+    "wifi": "Wi-Fi",
+    "lbs": "Cell tower"
+  },
+  "sos": {
+    "title": "SOS from {{name}}",
+    "yourChild": "your child",
+    "you": "You",
+    "anotherAdult": "An adult",
+    "active": "Active alert",
+    "handledBy": "Handled by {{name}}",
+    "handledByYou": "You are handling it",
+    "pressedAt": "Button pressed at {{time}} · {{ago}}",
+    "calling": "The watch is calling {{name}} (SOS number {{order}} of {{count}})…",
+    "positionLabel": "{{source}} · accuracy {{accuracy}} m · {{place}}",
+    "callChild": "Call {{name}}",
+    "showOnMap": "Show on map",
+    "handle": "I'm on it",
+    "handled": "Handled",
+    "handleHint": "Tells the other adults that you are handling it.",
+    "othersNotified_one": "{{names}} also received the alert.",
+    "othersNotified_other": "{{names}} also received the alert.",
+    "smsSent": "A backup SMS was sent.",
+    "timeline": "Timeline",
+    "notFound": "This alert is no longer active.",
+    "events": {
+      "pressed": "SOS button pressed, {{source}} position received",
+      "alertSent_one": "Alert sent to {{count}} authorised adult",
+      "alertSent_other": "Alert sent to the {{count}} authorised adults",
+      "smsFallback": "Backup SMS sent",
+      "call": {
+        "no_answer": "Watch called {{name}}, no answer",
+        "in_progress": "Calling {{name}}",
+        "answered": "{{name}} answered the call"
+      },
+      "handled": "{{name}} is handling it",
+      "handledByYou": "You are handling it"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "unread": "unread",
+    "filters": {
+      "all": "All",
+      "sos": "SOS",
+      "zones": "Zones",
+      "battery": "Battery",
+      "messages": "Messages"
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "emptyTitle": "No notifications",
+    "emptyMessage": "Alerts from the watch will appear here.",
+    "sos": "SOS from {{name}}",
+    "sosHandled": "SOS from {{name}}, handled by {{by}}",
+    "sosPlace": "{{place}} · {{source}} {{accuracy}} m",
+    "zoneEnter": "{{name}} is in the {{zone}} zone",
+    "zoneExit": "{{name}} left the {{zone}} zone",
+    "zone": "{{zone}} zone",
+    "battery": "Low battery on {{name}}'s watch",
+    "batteryLeft": "{{percent}} left",
+    "offline": "{{name}}'s watch is offline",
+    "lastSeen": "Last contact {{time}}",
+    "voice": "New voice message from {{name}}",
+    "text": "New message from {{name}}"
+  },
+  "offline": {
+    "title": "Watch offline",
+    "noWatch": "No offline watch.",
+    "backOnline": "{{name}}'s watch is back online.",
+    "notResponding": "{{name}}'s watch is not responding",
+    "lastContact": "Last contact {{time}}",
+    "lastPlaceInZone": "Last known position: {{zone}}, {{place}} ({{source}}, {{accuracy}} m)",
+    "lastPlace": "Last known position: {{place}} ({{source}}, {{accuracy}} m)",
+    "noPosition": "No known position.",
+    "showOnMap": "Show the last position on the map",
+    "causesTitle": "Probable causes",
+    "causes": {
+      "battery": {
+        "title": "Very low battery",
+        "high": "{{battery}} at the last connection: most likely cause",
+        "possible": "{{battery}} at the last connection: unlikely"
+      },
+      "data": {
+        "title": "Data plan used up",
+        "possible": "Check the credit on the watch's SIM card"
+      },
+      "night_mode": {
+        "title": "Night mode",
+        "high": "On from {{from}} to {{to}}: the watch turns the network off",
+        "ruled_out": "Off at that time: not the cause"
+      }
+    },
+    "wakeSms": "Send a wake-up SMS to the watch",
+    "callWatch": "Call the watch",
+    "support": "Still nothing? Contact support",
+    "watchSim": "the watch's SIM card",
+    "confirm": {
+      "wake_sms": {
+        "title": "Send a wake-up SMS?",
+        "message": "An SMS will be sent to {{phone}}. Your operator charges it as a normal SMS.",
+        "confirm": "Send the SMS"
+      },
+      "voice_call": {
+        "title": "Call the watch?",
+        "message": "A call will be made to {{phone}}. Your operator charges it.",
+        "confirm": "Call"
+      }
+    },
+    "sent": {
+      "wake_sms": "Wake-up SMS sent at {{time}} (simulation). The watch should reconnect within a few minutes.",
+      "voice_call": "Call started at {{time}} (simulation)."
+    }
   }
 }

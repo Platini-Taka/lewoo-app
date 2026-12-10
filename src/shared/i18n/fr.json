@@ -20,7 +20,8 @@
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
     "or": "ou",
-    "stepOf": "Étape {{current}} sur {{total}}"
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "and": "et"
   },
   "states": {
     "errorTitle": "Impossible de charger les données",
@@ -149,7 +150,9 @@
     "prepareWatch": "Préparer la montre",
     "linkWatch": "Lier la montre",
     "childProfile": "Profil de l'enfant",
-    "linkError": "Montre non reconnue"
+    "linkError": "Montre non reconnue",
+    "call": "Appel vidéo",
+    "help": "Aide et assistance"
   },
   "devSession": {
     "title": "Session simulée",
@@ -313,5 +316,145 @@
     },
     "submit": "Terminer",
     "missingLink": "Liez d'abord la montre pour créer le profil de l'enfant."
+  },
+  "devScreens": {
+    "title": "Écrans",
+    "notifications": "Notifications",
+    "sos": "Alerte SOS en cours",
+    "sosHint": "Choisissez le scénario « SOS en cours ».",
+    "offline": "Montre hors ligne",
+    "offlineHint": "Scénario « Montre hors ligne » pour Grâce."
+  },
+  "time": {
+    "justNow": "à l'instant",
+    "minutesAgo_one": "il y a {{count}} min",
+    "minutesAgo_other": "il y a {{count}} min",
+    "hoursAgo_one": "il y a {{count}} h",
+    "hoursAgo_other": "il y a {{count}} h",
+    "hoursMinutesAgo": "il y a {{hours}} h {{minutes}}",
+    "daysAgo_one": "il y a {{count}} jour",
+    "daysAgo_other": "il y a {{count}} jours",
+    "todayAt": "aujourd'hui à {{time}}",
+    "yesterdayAt": "hier à {{time}}",
+    "dateAt": "le {{date}} à {{time}}"
+  },
+  "sources": {
+    "gps": "GPS",
+    "wifi": "Wi-Fi",
+    "lbs": "Antenne"
+  },
+  "sos": {
+    "title": "SOS de {{name}}",
+    "yourChild": "votre enfant",
+    "you": "Vous",
+    "anotherAdult": "Un adulte",
+    "active": "Alerte active",
+    "handledBy": "Pris en charge par {{name}}",
+    "handledByYou": "Vous vous en occupez",
+    "pressedAt": "Bouton appuyé à {{time}} · {{ago}}",
+    "calling": "La montre appelle {{name}} (numéro SOS {{order}} sur {{count}})…",
+    "positionLabel": "{{source}} · précision {{accuracy}} m · {{place}}",
+    "callChild": "Appeler {{name}}",
+    "showOnMap": "Voir sur la carte",
+    "handle": "Je m'en occupe",
+    "handled": "Pris en charge",
+    "handleHint": "Prévient les autres adultes que vous vous en occupez.",
+    "othersNotified_one": "{{names}} a aussi reçu l'alerte.",
+    "othersNotified_other": "{{names}} ont aussi reçu l'alerte.",
+    "smsSent": "Un SMS a été envoyé en secours.",
+    "timeline": "Déroulé",
+    "notFound": "Cette alerte n'est plus active.",
+    "events": {
+      "pressed": "Bouton SOS appuyé, position {{source}} reçue",
+      "alertSent_one": "Alerte envoyée à {{count}} adulte autorisé",
+      "alertSent_other": "Alerte envoyée aux {{count}} adultes autorisés",
+      "smsFallback": "SMS de secours envoyé",
+      "call": {
+        "no_answer": "Appel de la montre vers {{name}}, sans réponse",
+        "in_progress": "Appel vers {{name}} en cours",
+        "answered": "{{name}} a répondu à l'appel"
+      },
+      "handled": "{{name}} s'en occupe",
+      "handledByYou": "Vous vous en occupez"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Tout marquer lu",
+    "unread": "non lue",
+    "filters": {
+      "all": "Tout",
+      "sos": "SOS",
+      "zones": "Zones",
+      "battery": "Batterie",
+      "messages": "Messages"
+    },
+    "days": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "earlier": "Plus ancien"
+    },
+    "emptyTitle": "Aucune notification",
+    "emptyMessage": "Les alertes de la montre apparaîtront ici.",
+    "sos": "SOS de {{name}}",
+    "sosHandled": "SOS de {{name}}, pris en charge par {{by}}",
+    "sosPlace": "{{place}} · {{source}} {{accuracy}} m",
+    "zoneEnter": "{{name}} est dans la zone {{zone}}",
+    "zoneExit": "{{name}} a quitté la zone {{zone}}",
+    "zone": "Zone {{zone}}",
+    "battery": "Batterie faible sur la montre de {{name}}",
+    "batteryLeft": "{{percent}} restants",
+    "offline": "Montre de {{name}} hors ligne",
+    "lastSeen": "Dernière communication {{time}}",
+    "voice": "Nouveau message vocal de {{name}}",
+    "text": "Nouveau message de {{name}}"
+  },
+  "offline": {
+    "title": "Montre hors ligne",
+    "noWatch": "Aucune montre hors ligne.",
+    "backOnline": "La montre de {{name}} est de nouveau en ligne.",
+    "notResponding": "La montre de {{name}} ne répond plus",
+    "lastContact": "Dernière communication {{time}}",
+    "lastPlaceInZone": "Dernière position connue : {{zone}}, {{place}} ({{source}}, {{accuracy}} m)",
+    "lastPlace": "Dernière position connue : {{place}} ({{source}}, {{accuracy}} m)",
+    "noPosition": "Aucune position connue.",
+    "showOnMap": "Voir la dernière position sur la carte",
+    "causesTitle": "Causes probables",
+    "causes": {
+      "battery": {
+        "title": "Batterie très faible",
+        "high": "{{battery}} à la dernière connexion : cause la plus probable",
+        "possible": "{{battery}} à la dernière connexion : peu probable"
+      },
+      "data": {
+        "title": "Forfait internet épuisé",
+        "possible": "Vérifiez le crédit de la carte SIM de la montre"
+      },
+      "night_mode": {
+        "title": "Mode nuit",
+        "high": "Actif de {{from}} à {{to}} : la montre coupe le réseau",
+        "ruled_out": "Inactif à cette heure : ce n'est pas la cause"
+      }
+    },
+    "wakeSms": "Envoyer un SMS de réveil à la montre",
+    "callWatch": "Appeler la montre",
+    "support": "Toujours rien ? Contacter l'assistance",
+    "watchSim": "la carte SIM de la montre",
+    "confirm": {
+      "wake_sms": {
+        "title": "Envoyer un SMS de réveil ?",
+        "message": "Un SMS sera envoyé à {{phone}}. Il est facturé par votre opérateur au prix d'un SMS.",
+        "confirm": "Envoyer le SMS"
+      },
+      "voice_call": {
+        "title": "Appeler la montre ?",
+        "message": "Un appel sera passé vers {{phone}}. Il est facturé par votre opérateur.",
+        "confirm": "Appeler"
+      }
+    },
+    "sent": {
+      "wake_sms": "SMS de réveil envoyé à {{time}} (simulation). La montre devrait se reconnecter dans quelques minutes.",
+      "voice_call": "Appel lancé à {{time}} (simulation)."
+    }
   }
 }

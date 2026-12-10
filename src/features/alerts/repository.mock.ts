@@ -36,7 +36,21 @@ export function createMockAlertsRepository(): AlertsRepository {
       simulate((db) => {
         if (!db.session) throw new AppError('unauthorized', 'Not signed in');
         const alert = findOrThrow(db.alerts, (item) => item.id === alertId, 'Alert');
-        const updated: Alert = { ...alert, read: true, handledBy: alert.handledBy ?? db.session.userId };
+        if (alert.handledBy) return alertSchema.parse(alert);
+        const memberId = db.session.userId;
+        // Every adult sees who took charge: the SOS timeline records it.
+        const updated: Alert =
+          alert.type === 'sos'
+            ? {
+                ...alert,
+                read: true,
+                handledBy: memberId,
+                details: {
+                  ...alert.details,
+                  timeline: [...alert.details.timeline, { kind: 'handled', at: new Date().toISOString(), memberId }],
+                },
+              }
+            : { ...alert, read: true, handledBy: memberId };
         db.alerts = replace(db.alerts, updated);
         return alertSchema.parse(updated);
       }),
