@@ -110,6 +110,7 @@ Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'ic�
 4. Inscription et mise en service.
 5. Écrans secondaires.
 6. Compte et paramètres. Menu de développement caché pour changer de scénario.
+7. Finition de la phase « interfaces » (tag `v0.1.0-interfaces`). Suite : brancher cartes, API et animations selon [docs/branchements.md](docs/branchements.md).
 
 ## Vérifications à chaque étape
 
