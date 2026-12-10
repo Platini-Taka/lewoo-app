@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, SectionList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useMembers } from '@/features/access';
 import { useSession } from '@/features/auth';
 import { useWatches } from '@/features/watches';
-import { spacing, usePlatformTokens } from '@/shared/theme';
+import { colors, radius, spacing, usePlatformTokens } from '@/shared/theme';
 import {
   AppText,
   BackButton,
-  Card,
   Chip,
   EmptyState,
   ErrorState,
@@ -96,27 +95,33 @@ export function NotificationsView({ onBack, onOpen }: NotificationsViewProps) {
           icon="notifications-off-outline"
         />
       ) : (
-        <ScrollView contentContainerStyle={styles.content}>
-          {groupByDay(visible).map((group) => (
-            <View key={group.day} style={styles.group}>
-              <AppText variant="overline" color="textSecondary" accessibilityRole="header" style={styles.sectionTitle}>
-                {t(`notifications.days.${group.day}`)}
-              </AppText>
-              <Card padding="none" style={styles.card}>
-                {group.alerts.map((alert, index) => (
-                  <AlertRow
-                    key={alert.id}
-                    alert={alert}
-                    childName={childName(alert.watchId)}
-                    handledByName={handledByName(alert)}
-                    onPress={() => open(alert)}
-                    divider={index < group.alerts.length - 1}
-                  />
-                ))}
-              </Card>
-            </View>
-          ))}
-        </ScrollView>
+        // Virtualised: only the visible notifications are rendered. Each day reads as one card.
+        <SectionList
+          contentContainerStyle={styles.content}
+          sections={groupByDay(visible).map((group) => ({ key: group.day, data: group.alerts }))}
+          keyExtractor={(alert) => alert.id}
+          stickySectionHeadersEnabled={false}
+          renderSectionHeader={({ section }) => (
+            <AppText variant="overline" color="textSecondary" accessibilityRole="header" style={styles.sectionTitle}>
+              {t(`notifications.days.${section.key}`)}
+            </AppText>
+          )}
+          renderSectionFooter={() => <View style={styles.sectionGap} />}
+          renderItem={({ item: alert, index, section }) => {
+            const last = index === section.data.length - 1;
+            return (
+              <View style={[styles.card, index === 0 ? styles.cardTop : null, last ? styles.cardBottom : null]}>
+                <AlertRow
+                  alert={alert}
+                  childName={childName(alert.watchId)}
+                  handledByName={handledByName(alert)}
+                  onPress={() => open(alert)}
+                  divider={!last}
+                />
+              </View>
+            );
+          }}
+        />
       )}
     </SafeAreaView>
   );
@@ -133,8 +138,11 @@ const styles = StyleSheet.create({
   },
   heading: { paddingHorizontal: spacing.xl, paddingBottom: spacing.sm },
   filters: { gap: spacing.sm, paddingHorizontal: spacing.xl, paddingVertical: spacing.sm },
-  content: { gap: spacing.lg, padding: spacing.xl, paddingTop: spacing.sm },
-  group: { gap: spacing.sm },
-  sectionTitle: { paddingHorizontal: spacing.xs },
-  card: { paddingHorizontal: spacing.lg },
+  content: { padding: spacing.xl, paddingTop: spacing.sm },
+  sectionTitle: { paddingHorizontal: spacing.xs, paddingBottom: spacing.sm },
+  sectionGap: { height: spacing.lg },
+  // Rows of one day drawn as a single card (same look as <Card padding="none">).
+  card: { paddingHorizontal: spacing.lg, backgroundColor: colors.surface },
+  cardTop: { borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card },
+  cardBottom: { borderBottomLeftRadius: radius.card, borderBottomRightRadius: radius.card },
 });

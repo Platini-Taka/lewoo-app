@@ -15,6 +15,12 @@ const relativeCrossDomain = {
   message: "Import another domain through '@/features/<domain>' (its index.ts).",
 };
 
+const domainPatterns = [
+  deepFeatureImport,
+  relativeCrossDomain,
+  { regex: '^@/app(/|$)', message: 'Domains must not import routes.' },
+];
+
 module.exports = defineConfig([
   expoConfig,
   {
@@ -62,13 +68,20 @@ module.exports = defineConfig([
         'error',
         {
           patterns: [
-            deepFeatureImport,
-            relativeCrossDomain,
-            { regex: '^@/app(/|$)', message: 'Domains must not import routes.' },
+            ...domainPatterns,
+            {
+              regex: '(^@/|(\\.\\./)+)mocks(/|$)',
+              message: 'Only repository.mock.ts reads mocks/: components and hooks go through the repository.',
+            },
           ],
         },
       ],
     },
+  },
+  {
+    // The simulated repository and the tests are the only domain files allowed to read mocks/.
+    files: ['src/features/**/repository.mock.ts', 'src/features/**/__tests__/**'],
+    rules: { 'no-restricted-imports': ['error', { patterns: domainPatterns }] },
   },
   {
     // Screens assemble components and call hooks: never read mocks or domain internals.

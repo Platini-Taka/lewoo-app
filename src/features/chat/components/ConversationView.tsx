@@ -1,6 +1,6 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 
 import { ChildSwitcher, useSelectWatch, useSelectedWatch, type Watch } from '@/features/watches';
 import { useErrorText, useTimeText } from '@/shared/i18n';
@@ -90,7 +90,6 @@ function Conversation({ watch }: { watch: Watch }) {
   const { fieldError, serverError } = useErrorText();
   const messages = useMessages(watch.id);
   const send = useSendTextMessage();
-  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [text, setText] = useState('');
   const [micHint, setMicHint] = useState(false);
   const max = watch.capabilities.textMaxChars;
@@ -105,24 +104,16 @@ function Conversation({ watch }: { watch: Watch }) {
     send.mutate({ watchId: watch.id, text: text.trim() }, { onSuccess: () => setText('') });
   };
 
-  const sorted = [...(messages.data ?? [])].sort((a, b) => Date.parse(a.sentAt) - Date.parse(b.sentAt));
+  // Newest first: the list is inverted, so the latest message sits at the bottom, next to the composer.
+  const newestFirst = [...(messages.data ?? [])].sort((a, b) => Date.parse(b.sentAt) - Date.parse(a.sentAt));
 
-  let list;
-  if (messages.isPending) list = <LoadingState />;
-  else if (messages.isError) list = <ErrorState onRetry={() => void messages.refetch()} />;
-  else if (sorted.length === 0) {
-    list = <EmptyState title={t('chat.emptyTitle')} message={t('chat.emptyMessage', { name: watch.childName })} icon="chatbubble-ellipses-outline" />;
-  } else {
-    list = sorted.map((message, index) => {
-      const previous = sorted[index - 1];
-      const newDay = !previous || !isSameLocalDay(new Date(previous.sentAt), new Date(message.sentAt));
-      return (
-        <View key={message.id} style={styles.item}>
-          {newDay ? <DayLabel iso={message.sentAt} /> : null}
-          <Bubble message={message} />
-        </View>
-      );
-    });
+  let placeholder = null;
+  if (messages.isPending) placeholder = <LoadingState />;
+  else if (messages.isError) placeholder = <ErrorState onRetry={() => void messages.refetch()} />;
+  else if (newestFirst.length === 0) {
+    placeholder = (
+      <EmptyState title={t('chat.emptyTitle')} message={t('chat.emptyMessage', { name: watch.childName })} icon="chatbubble-ellipses-outline" />
+    );
   }
 
   return (
@@ -138,15 +129,29 @@ function Conversation({ watch }: { watch: Watch }) {
           </AppText>
         </View>
       </View>
-      <ScrollView
-        ref={scrollRef}
-        style={styles.flex}
-        contentContainerStyle={styles.list}
-        onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: false })}
-        keyboardShouldPersistTaps="handled"
-      >
-        {list}
-      </ScrollView>
+      {/* Virtualised list: a long conversation only renders the visible bubbles. */}
+      {placeholder ? (
+        <View style={[styles.flex, styles.placeholder]}>{placeholder}</View>
+      ) : (
+        <FlatList
+          inverted
+          style={styles.flex}
+          contentContainerStyle={styles.list}
+          data={newestFirst}
+          keyExtractor={(message) => message.id}
+          renderItem={({ item: message, index }) => {
+            const previous = newestFirst[index + 1];
+            const newDay = !previous || !isSameLocalDay(new Date(previous.sentAt), new Date(message.sentAt));
+            return (
+              <View style={styles.item}>
+                {newDay ? <DayLabel iso={message.sentAt} /> : null}
+                <Bubble message={message} />
+              </View>
+            );
+          }}
+          keyboardShouldPersistTaps="handled"
+        />
+      )}
       <View style={styles.composer}>
         {!watch.online ? <StatusBanner tone="info" message={t('chat.queued', { name: watch.childName })} /> : null}
         {micHint ? <StatusBanner tone="info" message={t('chat.voiceSoon')} /> : null}
@@ -304,6 +309,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   list: { padding: spacing.lg, gap: spacing.md },
+  placeholder: { flexGrow: 1, padding: spacing.lg },
   item: { gap: spacing.md },
   bubbleColumn: { gap: spacing.xs, maxWidth: '82%' },
   left: { alignSelf: 'flex-start' },

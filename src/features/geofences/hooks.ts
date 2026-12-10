@@ -23,14 +23,6 @@ export function useCreateGeofence() {
   });
 }
 
-export function useDeleteGeofence() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (geofenceId: string) => geofencesRepository.deleteGeofence(geofenceId),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: geofenceKeys.all }),
-  });
-}
-
 export function useSetGeofenceEnabled() {
   const queryClient = useQueryClient();
   return useMutation({

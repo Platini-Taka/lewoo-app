@@ -4,7 +4,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { PAYMENT_METHODS, PLUS_MONTHLY_PRICE_FCFA, type PlanId } from '@/shared/config/subscription';
+import { PAYMENT_METHODS, PLAN_LIMITS, type PlanId, PLUS_MONTHLY_PRICE_FCFA } from '@/shared/config/subscription';
 import { useErrorText } from '@/shared/i18n';
 import { colors, radius, spacing } from '@/shared/theme';
 import {
@@ -81,7 +81,11 @@ function PlanCard({ plan, current }: { plan: PlanId; current: boolean }) {
   const { t } = useTranslation();
   const features =
     plan === 'free'
-      ? [t('subscription.free.f1'), t('subscription.free.f2'), t('subscription.free.f3')]
+      ? [
+          t('subscription.free.f1'),
+          t('subscription.free.watches', { count: PLAN_LIMITS.free.maxWatches ?? 0 }),
+          t('subscription.free.adults', { count: PLAN_LIMITS.free.maxAdults ?? 0 }),
+        ]
       : [t('subscription.plus.f1'), t('subscription.plus.f2'), t('subscription.plus.f3')];
   return (
     <Card style={[styles.plan, plan === 'plus' ? styles.plus : null]}>

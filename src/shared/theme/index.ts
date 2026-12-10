@@ -1,6 +1,6 @@
 export { colors, type ColorName } from './colors';
 export { fontFamily, textVariants, type FontWeightName, type TextVariant } from './typography';
-export { spacing, touchTarget, type SpacingName } from './spacing';
+export { spacing, type SpacingName } from './spacing';
 export { radius, type RadiusName } from './radius';
 export { shadows } from './shadows';
 export {

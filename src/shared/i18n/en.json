@@ -26,15 +26,12 @@
   },
   "states": {
     "errorTitle": "Couldn't load the data",
-    "errorMessage": "Check your internet connection and try again.",
-    "emptyTitle": "Nothing to show",
-    "emptyMessage": "Items will appear here."
+    "errorMessage": "Check your internet connection and try again."
   },
   "map": {
     "label": "Map",
     "marker": "{{name}}'s location",
     "zone": "{{name}} zone, {{radius}} m radius",
-    "route": "Route",
     "noWatchTitle": "Add your child's watch",
     "noWatchMessage": "Link a watch to see its location and receive its alerts."
   },
@@ -100,7 +97,6 @@
     "scenario": "Simulated scenario",
     "child": "Selected child",
     "noWatch": "No watch in this scenario.",
-    "selected": "selected",
     "scenarios": {
       "normal": {
         "title": "Normal",
@@ -141,26 +137,9 @@
     "unreadAlerts": "new alerts"
   },
   "screens": {
-    "welcome": "Welcome",
-    "signIn": "Sign in",
-    "forgotPassword": "Forgot password",
-    "signUp": "Create an account",
-    "verifyCode": "Verification code",
-    "prepareWatch": "Prepare the watch",
-    "linkWatch": "Link the watch",
-    "childProfile": "Child profile",
-    "linkError": "Watch not recognised",
     "call": "Video call",
-    "help": "Help and support",
     "history": "History",
-    "newGeofence": "New zone",
-    "newContact": "New contact",
-    "activity": "Activity",
-    "myWatches": "My watches",
-    "invite": "Invite an adult",
-    "settings": "Settings",
-    "security": "Password and security",
-    "subscription": "Subscription"
+    "activity": "Activity"
   },
   "devSession": {
     "title": "Simulated session",
@@ -964,8 +943,10 @@
     "free": {
       "price": "0 FCFA",
       "f1": "Location, zones and SOS alerts",
-      "f2": "1 watch",
-      "f3": "2 adults"
+      "watches_one": "{{count}} watch",
+      "watches_other": "{{count}} watches",
+      "adults_one": "{{count}} adult",
+      "adults_other": "{{count}} adults"
     },
     "plus": {
       "price": "{{price}} FCFA per month",
@@ -1040,7 +1021,6 @@
     "leave": "You can stop following at any time.",
     "accept": "Accept",
     "decline": "Decline",
-    "declined": "Invitation declined. {{name}} will be told.",
     "notFound": "This invitation does not exist or has expired. Ask for a new link.",
     "answered": "You have already answered this invitation.",
     "and": "and",

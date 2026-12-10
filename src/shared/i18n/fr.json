@@ -26,15 +26,12 @@
   },
   "states": {
     "errorTitle": "Impossible de charger les données",
-    "errorMessage": "Vérifiez votre connexion internet puis réessayez.",
-    "emptyTitle": "Rien à afficher",
-    "emptyMessage": "Les éléments apparaîtront ici."
+    "errorMessage": "Vérifiez votre connexion internet puis réessayez."
   },
   "map": {
     "label": "Carte",
     "marker": "Position de {{name}}",
     "zone": "Zone {{name}}, rayon {{radius}} m",
-    "route": "Trajet",
     "noWatchTitle": "Ajoutez la montre de votre enfant",
     "noWatchMessage": "Liez une montre pour voir sa position et recevoir ses alertes."
   },
@@ -100,7 +97,6 @@
     "scenario": "Scénario simulé",
     "child": "Enfant sélectionné",
     "noWatch": "Aucune montre dans ce scénario.",
-    "selected": "sélectionné",
     "scenarios": {
       "normal": {
         "title": "Normal",
@@ -141,26 +137,9 @@
     "unreadAlerts": "nouvelles alertes"
   },
   "screens": {
-    "welcome": "Bienvenue",
-    "signIn": "Connexion",
-    "forgotPassword": "Mot de passe oublié",
-    "signUp": "Créer un compte",
-    "verifyCode": "Code de vérification",
-    "prepareWatch": "Préparer la montre",
-    "linkWatch": "Lier la montre",
-    "childProfile": "Profil de l'enfant",
-    "linkError": "Montre non reconnue",
     "call": "Appel vidéo",
-    "help": "Aide et assistance",
     "history": "Historique",
-    "newGeofence": "Nouvelle zone",
-    "newContact": "Nouveau contact",
-    "activity": "Activité",
-    "myWatches": "Mes montres",
-    "invite": "Inviter un adulte",
-    "settings": "Paramètres",
-    "security": "Mot de passe et sécurité",
-    "subscription": "Abonnement"
+    "activity": "Activité"
   },
   "devSession": {
     "title": "Session simulée",
@@ -964,8 +943,10 @@
     "free": {
       "price": "0 FCFA",
       "f1": "Position, zones et alertes SOS",
-      "f2": "1 montre",
-      "f3": "2 adultes"
+      "watches_one": "{{count}} montre",
+      "watches_other": "{{count}} montres",
+      "adults_one": "{{count}} adulte",
+      "adults_other": "{{count}} adultes"
     },
     "plus": {
       "price": "{{price}} FCFA par mois",
@@ -1040,7 +1021,6 @@
     "leave": "Vous pourrez quitter le suivi à tout moment.",
     "accept": "Accepter",
     "decline": "Refuser",
-    "declined": "Invitation refusée. {{name}} en sera informée.",
     "notFound": "Cette invitation n'existe pas ou a expiré. Demandez un nouveau lien.",
     "answered": "Vous avez déjà répondu à cette invitation.",
     "and": "et",

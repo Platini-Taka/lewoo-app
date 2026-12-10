@@ -13,5 +13,3 @@ export const spacing = {
 
 export type SpacingName = keyof typeof spacing;
 
-/** Minimum touch target (Apple HIG 44 pt; Material asks 48 dp, see platform.ts). */
-export const touchTarget = 44;
