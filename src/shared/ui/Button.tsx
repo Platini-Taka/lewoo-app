@@ -17,6 +17,11 @@ export interface ButtonProps {
   loading?: boolean;
   /** Stretch to the parent's width (default) or hug the label. */
   fullWidth?: boolean;
+  /**
+   * compact: smaller text, icon and padding, label kept on one line (it shrinks slightly
+   * instead of wrapping). For several buttons sharing one row.
+   */
+  size?: 'regular' | 'compact';
   /** Defaults to the label. */
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -45,6 +50,7 @@ export function Button({
   disabled = false,
   loading = false,
   fullWidth = true,
+  size = 'regular',
   accessibilityLabel,
   accessibilityHint,
   style,
@@ -52,6 +58,7 @@ export function Button({
   const tokens = usePlatformTokens();
   const look = variants[variant];
   const inactive = disabled || loading;
+  const compact = size === 'compact';
 
   return (
     <PressScale style={[fullWidth ? styles.full : styles.hug, style]}>
@@ -65,6 +72,7 @@ export function Button({
         android_ripple={{ color: look.ripple }}
         style={({ pressed }) => [
           styles.base,
+          compact ? [styles.compact, { minHeight: tokens.minTouchTarget }] : null,
           {
             borderRadius: tokens.buttonRadius,
             backgroundColor: look.background,
@@ -76,12 +84,25 @@ export function Button({
         {loading ? (
           <ActivityIndicator color={colors[look.foreground]} />
         ) : (
-          <View style={styles.content}>
-            {icon ? <Icon name={icon} size={18} color={look.foreground} /> : null}
-            {/* Wraps instead of being cut when the system text size is large. */}
-            <AppText variant="button" color={look.foreground} align="center" style={styles.label}>
-              {label}
-            </AppText>
+          <View style={[styles.content, compact ? styles.compactContent : null]}>
+            {icon ? <Icon name={icon} size={compact ? 16 : 18} color={look.foreground} /> : null}
+            {compact ? (
+              <AppText
+                variant="buttonSmall"
+                color={look.foreground}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+                style={styles.label}
+              >
+                {label}
+              </AppText>
+            ) : (
+              // Wraps instead of being cut when the system text size is large.
+              <AppText variant="button" color={look.foreground} align="center" style={styles.label}>
+                {label}
+              </AppText>
+            )}
           </View>
         )}
       </Pressable>
@@ -108,4 +129,6 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   label: { flexShrink: 1 },
+  compact: { paddingHorizontal: spacing.sm },
+  compactContent: { gap: spacing.xs },
 });

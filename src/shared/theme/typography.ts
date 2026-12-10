@@ -36,6 +36,8 @@ export const textVariants = {
     letterSpacing: 0.5,
   },
   button: { fontFamily: fontFamily.bold, fontSize: 15, lineHeight: 20 },
+  /** Compact buttons sharing a row (map quick actions). */
+  buttonSmall: { fontFamily: fontFamily.bold, fontSize: 13, lineHeight: 18 },
   tab: { fontFamily: fontFamily.semiBold, fontSize: 11, lineHeight: 14 },
 } satisfies Record<string, TextStyle>;
 

@@ -237,9 +237,9 @@ function StatusPanel({
         <StatusBanner tone="info" message={t('mapTab.classMode', { time: formatTimeOfDay(classEnd, language) })} />
       ) : null}
       <View style={styles.actions}>
-        <Button label={t('mapTab.call')} icon="call-outline" variant="secondary" fullWidth={false} style={styles.flex} onPress={() => onCall(watch.id)} disabled={!watch.online} />
-        <Button label={t('mapTab.message')} icon="chatbubble-outline" variant="secondary" fullWidth={false} style={styles.flex} onPress={onMessage} />
-        <Button label={t('mapTab.trips')} icon="time-outline" variant="secondary" fullWidth={false} style={styles.flex} onPress={() => onHistory(watch.id)} />
+        <Button label={t('mapTab.call')} icon="call-outline" variant="secondary" size="compact" fullWidth={false} style={styles.flex} onPress={() => onCall(watch.id)} disabled={!watch.online} />
+        <Button label={t('mapTab.message')} icon="chatbubble-outline" variant="secondary" size="compact" fullWidth={false} style={styles.flex} onPress={onMessage} />
+        <Button label={t('mapTab.trips')} icon="time-outline" variant="secondary" size="compact" fullWidth={false} style={styles.flex} onPress={() => onHistory(watch.id)} />
       </View>
     </View>
   );
