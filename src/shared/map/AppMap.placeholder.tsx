@@ -35,6 +35,7 @@ const POINTER = 9;
 
 const circleColors: Record<CircleTone, { fill: string; stroke: string; dashed: boolean }> = {
   safe: { fill: colors.mapSafeFill, stroke: colors.safe, dashed: true },
+  zone: { fill: colors.mapZoneFill, stroke: colors.primary, dashed: true },
   warning: { fill: colors.mapWarningFill, stroke: colors.warning, dashed: true },
   accuracy: { fill: colors.mapAccuracyFill, stroke: colors.transparent, dashed: false },
 };

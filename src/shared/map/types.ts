@@ -25,7 +25,8 @@ export interface MapMarker {
   onPress?: () => void;
 }
 
-export type CircleTone = 'safe' | 'warning' | 'accuracy';
+/** safe: green dashed zone; zone: indigo dashed zone; warning: orange; accuracy: GPS accuracy halo. */
+export type CircleTone = 'safe' | 'zone' | 'warning' | 'accuracy';
 
 export interface MapCircle {
   id: string;
@@ -66,3 +67,6 @@ export interface AppMapProps {
 
 /** Where a map opens when nothing better is known (city centre, Douala). */
 export const DEFAULT_MAP_CENTER: Coordinate = { latitude: 4.05, longitude: 9.7 };
+
+/** Safe-zone colours in creation order (mockups: home indigo, school green, then orange). */
+export const ZONE_CIRCLE_TONES: readonly CircleTone[] = ['zone', 'safe', 'warning'];

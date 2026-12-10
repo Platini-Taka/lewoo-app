@@ -87,6 +87,7 @@ export const colors = {
   mapSafeFill: 'rgba(14,159,110,0.08)',
   mapWarningFill: 'rgba(180,83,9,0.08)',
   mapAccuracyFill: 'rgba(79,70,229,0.14)',
+  mapZoneFill: 'rgba(79, 70, 229, 0.08)',
   markerOffline: '#6B7088',
 
   switchTrackOff: '#C9CBD8',

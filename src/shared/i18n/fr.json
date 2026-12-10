@@ -749,5 +749,26 @@
     "emptyMessage": "Créez une zone (maison, école) pour être prévenu quand {{name}} arrive ou part.",
     "newZone": "Nouvelle zone",
     "confirmNote": "Chaque alerte de zone est confirmée sur deux positions pour éviter les fausses alertes."
+  },
+  "mapTab": {
+    "mapA11y": "Carte : position de {{name}} et zones de sécurité",
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} non lue",
+    "notificationsUnread_other": "Notifications, {{count}} non lues",
+    "settings": "Paramètres",
+    "locate": "Localiser",
+    "refresh": "Actualiser la position",
+    "noPosition": "Aucune position reçue de la montre de {{name}} pour le moment.",
+    "inZone": "{{name}} est dans la zone {{zone}}",
+    "outside": "{{name}} est hors de ses zones",
+    "placeSince": "{{place}} · depuis {{time}}",
+    "safe": "En sécurité",
+    "outsideBadge": "Hors zone",
+    "lastKnown": "Dernière position",
+    "offlineBanner": "Hors ligne depuis {{time}} · dernière position connue",
+    "classMode": "Mode classe activé jusqu'à {{time}} : les appels entrants sont bloqués.",
+    "call": "Appeler",
+    "message": "Message",
+    "trips": "Trajets"
   }
 }

@@ -1,3 +1,4 @@
+import type { WatchSettings } from '@/features/watches';
 import { minutesBetween } from '@/shared/lib/dates';
 import { pathLengthMeters } from '@/shared/lib/distances';
 
@@ -29,4 +30,14 @@ export function buildTrip(watchId: string, positions: Position[]): Trip {
 export function historySteps(trip: Trip): Position[] {
   const last = trip.positions.length - 1;
   return trip.positions.filter((position, index) => index === 0 || index === last || position.source !== 'gps');
+}
+
+/** Class mode in force right now: the end of the current period ("12:00"), or null. */
+export function activeClassPeriodEnd(settings: WatchSettings, now: Date = new Date()): string | null {
+  const { classMode } = settings;
+  if (!classMode.enabled) return null;
+  const isoDay = now.getDay() === 0 ? 7 : now.getDay();
+  if (!classMode.days.includes(isoDay)) return null;
+  const current = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  return classMode.periods.find((period) => period.from <= current && current < period.to)?.to ?? null;
 }

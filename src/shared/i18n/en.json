@@ -749,5 +749,26 @@
     "emptyMessage": "Create a zone (home, school) to know when {{name}} arrives or leaves.",
     "newZone": "New zone",
     "confirmNote": "Each zone alert is confirmed on two positions to avoid false alerts."
+  },
+  "mapTab": {
+    "mapA11y": "Map: {{name}}'s location and safe zones",
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} unread",
+    "notificationsUnread_other": "Notifications, {{count}} unread",
+    "settings": "Settings",
+    "locate": "Locate",
+    "refresh": "Refresh location",
+    "noPosition": "No position received from {{name}}'s watch yet.",
+    "inZone": "{{name}} is in the {{zone}} zone",
+    "outside": "{{name}} is outside the zones",
+    "placeSince": "{{place}} · since {{time}}",
+    "safe": "Safe",
+    "outsideBadge": "Outside",
+    "lastKnown": "Last position",
+    "offlineBanner": "Offline since {{time}} · last known position",
+    "classMode": "Class mode on until {{time}}: incoming calls are blocked.",
+    "call": "Call",
+    "message": "Message",
+    "trips": "Trips"
   }
 }

@@ -43,7 +43,7 @@ const MAP_HEIGHT = 200;
 const WEEKDAYS = [1, 2, 3, 4, 5];
 /** Zone colours in creation order: home indigo, school green (mockups), then orange. */
 const ZONE_TONES: readonly { tone: CircleTone; tint: string; ink: string }[] = [
-  { tone: 'accuracy', tint: colors.primaryLight, ink: colors.primary },
+  { tone: 'zone', tint: colors.primaryLight, ink: colors.primary },
   { tone: 'safe', tint: colors.safeBackground, ink: colors.safeText },
   { tone: 'warning', tint: colors.warningBackground, ink: colors.warning },
 ];
