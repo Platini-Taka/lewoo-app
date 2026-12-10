@@ -1,20 +1,23 @@
 {
   "expo": {
-    "name": "lewoo-app",
-    "slug": "lewoo-app",
-    "version": "1.0.0",
+    "name": "Lewoo Heart rate",
+    "slug": "lewoo-heart-rate",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "lewoo",
+    "primaryColor": "#4F46E5",
+    "backgroundColor": "#4F46E5",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.votreorganisation.lewooheartrate",
+      "supportsTablet": false
     },
     "android": {
+      "package": "com.votreorganisation.lewooheartrate",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#4F46E5",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -28,9 +31,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#4F46E5",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120
         }
       ],
       "expo-localization",
