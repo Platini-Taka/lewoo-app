@@ -110,7 +110,7 @@ function InviteForm({ watches, onBack, onSent }: { watches: Watch[]; onBack: () 
             ref={phoneRef}
             label={t('invite.phone')}
             prefix="+237"
-            placeholder="6XX XX XX XX"
+            placeholder={t('common.phonePlaceholder')}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}

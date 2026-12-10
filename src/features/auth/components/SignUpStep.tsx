@@ -80,7 +80,7 @@ export function SignUpStep({ onBack, onCodeSent }: SignUpStepProps) {
             ref={phoneRef}
             label={t('signUp.phone')}
             prefix="+237"
-            placeholder="6XX XX XX XX"
+            placeholder={t('common.phonePlaceholder')}
             helper={t('signUp.phoneHelper')}
             value={field.value}
             onChangeText={field.onChange}

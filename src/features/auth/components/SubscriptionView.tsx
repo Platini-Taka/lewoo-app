@@ -151,7 +151,7 @@ function PaymentForm({ onStarted }: { onStarted: (payment: PendingPayment) => vo
             <Field
               label={t('subscription.momoNumber', { method: t(`subscription.methods.${method}`) })}
               prefix="+237"
-              placeholder="6XX XX XX XX"
+              placeholder={t('common.phonePlaceholder')}
               value={field.value ?? ''}
               onChangeText={field.onChange}
               onBlur={field.onBlur}

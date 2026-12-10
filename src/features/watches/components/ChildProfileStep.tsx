@@ -154,7 +154,7 @@ function ChildProfileForm({
             ref={simRef}
             label={t('childProfile.sim')}
             prefix="+237"
-            placeholder="6XX XX XX XX"
+            placeholder={t('common.phonePlaceholder')}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}

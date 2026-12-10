@@ -21,7 +21,8 @@
     "hidePassword": "Masquer le mot de passe",
     "or": "ou",
     "stepOf": "Étape {{current}} sur {{total}}",
-    "and": "et"
+    "and": "et",
+    "phonePlaceholder": "6XX XX XX XX"
   },
   "states": {
     "errorTitle": "Impossible de charger les données",

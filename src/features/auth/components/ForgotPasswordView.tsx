@@ -75,7 +75,7 @@ function PhoneStep({ onSent }: { onSent: (phone: string, challenge: CodeChalleng
           <Field
             label={t('forgotPassword.phone')}
             prefix="+237"
-            placeholder="6XX XX XX XX"
+            placeholder={t('common.phonePlaceholder')}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}

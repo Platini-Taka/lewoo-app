@@ -21,7 +21,8 @@
     "hidePassword": "Hide password",
     "or": "or",
     "stepOf": "Step {{current}} of {{total}}",
-    "and": "and"
+    "and": "and",
+    "phonePlaceholder": "6XX XX XX XX"
   },
   "states": {
     "errorTitle": "Couldn't load the data",

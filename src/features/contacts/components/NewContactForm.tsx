@@ -169,7 +169,7 @@ function ContactForm({
             ref={phoneRef}
             label={t('newContact.phone')}
             prefix="+237"
-            placeholder="6XX XX XX XX"
+            placeholder={t('common.phonePlaceholder')}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
