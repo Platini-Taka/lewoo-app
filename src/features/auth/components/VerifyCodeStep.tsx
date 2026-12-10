@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { DEV_SMS_CODE } from '@/shared/config/dev';
 import { useErrorText } from '@/shared/i18n';
 import { useSecondsLeft } from '@/shared/lib/useSecondsLeft';
 import { fontFamily, spacing } from '@/shared/theme';
@@ -117,9 +118,9 @@ function VerifyCodeForm({
         )}
       />
       <FormError message={serverError(verify.error) ?? serverError(resend.error)} />
-      {__DEV__ ? (
+      {DEV_SMS_CODE ? (
         <AppText variant="caption" color="textSecondary">
-          {t('verifyCode.devHint')}
+          {t('devHints.smsCode', { code: DEV_SMS_CODE })}
         </AppText>
       ) : null}
       <View style={styles.links}>

@@ -14,8 +14,8 @@ describe('watch form validation', () => {
   });
 
   it('child profile: name 2–20 characters, SIM number +237, relation chosen', () => {
-    const valid = { childName: 'Nathan', simPhone: '6 77 88 99 00', relation: 'mother' };
-    expect(childProfileSchema.parse(valid).simPhone).toBe('677889900');
+    const valid = { childName: 'Nathan', simPhone: '6 00 00 99 00', relation: 'mother' };
+    expect(childProfileSchema.parse(valid).simPhone).toBe('600009900');
     expect(firstError(childProfileSchema.safeParse({ ...valid, childName: 'N' }))).toBe('validation.nameTooShort');
     expect(firstError(childProfileSchema.safeParse({ ...valid, childName: 'N'.repeat(21) }))).toBe('validation.childNameTooLong');
     expect(firstError(childProfileSchema.safeParse({ ...valid, simPhone: '12' }))).toBe('validation.phoneInvalid');

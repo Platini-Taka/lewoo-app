@@ -30,7 +30,7 @@ describe('SignUpStep', () => {
     const onCodeSent = jest.fn();
     await renderWithProviders(<SignUpStep onBack={jest.fn()} onCodeSent={onCodeSent} />);
     await fireEvent.changeText(screen.getByLabelText('Nom complet'), 'Aïcha N.');
-    await fireEvent.changeText(screen.getByLabelText('Numéro de téléphone, +237'), '699 00 11 22');
+    await fireEvent.changeText(screen.getByLabelText('Numéro de téléphone, +237'), '600 00 11 22');
     await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'Douala-2026!');
     expect(screen.getByLabelText('Sécurité du mot de passe : forte')).toBeTruthy();
     await fireEvent.press(screen.getByRole('checkbox'));
@@ -49,7 +49,7 @@ describe('VerifyCodeStep', () => {
     useSessionStore.getState().signOut();
     useSessionStore
       .getState()
-      .codeSent('699001122', { phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 });
+      .codeSent('600001122', { phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 });
   });
 
   it('a wrong code shows a clear error', async () => {

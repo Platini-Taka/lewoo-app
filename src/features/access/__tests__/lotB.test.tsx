@@ -51,7 +51,7 @@ describe('InviteMemberView', () => {
     const onSent = jest.fn();
     await renderWithProviders(<InviteMemberView onBack={jest.fn()} onSent={onSent} />);
     await fireEvent.changeText(await screen.findByLabelText('Prénom'), 'Oncle Paul');
-    await fireEvent.changeText(screen.getByLabelText('Téléphone, +237'), '677 88 99 00');
+    await fireEvent.changeText(screen.getByLabelText('Téléphone, +237'), '600 00 99 00');
     expect(screen.getByText(/Ne peut rien modifier/)).toBeTruthy();
     await fireEvent.press(screen.getByRole('radio', { name: 'Lecture seule' }));
     expect(screen.getByRole('radio', { name: 'Lecture seule' }).props.accessibilityState).toMatchObject({ checked: true });

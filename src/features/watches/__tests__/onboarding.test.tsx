@@ -22,13 +22,13 @@ describe('watch pairing (repository)', () => {
     const watch = await watchesRepository.createWatch({
       linkId: link.linkId,
       childName: 'Léa',
-      simPhone: '677001234',
+      simPhone: '600001234',
       relation: 'mother',
       operator: 'mtn',
     });
     expect(watch).toMatchObject({ childName: 'Léa', initial: 'L', simPhoneMasked: '+237 6•• •• 12 34' });
     expect(watch.network.operator).toBe('mtn');
-    expect(JSON.stringify(watch)).not.toContain('677001234');
+    expect(JSON.stringify(watch)).not.toContain('600001234');
     await expect(watchesRepository.getWatches()).resolves.toHaveLength(1);
   });
 });
@@ -88,7 +88,7 @@ describe('ChildProfileStep', () => {
     );
     expect(screen.getByText(/Montre connectée · première position reçue il y a \d+ s/)).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText("Prénom de l'enfant"), 'Léa');
-    await fireEvent.changeText(screen.getByLabelText('Numéro de la carte SIM de la montre, +237'), '677 00 12 34');
+    await fireEvent.changeText(screen.getByLabelText('Numéro de la carte SIM de la montre, +237'), '600 00 12 34');
     await fireEvent.press(screen.getByRole('button', { name: 'Terminer' }));
     expect(await screen.findByText("Choisissez votre lien avec l'enfant.")).toBeTruthy();
 

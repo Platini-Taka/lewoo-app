@@ -1,5 +1,6 @@
 import { MEMBER_MOM_ID, nextMockId, simulate } from '@/mocks';
 import { AppError } from '@/shared/lib/errors';
+import { DEV_SMS_CODE } from '@/shared/config/dev';
 import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { AuthRepository } from './repository';
@@ -20,9 +21,8 @@ import type { AuthResult, CodeChallenge } from './types';
 /**
  * Simulated auth. No SMS is sent, no credential is stored.
  * - Sign-in: any well-formed identifier and password are accepted.
- * - SMS code: only "123456", and only in development builds. Any other code fails.
+ * - SMS code: only DEV_SMS_CODE (shared/config/dev.ts), development builds only. Any other code fails.
  */
-const DEV_VALID_CODE = '123456';
 const CODE_LENGTH = 6;
 const RESEND_AFTER_S = 30;
 /** Masked number shown when signing in with an e-mail (the account's phone). */
@@ -72,7 +72,7 @@ export function createMockAuthRepository(): AuthRepository {
     verifyCode: (input) =>
       simulate((db): AuthResult => {
         const data = verifyCodeSchema.parse(input);
-        if (!__DEV__ || data.code !== DEV_VALID_CODE) {
+        if (DEV_SMS_CODE === null || data.code !== DEV_SMS_CODE) {
           throw new AppError('invalid_code', 'Wrong verification code');
         }
         const session = sessionSchema.parse({
@@ -89,7 +89,7 @@ export function createMockAuthRepository(): AuthRepository {
     resetPassword: (input) =>
       simulate(() => {
         const data = resetPasswordSchema.parse(input);
-        if (!__DEV__ || data.code !== DEV_VALID_CODE) {
+        if (DEV_SMS_CODE === null || data.code !== DEV_SMS_CODE) {
           throw new AppError('invalid_code', 'Wrong verification code');
         }
         // Simulated: the password is checked, then dropped. It is never stored.

@@ -1,5 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
+import devEn from '../dev.en.json';
+import devFr from '../dev.fr.json';
 import en from '../en.json';
 import fr from '../fr.json';
 
@@ -21,14 +23,20 @@ function variables(text: string): string[] {
   return [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((match) => match[1] ?? '').sort();
 }
 
-const french = flatten(fr);
-const english = flatten(en);
+// App texts plus developer-menu texts (loaded in development builds only).
+const french = new Map([...flatten(fr), ...flatten(devFr)]);
+const english = new Map([...flatten(en), ...flatten(devEn)]);
 
 describe('translations', () => {
   it('fr.json and en.json have exactly the same keys', () => {
     const missingInEnglish = [...french.keys()].filter((key) => !english.has(key));
     const missingInFrench = [...english.keys()].filter((key) => !french.has(key));
     expect({ missingInEnglish, missingInFrench }).toEqual({ missingInEnglish: [], missingInFrench: [] });
+  });
+
+  it('developer texts do not reuse app keys (they would override them in development)', () => {
+    const overlap = [...flatten(devFr).keys()].filter((key) => flatten(fr).has(key));
+    expect(overlap).toEqual([]);
   });
 
   it('no empty text', () => {

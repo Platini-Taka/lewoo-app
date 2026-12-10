@@ -7,7 +7,7 @@ import { authRepository } from '../repository';
 describe('auth repository', () => {
   it('signs in with a phone and returns a masked number and a simulated token', async () => {
     setMockScenario('normal');
-    const result = await authRepository.signIn({ identifier: '699 00 11 22', password: 'motdepasse' });
+    const result = await authRepository.signIn({ identifier: '600 00 11 22', password: 'motdepasse' });
     expect(result.session.phoneMasked).toBe('+237 6•• •• 11 22');
     expect(result.accessToken).toMatch(/^sim_/);
     expect(JSON.stringify(result)).not.toContain('motdepasse');
@@ -24,7 +24,7 @@ describe('auth repository', () => {
     await expect(authRepository.signIn({ identifier: '12', password: 'motdepasse' })).rejects.toMatchObject({
       code: 'invalid_credentials',
     });
-    await expect(authRepository.signIn({ identifier: '699001122', password: '' })).rejects.toMatchObject({
+    await expect(authRepository.signIn({ identifier: '600001122', password: '' })).rejects.toMatchObject({
       code: 'invalid_credentials',
     });
   });
@@ -33,21 +33,21 @@ describe('auth repository', () => {
     setMockScenario('normal');
     const challenge = await authRepository.signUp({
       name: 'Aïcha',
-      phone: '699001122',
+      phone: '600001122',
       email: '',
       password: 'motdepasse',
       acceptedTerms: true,
     });
     expect(challenge).toEqual({ phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 });
-    await expect(authRepository.resendCode('699001122')).resolves.toMatchObject({ codeLength: 6 });
+    await expect(authRepository.resendCode('600001122')).resolves.toMatchObject({ codeLength: 6 });
   });
 
   it('SMS code: only 123456 is accepted (development builds)', async () => {
     setMockScenario('normal');
-    await expect(authRepository.verifyCode({ phone: '699001122', code: '482913' })).rejects.toMatchObject({
+    await expect(authRepository.verifyCode({ phone: '600001122', code: '482913' })).rejects.toMatchObject({
       code: 'invalid_code',
     });
-    const result = await authRepository.verifyCode({ phone: '699001122', code: '123456' });
+    const result = await authRepository.verifyCode({ phone: '600001122', code: '123456' });
     expect(result.session.phoneMasked).toBe('+237 6•• •• 11 22');
   });
 

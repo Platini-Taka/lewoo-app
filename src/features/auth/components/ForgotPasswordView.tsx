@@ -4,6 +4,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TextInput } from 'react-native';
 
+import { DEV_SMS_CODE } from '@/shared/config/dev';
 import { useErrorText } from '@/shared/i18n';
 import {
   AppText,
@@ -142,9 +143,9 @@ function ResetStep({
           </>
         )}
       />
-      {__DEV__ ? (
+      {DEV_SMS_CODE ? (
         <AppText variant="caption" color="textSecondary">
-          {t('verifyCode.devHint')}
+          {t('devHints.smsCode', { code: DEV_SMS_CODE })}
         </AppText>
       ) : null}
       <TextLink label={t('forgotPassword.editPhone')} onPress={onEditPhone} />

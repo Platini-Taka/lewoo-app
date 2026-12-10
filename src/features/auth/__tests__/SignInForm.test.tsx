@@ -49,7 +49,7 @@ describe('SignInForm', () => {
   it('signs in: the session is stored with a token, never the password', async () => {
     setMockScenario('normal');
     await render(<SignInForm onForgotPassword={jest.fn()} />, { wrapper });
-    await fireEvent.changeText(screen.getByLabelText('Téléphone ou e-mail'), '699 00 11 22');
+    await fireEvent.changeText(screen.getByLabelText('Téléphone ou e-mail'), '600 00 11 22');
     await fireEvent.changeText(screen.getByLabelText('Mot de passe'), 'motdepasse');
     await fireEvent.press(screen.getByRole('button', { name: 'Se connecter' }));
     await waitFor(() => expect(useSessionStore.getState().status).toBe('signedIn'));

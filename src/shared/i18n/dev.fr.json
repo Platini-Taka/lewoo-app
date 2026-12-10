@@ -1,0 +1,128 @@
+{
+  "dev": {
+    "title": "Menu de développement",
+    "devOnly": "Visible uniquement en développement.",
+    "close": "Fermer le menu",
+    "openHint": "Appui long : menu de développement",
+    "scenario": "Scénario simulé",
+    "child": "Enfant sélectionné",
+    "noWatch": "Aucune montre dans ce scénario.",
+    "scenarios": {
+      "normal": {
+        "title": "Normal",
+        "description": "Nathan à l'école, Grâce à la maison."
+      },
+      "sos": {
+        "title": "SOS en cours",
+        "description": "Nathan a appuyé sur SOS il y a 1 min."
+      },
+      "offline": {
+        "title": "Montre hors ligne",
+        "description": "Grâce hors ligne depuis 14 h 12, batterie 8 %."
+      },
+      "lowBattery": {
+        "title": "Batterie faible",
+        "description": "Montre de Grâce à 8 %."
+      },
+      "empty": {
+        "title": "Aucune montre",
+        "description": "Compte créé, aucune montre liée."
+      },
+      "error": {
+        "title": "Erreur réseau",
+        "description": "Toutes les requêtes échouent."
+      }
+    },
+    "catalog": {
+      "title": "Catalogue des composants",
+      "description": "Tous les composants, en iOS et Android."
+    }
+  },
+  "devScreens": {
+    "title": "Écrans",
+    "notifications": "Notifications",
+    "sos": "Alerte SOS en cours",
+    "sosHint": "Choisissez le scénario « SOS en cours ».",
+    "offline": "Montre hors ligne",
+    "offlineHint": "Scénario « Montre hors ligne » pour Grâce.",
+    "newGeofence": "Nouvelle zone",
+    "newContact": "Nouveau contact",
+    "history": "Historique des trajets",
+    "call": "Appel vidéo",
+    "activity": "Activité",
+    "myWatches": "Mes montres",
+    "linkError": "QR code non reconnu",
+    "invitation": "Invitation reçue (lien)"
+  },
+  "devSession": {
+    "title": "Session simulée",
+    "status": "État : {{status}}",
+    "statuses": {
+      "signedOut": "non connecté",
+      "onboarding": "inscription en cours",
+      "signedIn": "connecté"
+    },
+    "step": "Étape atteinte : {{step}}",
+    "signOut": "Se déconnecter",
+    "signOutHint": "Retour à l'écran d'accueil.",
+    "resetOnboarding": "Réinitialiser l'inscription",
+    "resetOnboardingHint": "Recommencer à l'étape 1, comme un nouvel utilisateur."
+  },
+  "catalog": {
+    "title": "Catalogue des composants",
+    "sideBySide": "iOS et Android côte à côte",
+    "sideBySideHint": "Affiche les deux rendus l'un à côté de l'autre.",
+    "device": "Cet appareil",
+    "ios": "iOS",
+    "android": "Android",
+    "accuracy": "Précision GPS 8 m",
+    "buttons": "Boutons",
+    "primary": "Appeler",
+    "secondary": "Message",
+    "danger": "Éteindre à distance",
+    "disabled": "Indisponible",
+    "badges": "Badges",
+    "badgeSafe": "En sécurité",
+    "badgeWarning": "Batterie faible",
+    "badgeDanger": "SOS",
+    "badgeInfo": "Mode classe",
+    "badgeNeutral": "Hors ligne",
+    "chips": "Puces",
+    "chipChild1": "Nathan",
+    "chipChild2": "Grâce",
+    "chipAdd": "Ajouter",
+    "chipAddLabel": "Ajouter une montre",
+    "toggles": "Interrupteurs et lignes",
+    "classMode": "Mode classe",
+    "classModeDetail": "Lun.–ven. · 7 h 30–12 h, 13 h–15 h 30",
+    "nightMode": "Mode nuit",
+    "nightModeDetail": "Réseau coupé de 22 h à 6 h",
+    "history": "Historique des trajets",
+    "historyDetail": "Aujourd'hui · 3 déplacements",
+    "segmented": "Contrôle segmenté",
+    "frequency": "Fréquence de localisation",
+    "freq1m": "1 min",
+    "freq10m": "10 min",
+    "freq1h": "1 h",
+    "fields": "Champs",
+    "fieldName": "Nom complet",
+    "fieldNamePlaceholder": "Ex. : Aïcha N.",
+    "fieldPhone": "Numéro de téléphone",
+    "fieldPhonePlaceholder": "6XX XX XX XX",
+    "avatarAdult": "Aïcha",
+    "fieldPhoneHelp": "Pour le code de vérification et les alertes SOS par SMS.",
+    "fieldPhoneError": "Numéro incomplet : 9 chiffres attendus.",
+    "avatars": "Avatars",
+    "card": "Carte",
+    "cardTitle": "Nathan est à l'école",
+    "cardBody": "Bonapriso, Douala · depuis 7 h 42",
+    "states": "États",
+    "emptyTitle": "Aucun message",
+    "emptyMessage": "Les messages vocaux et texte de la montre apparaîtront ici.",
+    "map": "Carte (placeholder)",
+    "mapZone": "École"
+  },
+  "devHints": {
+    "smsCode": "Simulation (développement uniquement) : le code valide est {{code}}."
+  }
+}

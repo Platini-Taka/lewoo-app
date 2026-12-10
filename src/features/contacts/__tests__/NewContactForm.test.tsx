@@ -24,7 +24,7 @@ describe('NewContactForm', () => {
     setMockScenario('normal');
     const onSaved = jest.fn();
     await renderWithProviders(<NewContactForm watchId={NATHAN_WATCH_ID} onBack={jest.fn()} onSaved={onSaved} />);
-    await fill('Tonton', '690 12 34 56');
+    await fill('Tonton', '600 00 34 56');
     await fireEvent(screen.getByRole('switch', { name: 'Numéro SOS' }), 'valueChange', true);
     // By default the last SOS number is the one replaced.
     expect(screen.getByRole('radio', { name: '3. Tante Mireille' })).toBeChecked();
@@ -44,7 +44,7 @@ describe('NewContactForm', () => {
     setMockScenario('normal');
     const onSaved = jest.fn();
     await renderWithProviders(<NewContactForm watchId={NATHAN_WATCH_ID} onBack={jest.fn()} onSaved={onSaved} />);
-    await fill('Voisine', '677112233');
+    await fill('Voisine', '600002233');
     await fireEvent.press(screen.getByRole('button', { name: 'Enregistrer le contact' }));
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
   });

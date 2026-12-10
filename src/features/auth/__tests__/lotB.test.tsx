@@ -11,7 +11,7 @@ import { authRepository } from '../repository';
 describe('password reset', () => {
   it('repository: only the development code is accepted, the password is not returned', async () => {
     setMockScenario('normal');
-    const input = { phone: '699001122', password: 'nouveau-mdp', code: '000000' };
+    const input = { phone: '600001122', password: 'nouveau-mdp', code: '000000' };
     await expect(authRepository.resetPassword(input)).rejects.toMatchObject({ code: 'invalid_code' });
     await expect(authRepository.resetPassword({ ...input, code: '123456' })).resolves.toBeUndefined();
   });
@@ -20,7 +20,7 @@ describe('password reset', () => {
     setMockScenario('normal');
     const onDone = jest.fn();
     await renderWithProviders(<ForgotPasswordView onBack={jest.fn()} onDone={onDone} />);
-    await fireEvent.changeText(screen.getByLabelText('Numéro de téléphone, +237'), '699 00 11 22');
+    await fireEvent.changeText(screen.getByLabelText('Numéro de téléphone, +237'), '600 00 11 22');
     await fireEvent.press(screen.getByRole('button', { name: 'Recevoir un code' }));
     expect(await screen.findByText(/Code envoyé au \+237 6•• •• 11 22/)).toBeTruthy();
 
@@ -46,7 +46,7 @@ describe('SubscriptionView', () => {
     expect(screen.getByText('Résiliable à tout moment, sans frais.')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('radio', { name: 'MTN MoMo' }));
-    await fireEvent.changeText(screen.getByLabelText('Numéro du compte MTN MoMo, +237'), '677 88 99 00');
+    await fireEvent.changeText(screen.getByLabelText('Numéro du compte MTN MoMo, +237'), '600 00 99 00');
     await fireEvent.press(screen.getByRole('button', { name: 'Payer' }));
     expect(await screen.findByText('Passer à Lewoo Plus ?')).toBeTruthy();
     const pay = screen.getAllByRole('button', { name: 'Payer' });

@@ -12,7 +12,7 @@ describe('session store', () => {
 
   it('walks through the onboarding steps', () => {
     const store = useSessionStore.getState();
-    store.codeSent('699001122', { phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 }, new Date(0));
+    store.codeSent('600001122', { phoneMasked: '+237 6•• •• 11 22', codeLength: 6, resendAfterS: 30 }, new Date(0));
     expect(useSessionStore.getState()).toMatchObject({ status: 'onboarding', step: 'verify-code' });
     expect(useSessionStore.getState().verification?.resendAvailableAt).toBe('1970-01-01T00:00:30.000Z');
 

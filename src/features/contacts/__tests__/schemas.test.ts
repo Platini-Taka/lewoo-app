@@ -7,10 +7,10 @@ function firstError(result: { success: boolean; error?: { issues: { message: str
 }
 
 describe('contact form validation', () => {
-  const valid = { name: 'Mamie', phone: '6 99 00 11 22', canCall: true, isSos: false };
+  const valid = { name: 'Mamie', phone: '6 00 00 11 22', canCall: true, isSos: false };
 
   it('accepts a name and a +237 number, spaces removed', () => {
-    expect(contactFormSchema.parse(valid).phone).toBe('699001122');
+    expect(contactFormSchema.parse(valid).phone).toBe('600001122');
   });
 
   it('name required, at most 20 characters (watch screen)', () => {

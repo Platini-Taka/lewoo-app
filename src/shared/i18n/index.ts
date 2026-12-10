@@ -38,6 +38,15 @@ void i18n.use(initReactI18next).init({
   returnNull: false,
 });
 
+// Developer menu and component catalog texts: development builds only. With __DEV__ false,
+// Metro removes this branch before bundling, so these texts never ship to users.
+if (__DEV__) {
+  const devFr: typeof import('./dev.fr.json') = require('./dev.fr.json');
+  const devEn: typeof devFr = require('./dev.en.json');
+  i18n.addResourceBundle('fr', 'translation', devFr, true, true);
+  i18n.addResourceBundle('en', 'translation', devEn, true, true);
+}
+
 export { i18n };
 
 export { useErrorText } from './errors';

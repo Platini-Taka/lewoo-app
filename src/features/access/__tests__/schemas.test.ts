@@ -7,10 +7,10 @@ function firstError(result: { success: boolean; error?: { issues: { message: str
 }
 
 describe('invite form validation', () => {
-  const valid = { name: 'Oncle Paul', phone: '6 77 88 99 00', role: 'viewer', watchIds: ['watch-nathan'] };
+  const valid = { name: 'Oncle Paul', phone: '6 00 00 99 00', role: 'viewer', watchIds: ['watch-nathan'] };
 
   it('accepts a first name, a +237 number, a role and at least one child', () => {
-    expect(inviteFormSchema.parse(valid)).toMatchObject({ phone: '677889900', role: 'viewer' });
+    expect(inviteFormSchema.parse(valid)).toMatchObject({ phone: '600009900', role: 'viewer' });
   });
 
   it('first name required, number valid, one child at least', () => {

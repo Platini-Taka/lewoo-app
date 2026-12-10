@@ -18,7 +18,7 @@ describe('access repository', () => {
 
   it('an invited adult stays "invited" with a masked number', async () => {
     setMockScenario('normal');
-    const invited = await accessRepository.inviteMember({ name: 'Grand-père', phone: '677889900', role: 'viewer', watchIds: ['watch-nathan'] });
+    const invited = await accessRepository.inviteMember({ name: 'Grand-père', phone: '600009900', role: 'viewer', watchIds: ['watch-nathan'] });
     expect(invited).toMatchObject({ status: 'invited', role: 'viewer', phoneMasked: '+237 6•• •• 99 00' });
   });
 

@@ -9,16 +9,16 @@ function firstError(result: { success: boolean; error?: { issues: { message: str
 
 describe('auth form validation', () => {
   it('sign-in: a Cameroon mobile number or an e-mail, and a password', () => {
-    expect(firstError(signInSchema.safeParse({ identifier: '6 99 00 11 22', password: 'x' }))).toBeNull();
+    expect(firstError(signInSchema.safeParse({ identifier: '6 00 00 11 22', password: 'x' }))).toBeNull();
     expect(firstError(signInSchema.safeParse({ identifier: 'parent@example.com', password: 'x' }))).toBeNull();
     expect(firstError(signInSchema.safeParse({ identifier: '123', password: 'x' }))).toBe('validation.identifierInvalid');
     expect(firstError(signInSchema.safeParse({ identifier: '', password: 'x' }))).toBe('validation.required');
-    expect(firstError(signInSchema.safeParse({ identifier: '699001122', password: '' }))).toBe('validation.required');
+    expect(firstError(signInSchema.safeParse({ identifier: '600001122', password: '' }))).toBe('validation.required');
   });
 
   it('sign-up: name length, +237 number, optional e-mail, 8-character password, terms accepted', () => {
-    const valid = { name: 'Aïcha', phone: '699 00 11 22', email: '', password: 'motdepasse', acceptedTerms: true };
-    expect(signUpSchema.parse(valid).phone).toBe('699001122');
+    const valid = { name: 'Aïcha', phone: '600 00 11 22', email: '', password: 'motdepasse', acceptedTerms: true };
+    expect(signUpSchema.parse(valid).phone).toBe('600001122');
     expect(firstError(signUpSchema.safeParse({ ...valid, name: 'A' }))).toBe('validation.nameTooShort');
     expect(firstError(signUpSchema.safeParse({ ...valid, phone: '599001122' }))).toBe('validation.phoneInvalid');
     expect(firstError(signUpSchema.safeParse({ ...valid, email: 'pas-un-mail' }))).toBe('validation.emailInvalid');
@@ -27,8 +27,8 @@ describe('auth form validation', () => {
   });
 
   it('SMS code: exactly 6 digits', () => {
-    expect(firstError(verifyCodeSchema.safeParse({ phone: '699001122', code: '123456' }))).toBeNull();
-    expect(firstError(verifyCodeSchema.safeParse({ phone: '699001122', code: '12345' }))).toBe('validation.codeIncomplete');
+    expect(firstError(verifyCodeSchema.safeParse({ phone: '600001122', code: '123456' }))).toBeNull();
+    expect(firstError(verifyCodeSchema.safeParse({ phone: '600001122', code: '12345' }))).toBe('validation.codeIncomplete');
   });
 
   it('new password: code, strength and matching confirmation', () => {
@@ -41,7 +41,7 @@ describe('auth form validation', () => {
   });
 
   it('payment: mobile money needs a +237 number, the card needs nothing', () => {
-    expect(firstError(paymentFormSchema.safeParse({ method: 'orange_money', phone: '699001122' }))).toBeNull();
+    expect(firstError(paymentFormSchema.safeParse({ method: 'orange_money', phone: '600001122' }))).toBeNull();
     expect(firstError(paymentFormSchema.safeParse({ method: 'mtn_momo', phone: '' }))).toBe('validation.required');
     expect(firstError(paymentFormSchema.safeParse({ method: 'card' }))).toBeNull();
   });

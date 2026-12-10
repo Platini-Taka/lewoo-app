@@ -1,0 +1,128 @@
+{
+  "dev": {
+    "title": "Developer menu",
+    "devOnly": "Only visible in development.",
+    "close": "Close the menu",
+    "openHint": "Long press: developer menu",
+    "scenario": "Simulated scenario",
+    "child": "Selected child",
+    "noWatch": "No watch in this scenario.",
+    "scenarios": {
+      "normal": {
+        "title": "Normal",
+        "description": "Nathan at school, Grâce at home."
+      },
+      "sos": {
+        "title": "SOS in progress",
+        "description": "Nathan pressed SOS 1 min ago."
+      },
+      "offline": {
+        "title": "Watch offline",
+        "description": "Grâce offline since 14:12, battery 8%."
+      },
+      "lowBattery": {
+        "title": "Low battery",
+        "description": "Grâce's watch at 8%."
+      },
+      "empty": {
+        "title": "No watch",
+        "description": "Account created, no watch linked."
+      },
+      "error": {
+        "title": "Network error",
+        "description": "Every request fails."
+      }
+    },
+    "catalog": {
+      "title": "Component catalog",
+      "description": "Every component, on iOS and Android."
+    }
+  },
+  "devScreens": {
+    "title": "Screens",
+    "notifications": "Notifications",
+    "sos": "Active SOS alert",
+    "sosHint": "Choose the \"SOS in progress\" scenario.",
+    "offline": "Offline watch",
+    "offlineHint": "\"Offline watch\" scenario for Grâce.",
+    "newGeofence": "New zone",
+    "newContact": "New contact",
+    "history": "Trip history",
+    "call": "Video call",
+    "activity": "Activity",
+    "myWatches": "My watches",
+    "linkError": "QR code not recognised",
+    "invitation": "Received invitation (link)"
+  },
+  "devSession": {
+    "title": "Simulated session",
+    "status": "Status: {{status}}",
+    "statuses": {
+      "signedOut": "signed out",
+      "onboarding": "sign-up in progress",
+      "signedIn": "signed in"
+    },
+    "step": "Step reached: {{step}}",
+    "signOut": "Sign out",
+    "signOutHint": "Back to the welcome screen.",
+    "resetOnboarding": "Reset sign-up",
+    "resetOnboardingHint": "Start again at step 1, as a new user."
+  },
+  "catalog": {
+    "title": "Component catalog",
+    "sideBySide": "iOS and Android side by side",
+    "sideBySideHint": "Shows both renderings next to each other.",
+    "device": "This device",
+    "ios": "iOS",
+    "android": "Android",
+    "accuracy": "GPS accuracy 8 m",
+    "buttons": "Buttons",
+    "primary": "Call",
+    "secondary": "Message",
+    "danger": "Turn off remotely",
+    "disabled": "Unavailable",
+    "badges": "Badges",
+    "badgeSafe": "Safe",
+    "badgeWarning": "Low battery",
+    "badgeDanger": "SOS",
+    "badgeInfo": "Class mode",
+    "badgeNeutral": "Offline",
+    "chips": "Chips",
+    "chipChild1": "Nathan",
+    "chipChild2": "Grâce",
+    "chipAdd": "Add",
+    "chipAddLabel": "Add a watch",
+    "toggles": "Toggles and rows",
+    "classMode": "Class mode",
+    "classModeDetail": "Mon–Fri · 7:30–12:00, 13:00–15:30",
+    "nightMode": "Night mode",
+    "nightModeDetail": "Network off from 22:00 to 6:00",
+    "history": "Trip history",
+    "historyDetail": "Today · 3 trips",
+    "segmented": "Segmented control",
+    "frequency": "Location frequency",
+    "freq1m": "1 min",
+    "freq10m": "10 min",
+    "freq1h": "1 h",
+    "fields": "Fields",
+    "fieldName": "Full name",
+    "fieldNamePlaceholder": "e.g. Aïcha N.",
+    "fieldPhone": "Phone number",
+    "fieldPhonePlaceholder": "6XX XX XX XX",
+    "avatarAdult": "Aïcha",
+    "fieldPhoneHelp": "For the verification code and SOS alerts by SMS.",
+    "fieldPhoneError": "Incomplete number: 9 digits expected.",
+    "avatars": "Avatars",
+    "card": "Card",
+    "cardTitle": "Nathan is at school",
+    "cardBody": "Bonapriso, Douala · since 7:42",
+    "states": "States",
+    "emptyTitle": "No messages",
+    "emptyMessage": "Voice and text messages from the watch will appear here.",
+    "map": "Map (placeholder)",
+    "mapZone": "School"
+  },
+  "devHints": {
+    "smsCode": "Simulation (development only): the valid code is {{code}}."
+  }
+}

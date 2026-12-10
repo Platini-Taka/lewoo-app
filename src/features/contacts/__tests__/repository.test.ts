@@ -8,7 +8,7 @@ import { contactsRepository } from '../repository';
 const newContact = (name: string, sosOrder: 1 | 2 | 3 | null = null) => ({
   watchId: NATHAN_WATCH_ID,
   name,
-  phone: '690123456',
+  phone: '600003456',
   canCall: true,
   sosOrder,
 });
@@ -55,7 +55,7 @@ describe('contacts repository', () => {
     setMockScenario('normal');
     const created = await contactsRepository.createContact(newContact('Cousin'));
     expect(created.phoneMasked).toBe('+237 6•• •• 34 56');
-    expect(JSON.stringify(created)).not.toContain('690123456');
+    expect(JSON.stringify(created)).not.toContain('600003456');
   });
 
   it('refuses a 16th contact', async () => {
