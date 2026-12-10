@@ -193,7 +193,8 @@
     "relationRequired": "Choose your relationship to the child.",
     "zoneNameTooLong": "30 characters maximum.",
     "alertRequired": "Choose at least one alert.",
-    "contactNameTooLong": "20 characters maximum (watch screen)."
+    "contactNameTooLong": "20 characters maximum (watch screen).",
+    "messageTooLong": "Too long for the watch screen."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -699,5 +700,36 @@
     "powerOffTitle": "Turn off {{name}}'s watch?",
     "powerOffMessage": "You will no longer see its location and it cannot call, even for SOS, until {{name}} turns it back on.",
     "powerOffConfirm": "Turn off the watch"
+  },
+  "chat": {
+    "call": "Call the watch",
+    "videoCall": "Video call",
+    "online": "Watch online · battery {{battery}}",
+    "offline": "Watch offline since {{time}}",
+    "emptyTitle": "No messages",
+    "emptyMessage": "Write to {{name}}: the message shows on the watch.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "status": {
+      "listened": "listened",
+      "new": "new",
+      "read": "read",
+      "sent": "sent",
+      "delivered": "received by the watch",
+      "readOnWatch": "read on the watch",
+      "listenedOnWatch": "listened on the watch"
+    },
+    "playA11y_one": "Play the {{count}}-second message",
+    "playA11y_other": "Play the {{count}}-second message",
+    "playNewA11y_one": "Play the new {{count}}-second message",
+    "playNewA11y_other": "Play the new {{count}}-second message",
+    "textLabel": "Text message",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "counterA11y": "{{count}} of {{max}} characters",
+    "micA11y": "Hold to record a voice message",
+    "micHint": "Hold the microphone for a voice message of up to {{seconds}} seconds.",
+    "voiceSoon": "Voice message recording will come in a later version.",
+    "queued": "{{name}}'s watch is offline: your messages will be delivered when it reconnects."
   }
 }

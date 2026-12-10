@@ -1,9 +1,8 @@
-import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 
-import { ComingSoon } from '@/shared/ui';
+import { ConversationView } from '@/features/chat';
 
-// Placeholder until step 3.3.
 export default function MessagesScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.messages')} />;
+  const call = (watchId: string) => router.push({ pathname: '/call', params: { watchId } });
+  return <ConversationView onCall={call} onVideoCall={call} onAddWatch={() => router.push('/prepare-watch')} />;
 }

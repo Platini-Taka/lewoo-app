@@ -193,7 +193,8 @@
     "relationRequired": "Choisissez votre lien avec l'enfant.",
     "zoneNameTooLong": "30 caractères maximum.",
     "alertRequired": "Choisissez au moins une alerte.",
-    "contactNameTooLong": "20 caractères maximum (écran de la montre)."
+    "contactNameTooLong": "20 caractères maximum (écran de la montre).",
+    "messageTooLong": "Trop long pour l'écran de la montre."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -699,5 +700,36 @@
     "powerOffTitle": "Éteindre la montre de {{name}} ?",
     "powerOffMessage": "Vous ne verrez plus sa position et elle ne pourra plus appeler, même en SOS, jusqu'à ce que {{name}} la rallume.",
     "powerOffConfirm": "Éteindre la montre"
+  },
+  "chat": {
+    "call": "Appeler la montre",
+    "videoCall": "Appel vidéo",
+    "online": "Montre en ligne · batterie {{battery}}",
+    "offline": "Montre hors ligne depuis {{time}}",
+    "emptyTitle": "Aucun message",
+    "emptyMessage": "Écrivez à {{name}} : le message s'affiche sur sa montre.",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "status": {
+      "listened": "écouté",
+      "new": "nouveau",
+      "read": "lu",
+      "sent": "envoyé",
+      "delivered": "reçu par la montre",
+      "readOnWatch": "lu sur la montre",
+      "listenedOnWatch": "écouté sur la montre"
+    },
+    "playA11y_one": "Écouter le message de {{count}} seconde",
+    "playA11y_other": "Écouter le message de {{count}} secondes",
+    "playNewA11y_one": "Écouter le nouveau message de {{count}} seconde",
+    "playNewA11y_other": "Écouter le nouveau message de {{count}} secondes",
+    "textLabel": "Message texte",
+    "placeholder": "Écrire un message",
+    "send": "Envoyer",
+    "counterA11y": "{{count}} caractères sur {{max}}",
+    "micA11y": "Maintenir pour enregistrer un message vocal",
+    "micHint": "Maintenez le micro pour un message vocal de {{seconds}} secondes maximum.",
+    "voiceSoon": "L'enregistrement des messages vocaux arrivera dans une prochaine version.",
+    "queued": "La montre de {{name}} est hors ligne : vos messages lui seront remis à sa reconnexion."
   }
 }
