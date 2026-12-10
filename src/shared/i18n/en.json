@@ -36,12 +36,11 @@
     "noWatchMessage": "Link a watch to see its location and receive its alerts."
   },
   "tabs": {
-    "map": "Map",
-    "alerts": "Alerts",
+    "health": "Health",
+    "position": "Position",
+    "contacts": "Contacts",
     "messages": "Messages",
-    "family": "Family",
-    "watch": "Watch",
-    "unreadAlerts": "new alerts"
+    "watch": "Watch"
   },
   "screens": {
     "call": "Video call",
@@ -67,7 +66,11 @@
     "contactNameTooLong": "20 characters maximum (watch screen).",
     "messageTooLong": "Too long for the watch screen.",
     "passwordMismatch": "The two passwords do not match.",
-    "childRequired": "Choose at least one child."
+    "childRequired": "Choose at least one child.",
+    "thresholdRequired": "Enter your threshold.",
+    "thresholdInvalid": "Enter a positive number.",
+    "channelRequired": "Choose Notification, SMS or both.",
+    "consentRequired": "Tick the box to turn tracking on."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -486,9 +489,6 @@
   },
   "family": {
     "noWatch": "Add your child's watch to manage family and contacts.",
-    "sosTitle_one": "SOS numbers · {{count}} of {{max}}",
-    "sosTitle_other": "SOS numbers · {{count}} of {{max}}",
-    "callOrder": "Call order",
     "noSos": "No SOS number: the watch will call nobody in an emergency.",
     "adultsTitle": "Adults allowed in the app",
     "invite": "Invite",
@@ -504,14 +504,27 @@
       "parent": "Location, messages, alerts",
       "viewer": "Location and SOS alerts"
     },
-    "bookTitle_one": "Watch phone book · {{count}} of {{max}}",
-    "bookTitle_other": "Watch phone book · {{count}} of {{max}}",
     "emptyBook": "No other contact. Only saved numbers can call the watch.",
     "canCall": "Can call",
     "cannotCall": "Cannot call",
     "addContact": "Add a contact",
     "bookFull": "The phone book is full ({{max}} contacts): delete a contact to add one.",
     "noContactRight": "Only the administrator can change the watch phone book."
+  },
+  "contactsTab": {
+    "title": "Emergency contacts",
+    "sosInfo": "When {{name}} presses SOS, the watch calls these numbers in order until someone answers.",
+    "sosTitle_one": "Called on SOS · {{count}} of {{max}}",
+    "sosTitle_other": "Called on SOS · {{count}} of {{max}}",
+    "reorder": "Change order",
+    "reorderDone": "Done",
+    "moveUp": "Move {{name}} up the call order",
+    "moveDown": "Move {{name}} down the call order",
+    "bookTitle_one": "Allowed contacts · {{count}} of {{max}}",
+    "bookTitle_other": "Allowed contacts · {{count}} of {{max}}"
+  },
+  "appAccess": {
+    "subtitle": "The adults who can follow your children, and what each one can do."
   },
   "children": {
     "selectA11y": "Show {{name}}",
@@ -591,10 +604,7 @@
     "queued": "{{name}}'s watch is offline: your messages will be delivered when it reconnects."
   },
   "zonesTab": {
-    "title": "Zones and alerts",
-    "zones": "Zones",
-    "received": "Received alerts",
-    "segmentA11y": "Show zones or received alerts",
+    "title": "Safe zones",
     "mapA11y_one": "Map of {{count}} safe zone",
     "mapA11y_other": "Map of {{count}} safe zones",
     "detail": "Radius {{radius}} m · {{when}}",
@@ -629,11 +639,89 @@
     "message": "Message",
     "trips": "Trips"
   },
+  "positionTab": {
+    "title": "Position",
+    "map": "Map",
+    "history": "Trips",
+    "zones": "Zones",
+    "switchA11y": "Position tab view"
+  },
+  "health": {
+    "title": "Health",
+    "medicalNote": "Indicative measures, not medical advice.",
+    "metrics": {
+      "heart": "Heart",
+      "oxygen": "Oxygen",
+      "temperature": "Temperature",
+      "sleep": "Sleep",
+      "activity": "Activity"
+    },
+    "invite": {
+      "title": "Track {{name}}'s health?",
+      "message": "Turn tracking on to see their activity, their sleep and, if their watch allows it, their heart, oxygen and temperature. Nothing is shown without your consent.",
+      "action": "Turn on health tracking"
+    },
+    "trackingOn": "Health tracking on for {{name}}",
+    "measuredBy": "Measured by their watch: {{metrics}}",
+    "alertsRow": "Health alerts",
+    "alertsOff": "Off",
+    "alertsOn_one": "{{count}} alert on",
+    "alertsOn_other": "{{count}} alerts on"
+  },
+  "healthConsent": {
+    "title": "Track {{name}}'s health?",
+    "intro": "Activity and sleep and, if their watch allows it, heart rate, oxygen and temperature.",
+    "private": {
+      "title": "Private",
+      "text": "Only the allowed adults see this data."
+    },
+    "erasable": {
+      "title": "Erasable",
+      "text": "You can stop tracking and erase everything at any time."
+    },
+    "indicative": {
+      "title": "Indicative",
+      "text": "These measures do not replace medical advice."
+    },
+    "accept": "I agree to the tracking of my child's health, under the privacy policy.",
+    "privacyLink": "Read the privacy policy",
+    "activate": "Turn on health tracking",
+    "later": "Later",
+    "note": "Without health tracking, location and SOS alerts work as usual."
+  },
+  "healthAlerts": {
+    "title": "Health alerts",
+    "subtitle": "Off by default. You choose what alerts you.",
+    "warning": "Watch measures can be wrong. An alert does not replace medical advice: if in doubt, see a doctor.",
+    "heartHigh": {
+      "title": "High heart rate",
+      "hint": "When a resting measure goes above your threshold"
+    },
+    "temperatureHigh": {
+      "title": "High temperature",
+      "hint": "When a wrist measure goes above your threshold"
+    },
+    "oxygenLow": {
+      "title": "Low oxygen",
+      "hint": "When a measure drops below your threshold"
+    },
+    "notMeasured": "{{name}}'s watch does not measure this.",
+    "threshold": "Threshold you choose ({{unit}})",
+    "channels": "Receive by",
+    "notification": "Notification",
+    "sms": "SMS",
+    "save": "Save"
+  },
+  "units": {
+    "bpm": "bpm",
+    "celsius": "°C",
+    "percent": "%"
+  },
   "settings": {
     "title": "Settings",
     "account": "Account",
     "security": "Password and security",
-    "adults": "Allowed adults",
+    "adults": "App access",
     "myWatches": "My watches",
     "count_one": "{{count}}",
     "count_other": "{{count}}",
@@ -699,6 +787,8 @@
     "days_other": "{{count}} days",
     "retentionHint_one": "Positions are erased after {{count}} day. Voice messages and photos: erased after 30 days.",
     "retentionHint_other": "Positions are erased after {{count}} days. Voice messages and photos: erased after 30 days.",
+    "healthData": "Health data",
+    "healthMetrics": "Heart, oxygen, temperature, sleep",
     "data": "Your data",
     "export": "Download my data",
     "exportRequested": "Request saved: a download link will be sent to you by SMS (simulated).",

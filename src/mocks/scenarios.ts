@@ -10,6 +10,7 @@ import {
   buildGeofences,
   buildGraceAtHome,
   buildGraceWatch,
+  graceLastSeen,
   buildMembers,
   buildMessages,
   buildNathanAtSchool,
@@ -20,16 +21,18 @@ import {
   momSession,
 } from './family';
 import { buildActivities } from './activity';
+import { HEALTH_DATA_POLICY, buildHealthConsents } from './health';
 import { PLACES } from './places';
-import { daysBefore, iso, latestAt, minutesBefore } from './time';
+import { daysBefore, iso, minutesBefore } from './time';
 import type { MockDb } from './types';
 
 /**
  * One dataset per scenario (developer menu):
- * - normal: Nathan at school (online, 76 %, GPS 8 m), Grâce at home, online.
+ * - normal: Nathan at school (online, 76 %, GPS 8 m), Grâce's watch offline since 14:12 with
+ *   8 % battery, last seen at home (mockups); its offline alert is already read.
  * - sos: Nathan pressed SOS one minute ago in Akwa (GPS 12 m), nobody handled it yet.
- * - offline: Grâce's watch offline since 14:12, battery 8 %, last seen at home.
- * - lowBattery: Grâce online at home with 8 % battery.
+ * - offline: as normal, with Grâce's offline alert still unread.
+ * - lowBattery: Grâce back online at home with 8 % battery.
  * - empty: signed in, no watch linked yet (onboarding).
  * - error: same data as normal, but every request fails (see runtime.ts).
  */
@@ -48,13 +51,16 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
       activities: [],
       locationViews: [],
       invitations: [],
+      healthConsents: [],
+      healthAlertSettings: [],
+      healthDataPolicy: { ...HEALTH_DATA_POLICY },
     };
   }
 
   const db: MockDb = {
     session: { ...momSession },
     watches: [buildNathanWatch(now), buildGraceWatch(now)],
-    lastPositions: [buildNathanAtSchool(now), buildGraceAtHome(minutesBefore(4, now))],
+    lastPositions: [buildNathanAtSchool(now), buildGraceAtHome(graceLastSeen(now))],
     // Way to school on 4 of the last 5 days (no trip 2 days ago: day off).
     trips: [0, 1, 3, 4].map((days) => buildTrip(NATHAN_WATCH_ID, buildNathanTrip(daysBefore(now, days)))),
     geofences: buildGeofences(),
@@ -65,6 +71,9 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
     activities: buildActivities(now),
     locationViews: buildLocationViews(now),
     invitations: buildInvitations(),
+    healthConsents: buildHealthConsents(now),
+    healthAlertSettings: [],
+    healthDataPolicy: { ...HEALTH_DATA_POLICY },
   };
 
   switch (scenario) {
@@ -72,13 +81,14 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
       applySos(db, now);
       break;
     case 'offline':
-      applyGraceOffline(db, now);
+      addGraceOfflineAlert(db, now, false);
       break;
     case 'lowBattery':
       applyGraceLowBattery(db, now);
       break;
     case 'normal':
     case 'error':
+      addGraceOfflineAlert(db, now, true);
       break;
   }
   return db;
@@ -124,30 +134,28 @@ function applySos(db: MockDb, now: Date): void {
   });
 }
 
-function applyGraceOffline(db: MockDb, now: Date): void {
-  const lastSeen = latestAt(14, 12, now);
-  db.watches = db.watches.map((watch) =>
-    watch.id === GRACE_WATCH_ID
-      ? { ...watch, online: false, battery: 8, lastSeenAt: iso(lastSeen), network: { ...watch.network, type: 'none', signal: 0 } }
-      : watch,
-  );
-  db.lastPositions = db.lastPositions.map((last) =>
-    last.watchId === GRACE_WATCH_ID ? buildGraceAtHome(lastSeen) : last,
-  );
+function addGraceOfflineAlert(db: MockDb, now: Date, read: boolean): void {
+  const lastSeen = graceLastSeen(now);
   db.alerts.unshift({
     id: 'alert-grace-offline',
     watchId: GRACE_WATCH_ID,
     type: 'offline',
     // Raised once the watch has been silent for 10 minutes.
     createdAt: iso(new Date(lastSeen.getTime() + 10 * 60_000)),
-    read: false,
+    read,
     handledBy: null,
     details: { lastSeenAt: iso(lastSeen) },
   });
 }
 
 function applyGraceLowBattery(db: MockDb, now: Date): void {
-  db.watches = db.watches.map((watch) => (watch.id === GRACE_WATCH_ID ? { ...watch, battery: 8 } : watch));
+  const seen = minutesBefore(4, now);
+  db.watches = db.watches.map((watch) =>
+    watch.id === GRACE_WATCH_ID
+      ? { ...watch, online: true, battery: 8, lastSeenAt: iso(seen), network: { type: '4g', operator: 'mtn', signal: 4 } }
+      : watch,
+  );
+  db.lastPositions = db.lastPositions.map((last) => (last.watchId === GRACE_WATCH_ID ? buildGraceAtHome(seen) : last));
   db.alerts.unshift({
     id: 'alert-grace-battery',
     watchId: GRACE_WATCH_ID,

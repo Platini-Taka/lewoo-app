@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,7 +12,6 @@ import { formatPercent } from '@/shared/lib/formatting';
 import { AppMap, DEFAULT_MAP_CENTER, ZONE_CIRCLE_TONES, type MapCircle } from '@/shared/map';
 import { colors, radius, shadows, spacing, usePlatformTokens } from '@/shared/theme';
 import {
-  AppLogo,
   AppText,
   Badge,
   Button,
@@ -30,7 +30,8 @@ import type { Position } from '../types';
 export interface MapHomeViewProps {
   unreadAlerts: number;
   onOpenNotifications: () => void;
-  onOpenSettings: () => void;
+  /** Under the child switcher (Position tab: Map / Trips / Zones switch). */
+  header?: ReactNode;
   onAddWatch: () => void;
   onCall: (watchId: string) => void;
   onMessage: () => void;
@@ -122,18 +123,21 @@ export function MapHomeView(props: MapHomeViewProps) {
 
       <SafeAreaView edges={['top']} style={styles.top} pointerEvents="box-none">
         <View style={[styles.topBar, shadows.sm]}>
-          <View style={styles.flex}>
-            <AppLogo />
+          <View style={styles.titleIcon}>
+            <Icon name="location" size={20} color="onPrimary" />
           </View>
+          <AppText variant="headline" color="text" accessibilityRole="header" style={styles.flex}>
+            {t('positionTab.title')}
+          </AppText>
           <View>
             <IconButton icon="notifications-outline" accessibilityLabel={props.unreadAlerts > 0 ? t('mapTab.notificationsUnread', { count: props.unreadAlerts }) : t('mapTab.notifications')} onPress={props.onOpenNotifications} />
             {props.unreadAlerts > 0 ? <View style={styles.dot} pointerEvents="none" /> : null}
           </View>
-          <IconButton icon="settings-outline" accessibilityLabel={t('mapTab.settings')} onPress={props.onOpenSettings} />
         </View>
         {selected.watches.length > 0 ? (
           <ChildSwitcher watches={selected.watches} selectedId={watch?.id} onSelect={selectWatch} onAdd={props.onAddWatch} />
         ) : null}
+        {props.header ? <View style={[styles.switchFrame, shadows.sm]}>{props.header}</View> : null}
       </SafeAreaView>
 
       <View style={styles.bottom} pointerEvents="box-none">
@@ -286,6 +290,16 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     backgroundColor: colors.surface,
   },
+  titleIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.xs,
+    backgroundColor: colors.primary,
+  },
+  switchFrame: { borderRadius: radius.md, backgroundColor: colors.surface },
   dot: {
     position: 'absolute',
     top: 8,

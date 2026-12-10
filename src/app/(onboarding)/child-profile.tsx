@@ -16,10 +16,10 @@ export default function ChildProfileScreen() {
       firstPositionAt={draft.firstPositionAt}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/link-watch'))}
       onLinkWatch={() => router.replace('/link-watch')}
-      // The new watch is already selected (useCreateWatch): open the map on the child.
+      // The new watch is already selected (useCreateWatch): ask for the health consent next.
       onCreated={() => {
         onboardingCompleted();
-        router.replace('/map');
+        router.replace({ pathname: '/health-consent', params: { from: 'sign-up' } });
       }}
     />
   );

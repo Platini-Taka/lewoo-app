@@ -19,12 +19,12 @@ src/
 ├─ app/                         routes uniquement, écrans courts
 │  ├─ _layout.tsx               polices, thème, fournisseurs (React Query, i18n)
 │  ├─ (auth)/                   welcome, sign-in, forgot-password, invitation
-│  ├─ (onboarding)/             sign-up, verify-code, prepare-watch, link-watch, child-profile
-│  ├─ (tabs)/                   _layout, map (accueil), alerts, messages, family, watch
+│  ├─ (onboarding)/             sign-up, verify-code, prepare-watch, link-watch, child-profile, health-consent
+│  ├─ (tabs)/                   _layout, health/ (accueil : index, alerts), position/ (index = carte, history, zones), contacts, messages, watch
 │  ├─ sos.tsx, call.tsx, notifications.tsx
-│  ├─ settings/                 index, notifications, subscription, privacy, help, invite
-│  └─ watch/                    history, new-geofence, new-contact, offline, activity, my-watches
-├─ features/                    un dossier par domaine : auth, watches, location, geofences, alerts, contacts, chat, access
+│  ├─ settings/                 index, access, notifications, subscription, privacy, help, invite
+│  └─ watch/                    new-geofence, new-contact, offline, activity, my-watches
+├─ features/                    un dossier par domaine : auth, watches, location, geofences, alerts, contacts, chat, access, health
 │  └─ <domaine>/  components/, repository.ts, hooks.ts, schemas.ts, types.ts, index.ts
 ├─ shared/
 │  ├─ ui/        Button, Card, Badge, Chip, Toggle, Field, ListRow, SegmentedControl, Avatar, EmptyState, ErrorState
@@ -46,10 +46,12 @@ src/
 - `index.ts` d'un domaine n'exporte que les hooks, les types publics et les composants de `components/` (jamais le dépôt, le store ni les schémas).
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Seuls les `repository.mock.ts` (et les tests) lisent `mocks/`. Règle ESLint `no-restricted-imports` qui l'impose.
 - Listes longues (conversation, notifications) : `FlatList` / `SectionList`.
-- Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / carte) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement (`shared/config/dev.ts`, absent des builds de production). Les textes du menu de développement et du catalogue sont dans `shared/i18n/dev.fr.json` / `dev.en.json`, chargés en `__DEV__` seulement.
+- Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / Santé) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement (`shared/config/dev.ts`, absent des builds de production). Les textes du menu de développement et du catalogue sont dans `shared/i18n/dev.fr.json` / `dev.en.json`, chargés en `__DEV__` seulement.
 - Préférences du compte (notifications, conservation de l'historique) : `store/preferencesStore.ts`, Zustand persisté via `shared/lib/secureStorage.ts`, conservées après redémarrage. Les alertes SOS ne sont pas désactivables.
 - Abonnement : prix et limites des formules dans `shared/config/subscription.ts` (seul endroit). Paiement entièrement simulé : aucune donnée de carte saisie, validation mobile money simulée.
 - Invitation d'un adulte : lien profond `lewoo://invitation/<token>` (route `(auth)/invitation/[token]`, ouverte quel que soit l'état de session). Jeton de démonstration `demo-invitation` dans le menu de développement.
+- Navigation : onglets Santé, Position, Contacts, Messages, Montre. Santé est l'écran d'arrivée après connexion (`features/auth/routing.ts`). Position est une pile (carte, trajets, zones) avec le sélecteur `PositionSwitch` ; `openPositionView()` (features/location) passe d'une vue à l'autre. Contacts = contacts d'urgence de la montre ; les adultes ayant accès à l'app sont dans Paramètres › Accès à l'application. La liste des alertes s'ouvre avec la cloche (écran `notifications`).
+- Santé : consentement par enfant enregistré dans le dépôt `features/health` (écran `health-consent`, après le profil de l'enfant ou depuis l'onglet Santé). Sans consentement, l'onglet Santé n'affiche qu'une invitation. Les mesures disponibles viennent de `watch.capabilities.healthMetrics`. Alertes santé désactivées par défaut, seuils choisis par le parent, jamais pré-remplis.
 - SOS : un SOS non pris en charge ouvre l'écran plein `sos/[alertId]` (`useOpenActiveSos()` dans `_layout.tsx`). Lien profond prévu pour les notifications push : `lewoo://sos/<alertId>` (schéma `lewoo` dans app.json).
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
 - La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.
@@ -90,12 +92,12 @@ Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'ic�
 - Cibles tactiles d'au moins 44 px, contraste du texte d'au moins 4,5:1, `accessibilityLabel` sur chaque bouton icône.
 - Icônes : un seul jeu cohérent en trait, celui fourni avec Expo (`@expo/vector-icons`). Pas d'emoji.
 - iOS : grands titres et barre d'onglets simple. Android : barre d'application et barre de navigation Material avec pastille sur l'onglet actif, bouton flottant « Localiser » sur la carte.
-- Onglets : Carte, Alertes, Messages, Famille, Montre.
+- Onglets : Santé, Position, Contacts, Messages, Montre (icônes Ionicons fitness, location, people, chatbubble, watch).
 
 ## Données simulées
 
 - Famille : Maman (Aïcha, administratrice), Papa (parent), Tante Mireille (lecture seule).
-- Enfants : Nathan (montre en ligne, à l'école, batterie 76 %, GPS précision 8 m) et Grâce (hors ligne depuis 14 h 12, batterie 8 %).
+- Enfants : Nathan (montre avec capteurs santé, en ligne, à l'école, batterie 76 %, GPS précision 8 m) et Grâce (montre actuelle : activité et sommeil seulement ; hors ligne depuis 14 h 12, batterie 8 %, dans le scénario normal).
 - Coordonnées réelles à Douala pour la maison, l'école et un trajet (6 h 58 → 7 h 42).
 - Chaque position a une source (`gps`, `wifi`, `lbs`), une précision en mètres et une heure.
 - Zones Maison (250 m) et École (300 m). Messages vocaux et texte avec état lu ou reçu. Alertes SOS, zone, batterie, hors ligne.
@@ -111,6 +113,7 @@ Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'ic�
 5. Écrans secondaires.
 6. Compte et paramètres. Menu de développement caché pour changer de scénario.
 7. Finition de la phase « interfaces » (tag `v0.1.0-interfaces`). Suite : brancher cartes, API et animations selon [docs/branchements.md](docs/branchements.md).
+8. Santé (maquette, page « Santé (nouveau) ») : 0 bis navigation réorganisée autour de la santé (fait) ; puis jetons de design, modèle et mock, composants, écrans, animations légères.
 
 ## Vérifications à chaque étape
 

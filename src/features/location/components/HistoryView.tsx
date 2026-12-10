@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -29,13 +29,15 @@ import type { Position, Trip } from '../types';
 export interface HistoryViewProps {
   watchId: string | undefined;
   onBack: () => void;
+  /** Shown under the title (Position tab: Map / Trips / Zones switch). */
+  header?: ReactNode;
 }
 
 const DAY_COUNT = 5;
 const MAP_HEIGHT = 240;
 
 /** A child's trips, day by day: route on the map, key figures, steps with their source. */
-export function HistoryView({ watchId, onBack }: HistoryViewProps) {
+export function HistoryView({ watchId, onBack, header }: HistoryViewProps) {
   const { t, i18n } = useTranslation();
   const watch = useWatch(watchId);
   const geofences = useGeofences(watchId);
@@ -80,6 +82,7 @@ export function HistoryView({ watchId, onBack }: HistoryViewProps) {
   return (
     <FormScreen onBack={onBack}>
       <ScreenHeading title={name ? t('history.title', { name }) : t('screens.history')} />
+      {header}
       <View style={styles.days} accessibilityRole="tablist">
         {days.map((date) => {
           const key = localDayKey(date);

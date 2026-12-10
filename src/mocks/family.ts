@@ -7,7 +7,7 @@ import type { Contact } from '@/features/contacts';
 import type { Geofence } from '@/features/geofences';
 import type { Position } from '@/features/location';
 import type { Watch, WatchSettings } from '@/features/watches';
-import { DEFAULT_WATCH_CAPABILITIES } from '@/features/watches/capabilities';
+import { DEFAULT_WATCH_CAPABILITIES, SENSOR_WATCH_HEALTH_METRICS } from '@/features/watches/capabilities';
 
 import { PLACES } from './places';
 import { daysBefore, iso, latestAt, minutesBefore } from './time';
@@ -106,11 +106,13 @@ export function buildNathanWatch(now: Date): Watch {
     lastSeenAt: iso(minutesBefore(2, now)),
     battery: 76,
     network: { type: '4g', operator: 'orange', signal: 3 },
-    capabilities: { ...DEFAULT_WATCH_CAPABILITIES },
+    // Demo watch with health sensors (heart, oxygen, temperature).
+    capabilities: { ...DEFAULT_WATCH_CAPABILITIES, healthMetrics: [...SENSOR_WATCH_HEALTH_METRICS] },
     settings: structuredCloneSettings(nathanSettings),
   };
 }
 
+/** Grâce's watch: offline since 14:12 with 8 % battery (mockups), steps and sleep only. */
 export function buildGraceWatch(now: Date): Watch {
   return {
     id: GRACE_WATCH_ID,
@@ -118,13 +120,18 @@ export function buildGraceWatch(now: Date): Watch {
     initial: 'G',
     model: 'Lewoo Kids 4G',
     firmware: 'V1.0',
-    online: true,
-    lastSeenAt: iso(minutesBefore(4, now)),
-    battery: 64,
-    network: { type: '4g', operator: 'mtn', signal: 4 },
+    online: false,
+    lastSeenAt: iso(graceLastSeen(now)),
+    battery: 8,
+    network: { type: 'none', operator: 'mtn', signal: 0 },
     capabilities: { ...DEFAULT_WATCH_CAPABILITIES },
     settings: structuredCloneSettings(graceSettings),
   };
+}
+
+/** Last time Grâce's watch reported: the latest 14:12. */
+export function graceLastSeen(now: Date): Date {
+  return latestAt(14, 12, now);
 }
 
 function structuredCloneSettings(settings: WatchSettings): WatchSettings {

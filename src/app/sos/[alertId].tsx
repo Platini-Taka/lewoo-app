@@ -8,7 +8,7 @@ export default function SosScreen() {
   const { alertId } = useLocalSearchParams<{ alertId: string }>();
   const selectWatch = useSelectWatch();
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/map'));
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/position'));
 
   return (
     <SosAlertView
@@ -17,7 +17,7 @@ export default function SosScreen() {
       onCallChild={(watchId) => router.push({ pathname: '/call', params: { watchId } })}
       onShowOnMap={(watchId) => {
         selectWatch(watchId);
-        router.dismissTo('/map');
+        router.dismissTo('/position');
       }}
     />
   );

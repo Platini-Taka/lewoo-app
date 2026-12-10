@@ -9,7 +9,7 @@ export default function NewGeofenceScreen() {
   const { watch } = useSelectedWatch();
   const watchId = params.watchId ?? watch?.id;
   const position = useLastPosition(watchId);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/map'));
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/position/zones'));
 
   return (
     <NewGeofenceForm

@@ -37,3 +37,8 @@ export type WeeklySchedule = z.infer<typeof weeklyScheduleSchema>;
 export const locationSourceSchema = z.enum(['gps', 'wifi', 'lbs']);
 
 export type LocationSource = z.infer<typeof locationSourceSchema>;
+
+/** Health measures a watch can take (see each watch's capabilities.healthMetrics). */
+export const healthMetricSchema = z.enum(['heart', 'oxygen', 'temperature', 'sleep', 'activity']);
+
+export type HealthMetric = z.infer<typeof healthMetricSchema>;

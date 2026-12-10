@@ -3,7 +3,7 @@ import type { AuthStatus } from './types';
 
 export type AuthRedirect =
   | '/welcome'
-  | '/map'
+  | '/health'
   | '/sign-up'
   | '/verify-code'
   | '/prepare-watch'
@@ -24,6 +24,8 @@ export interface RedirectInput {
 const ALWAYS_ALLOWED = new Set(['dev', 'catalog', '_sitemap', '+not-found']);
 /** Steps of a signed-in user adding a watch. */
 const WATCH_STEPS: readonly OnboardingStep[] = ['prepare-watch', 'link-watch', 'child-profile'];
+/** Onboarding screens a signed-in user with a watch may open (after the child profile, or from the Health tab). */
+const AFTER_WATCH_SCREENS = new Set(['health-consent']);
 
 function stepsUpTo(step: OnboardingStep, from: OnboardingStep): readonly OnboardingStep[] {
   const start = ONBOARDING_STEPS.indexOf(from);
@@ -74,6 +76,7 @@ export function resolveRedirect({ status, step, hasSession, hasWatch, segments }
     return '/prepare-watch';
   }
   if (group === '(onboarding)' && isStep(screen, WATCH_STEPS)) return null;
-  if (group === undefined || group === '(auth)' || group === '(onboarding)') return '/map';
+  if (group === '(onboarding)' && screen != null && AFTER_WATCH_SCREENS.has(screen)) return null;
+  if (group === undefined || group === '(auth)' || group === '(onboarding)') return '/health';
   return null;
 }

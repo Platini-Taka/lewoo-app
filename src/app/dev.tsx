@@ -102,7 +102,7 @@ function DevMenuScreen() {
           <ListRow
             title={t('devScreens.history')}
             leading={<Icon name="time-outline" color="primary" />}
-            onPress={() => router.push('/watch/history')}
+            onPress={() => router.push('/position/history')}
             divider
           />
           <ListRow
@@ -134,6 +134,12 @@ function DevMenuScreen() {
             subtitle="lewoo://invitation/demo-invitation"
             leading={<Icon name="mail-open-outline" color="primary" />}
             onPress={() => router.push({ pathname: '/invitation/[token]', params: { token: 'demo-invitation' } })}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.healthConsent')}
+            leading={<Icon name="heart-outline" color="primary" />}
+            onPress={() => router.push('/health-consent')}
           />
         </Card>
 

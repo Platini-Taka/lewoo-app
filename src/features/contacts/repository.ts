@@ -9,6 +9,8 @@ export interface ContactsRepository {
   deleteContact(contactId: string): Promise<void>;
   /** Gives (or removes, with null) an SOS slot. */
   setSosOrder(contactId: string, order: SosOrder | null): Promise<Contact>;
+  /** Swaps an SOS number with the one called just before (up) or just after (down). */
+  moveSosContact(contactId: string, direction: 'up' | 'down'): Promise<Contact[]>;
 }
 
 export const contactsRepository: ContactsRepository = createMockContactsRepository();

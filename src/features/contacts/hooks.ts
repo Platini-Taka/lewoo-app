@@ -15,6 +15,19 @@ export function useContacts(watchId: string | undefined) {
   });
 }
 
+/** Moves an SOS number one place up or down in the call order. */
+export function useMoveSosContact() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ contactId, direction }: { contactId: string; direction: 'up' | 'down' }) =>
+      contactsRepository.moveSosContact(contactId, direction),
+    onSuccess: (contacts) => {
+      const watchId = contacts[0]?.watchId;
+      if (watchId) queryClient.setQueryData(contactKeys.list(watchId), contacts);
+    },
+  });
+}
+
 export function useCreateContact() {
   const queryClient = useQueryClient();
   return useMutation({

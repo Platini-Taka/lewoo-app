@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { findOrThrow, nextMockId, simulate } from '@/mocks';
+import { AppError } from '@/shared/lib/errors';
 import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { ContactsRepository } from './repository';
@@ -66,6 +67,24 @@ export function createMockContactsRepository(): ContactsRepository {
         const updated = contactSchema.parse({ ...contact, sosOrder: order });
         db.contacts = db.contacts.map((item) => (item.id === contactId ? updated : item));
         return updated;
+      }),
+
+    moveSosContact: (contactId, direction) =>
+      simulate((db) => {
+        const contact = findOrThrow(db.contacts, (item) => item.id === contactId, 'Contact');
+        if (contact.sosOrder === null) throw new AppError('invalid_input', 'Not an SOS number');
+        const target = contact.sosOrder + (direction === 'up' ? -1 : 1);
+        const other = findOrThrow(
+          db.contacts,
+          (item) => item.watchId === contact.watchId && item.sosOrder === target,
+          'SOS contact',
+        );
+        db.contacts = db.contacts.map((item) => {
+          if (item.id === contact.id) return contactSchema.parse({ ...item, sosOrder: other.sosOrder });
+          if (item.id === other.id) return contactSchema.parse({ ...item, sosOrder: contact.sosOrder });
+          return item;
+        });
+        return z.array(contactSchema).parse(db.contacts.filter((item) => item.watchId === contact.watchId).sort(byDisplayOrder));
       }),
   };
 }

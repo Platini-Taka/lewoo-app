@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useDeleteAccount } from '@/features/auth';
+import { useHealthDataPolicy } from '@/features/health';
 import { useClearLocationHistory } from '@/features/location';
 import { useErrorText, useTimeText } from '@/shared/i18n';
 import { colors, spacing } from '@/shared/theme';
@@ -40,6 +41,7 @@ export function PrivacyView({ onBack }: PrivacyViewProps) {
   const retention = usePreferencesStore((state) => state.locationRetentionDays);
   const setRetention = usePreferencesStore((state) => state.setLocationRetention);
   const views = useLocationViews();
+  const healthPolicy = useHealthDataPolicy();
   const exportData = useRequestDataExport();
   const clearHistory = useClearLocationHistory();
   const deleteAccount = useDeleteAccount();
@@ -95,6 +97,21 @@ export function PrivacyView({ onBack }: PrivacyViewProps) {
         <AppText variant="small" color="textSecondary">
           {t('privacy.retentionHint', { count: retention })}
         </AppText>
+        <Card padding="none">
+          <ListRow
+            title={t('privacy.healthData')}
+            subtitle={t('privacy.healthMetrics')}
+            leading={<Icon name="heart-outline" color="primary" />}
+            trailing={
+              healthPolicy.data ? (
+                <AppText variant="bodyStrong" color="text">
+                  {t('privacy.days', { count: healthPolicy.data.retentionDays })}
+                </AppText>
+              ) : undefined
+            }
+            showChevron={false}
+          />
+        </Card>
       </View>
 
       <View style={styles.group}>

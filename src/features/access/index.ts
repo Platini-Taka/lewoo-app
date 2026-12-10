@@ -11,12 +11,12 @@ export {
 } from './hooks';
 export type { Invitation, LocationView, Member, MemberRights, MemberRole, NewInvitation } from './types';
 export {
-  FamilyView,
+  AppAccessView,
   InvitationView,
   InviteMemberView,
   PrivacyView,
   SettingsView,
-  type FamilyViewProps,
+  type AppAccessViewProps,
   type InvitationViewProps,
   type InviteMemberViewProps,
   type PrivacyViewProps,

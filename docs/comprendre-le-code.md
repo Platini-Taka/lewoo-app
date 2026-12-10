@@ -30,7 +30,7 @@ Trois différences importantes :
 ```
 src/
 ├─ app/          LES ÉCRANS. Le nom du fichier = l'adresse de l'écran (expo-router).
-│                (tabs)/map.tsx = onglet Carte, settings/index.tsx = /settings ...
+│                (tabs)/position/index.tsx = onglet Position (carte), settings/index.tsx = /settings ...
 ├─ features/     UN DOSSIER PAR SUJET
 │  ├─ watches/      les montres (batterie, réglages, capacités)
 │  ├─ location/     la position et les trajets
@@ -65,12 +65,12 @@ Dans chaque dossier de `features/`, on retrouve toujours les mêmes fichiers :
 
 ---
 
-## 3. Suivre un écran de bout en bout : l'onglet Carte
+## 3. Suivre un écran de bout en bout : la carte de l'onglet Position
 
 Pour comprendre tout le projet, il suffit de suivre un écran du début à la fin. Tous les autres sont construits de la même façon.
 
 ```
-src/app/(tabs)/map.tsx                       ① la route : décide où aller quand on appuie
+src/app/(tabs)/position/index.tsx            ① la route : décide où aller quand on appuie
         │ utilise
         ▼
 features/location/components/MapHomeView.tsx ② le composant d'écran : ce qu'on voit
@@ -88,17 +88,17 @@ features/location/repository.mock.ts         ⑤ la simulation : cherche dans le
 src/mocks/  (family.ts, places.ts, trip.ts)  ⑥ les fausses données
 ```
 
-### ① La route : [src/app/(tabs)/map.tsx](../src/app/(tabs)/map.tsx)
+### ① La route : [src/app/(tabs)/position/index.tsx](../src/app/(tabs)/position/index.tsx)
 
 ```tsx
-export default function MapScreen() {
+export default function PositionScreen() {
   const unreadAlerts = useUnreadAlertCount();
 
   return (
     <DevMenuTrigger>
       <MapHomeView
         unreadAlerts={unreadAlerts}
-        onOpenSettings={() => router.push('/settings')}
+        onOpenNotifications={() => router.push('/notifications')}
         onCall={(watchId) => router.push({ pathname: '/call', params: { watchId } })}
         onMessage={() => router.navigate('/messages')}
         ...
@@ -116,7 +116,7 @@ C'est exactement le principe de votre `App.js` à la séance 4 :
 
 `MapHomeView` reçoit des **fonctions en props** (`onCall`, `onMessage`...). Quand on appuie sur « Appeler », le composant appelle `onCall(...)`, et c'est la route qui décide d'ouvrir l'écran `/call`.
 
-- `router.push('/settings')` ouvre un écran par-dessus (le bouton Retour revient ici). C'est comme votre `<Link href="/insta">`, mais déclenché dans une fonction.
+- `router.push('/notifications')` ouvre un écran par-dessus (le bouton Retour revient ici). C'est comme votre `<Link href="/insta">`, mais déclenché dans une fonction.
 - `router.navigate('/messages')` va sur l'onglet Messages.
 
 **Règle du projet** : les fichiers de `src/app/` restent courts. Ils assemblent des composants et décident de la navigation, rien de plus.
@@ -134,7 +134,7 @@ export interface MapHomeViewProps {
 }
 ```
 
-Cette description dit à TypeScript « ce composant reçoit un nombre `unreadAlerts`, une fonction `onCall` qui prend un texte... ». Si vous oubliez une prop dans `map.tsx`, VS Code la souligne en rouge.
+Cette description dit à TypeScript « ce composant reçoit un nombre `unreadAlerts`, une fonction `onCall` qui prend un texte... ». Si vous oubliez une prop dans `position/index.tsx`, VS Code la souligne en rouge.
 
 **Les données** viennent de hooks, appelés au début du composant, comme vos `useState` :
 
@@ -480,11 +480,11 @@ Cet exercice reprend exactement ce que vous avez fait avec `onAjouter` à la sé
    <Button label={t('mapTab.zones')} icon="shield-outline" variant="secondary" size="compact"
            fullWidth={false} style={styles.flex} onPress={onZones} />
    ```
-4. **La navigation** : à ce stade, VS Code souligne `<MapHomeView` en rouge dans [map.tsx](../src/app/(tabs)/map.tsx), parce que la prop `onZones` manque. Ajoutez-la :
+4. **La navigation** : à ce stade, VS Code souligne `<MapHomeView` en rouge dans [position/index.tsx](../src/app/(tabs)/position/index.tsx), parce que la prop `onZones` manque. Ajoutez-la :
    ```tsx
-   onZones={() => router.navigate('/alerts')}
+   onZones={() => router.push('/position/zones')}
    ```
-   (Les zones sont affichées dans l'onglet Alertes.)
+   (Les zones sont un écran de l'onglet Position, comme le bouton « Zones » du sélecteur en haut de la carte.)
 5. Vérifiez avec `npx tsc --noEmit`, puis sur le téléphone. Avec 4 boutons, la ligne devient serrée sur un petit écran : c'est un bon moment pour essayer de modifier les styles.
 
 Si l'exercice ne vous sert qu'à apprendre, annulez ensuite les changements (ou demandez-moi de le faire).

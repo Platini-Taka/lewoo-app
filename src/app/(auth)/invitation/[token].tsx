@@ -7,12 +7,12 @@ import { useAuthStatus } from '@/features/auth';
 export default function InvitationScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const status = useAuthStatus();
-  const leave = () => (router.canGoBack() ? router.back() : router.replace(status === 'signedIn' ? '/map' : '/welcome'));
+  const leave = () => (router.canGoBack() ? router.back() : router.replace(status === 'signedIn' ? '/health' : '/welcome'));
   return (
     <InvitationView
       token={token}
       onBack={leave}
-      onAccepted={() => router.replace(status === 'signedIn' ? '/map' : '/sign-up')}
+      onAccepted={() => router.replace(status === 'signedIn' ? '/health' : '/sign-up')}
       onDeclined={leave}
     />
   );

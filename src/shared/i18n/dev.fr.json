@@ -52,7 +52,8 @@
     "activity": "Activité",
     "myWatches": "Mes montres",
     "linkError": "QR code non reconnu",
-    "invitation": "Invitation reçue (lien)"
+    "invitation": "Invitation reçue (lien)",
+    "healthConsent": "Consentement santé"
   },
   "devSession": {
     "title": "Session simulée",

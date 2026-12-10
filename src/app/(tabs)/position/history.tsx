@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { HistoryView } from '@/features/location';
+import { HistoryView, PositionSwitch, openPositionView } from '@/features/location';
 import { useSelectedWatch } from '@/features/watches';
 
 export default function HistoryScreen() {
@@ -10,7 +10,8 @@ export default function HistoryScreen() {
   return (
     <HistoryView
       watchId={params.watchId ?? watch?.id}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))}
+      header={<PositionSwitch value="history" onChange={(view) => openPositionView(view, 'history')} />}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/position'))}
     />
   );
 }

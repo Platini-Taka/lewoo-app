@@ -4,7 +4,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { setMockScenario } from '@/mocks/testing';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
-import { FamilyView } from '../components/FamilyView';
+import { AppAccessView } from '../components/AppAccessView';
 import { InvitationView } from '../components/InvitationView';
 import { InviteMemberView } from '../components/InviteMemberView';
 import { accessRepository } from '../repository';
@@ -70,10 +70,10 @@ describe('InviteMemberView', () => {
   });
 });
 
-describe('FamilyView member actions', () => {
+describe('AppAccessView member actions', () => {
   it('the admin removes an adult after confirmation', async () => {
     setMockScenario('normal');
-    await renderWithProviders(<FamilyView onInvite={jest.fn()} onAddContact={jest.fn()} />);
+    await renderWithProviders(<AppAccessView onBack={jest.fn()} onInvite={jest.fn()} />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Gérer Papa' }));
     expect(screen.getByRole('button', { name: "Transférer le rôle d'administrateur" })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: "Retirer l'accès" }));

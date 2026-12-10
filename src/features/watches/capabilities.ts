@@ -14,4 +14,9 @@ export const DEFAULT_WATCH_CAPABILITIES: WatchCapabilities = {
   maxAlarms: 3,
   videoCall: true,
   remotePhoto: true,
+  /** The current model counts steps and sleep only (no heart, oxygen or temperature sensor). */
+  healthMetrics: ['activity', 'sleep'],
 };
+
+/** Watch with health sensors (demo): every measure. */
+export const SENSOR_WATCH_HEALTH_METRICS: WatchCapabilities['healthMetrics'] = ['heart', 'oxygen', 'temperature', 'sleep', 'activity'];

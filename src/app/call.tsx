@@ -9,7 +9,7 @@ export default function CallScreen() {
   return (
     <VideoCallView
       watchId={params.watchId ?? watch?.id}
-      onHangUp={() => (router.canGoBack() ? router.back() : router.replace('/map'))}
+      onHangUp={() => (router.canGoBack() ? router.back() : router.replace('/position'))}
     />
   );
 }

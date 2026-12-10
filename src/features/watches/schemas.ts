@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { idSchema, isoDateTimeSchema, maskedPhoneSchema, timeOfDaySchema, weekdaySchema } from '@/shared/lib/schemas';
+import { healthMetricSchema, idSchema, isoDateTimeSchema, maskedPhoneSchema, timeOfDaySchema, weekdaySchema } from '@/shared/lib/schemas';
 
 /** What the watch hardware allows. Defaults: capabilities.ts. */
 export const watchCapabilitiesSchema = z.object({
@@ -13,6 +13,8 @@ export const watchCapabilitiesSchema = z.object({
   maxAlarms: z.number().int().nonnegative(),
   videoCall: z.boolean(),
   remotePhoto: z.boolean(),
+  /** Health measures the watch sensors take. A measure missing here is shown as "not measured". */
+  healthMetrics: z.array(healthMetricSchema),
 });
 
 export const mobileOperatorSchema = z.enum(['orange', 'mtn', 'camtel']);

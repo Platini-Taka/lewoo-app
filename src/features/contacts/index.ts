@@ -1,3 +1,3 @@
-export { useContacts, useCreateContact } from './hooks';
+export { useContacts, useCreateContact, useMoveSosContact } from './hooks';
 export type { Contact, NewContact, SosOrder } from './types';
-export { NewContactForm, type NewContactFormProps } from './components';
+export { EmergencyContactsView, NewContactForm, type EmergencyContactsViewProps, type NewContactFormProps } from './components';

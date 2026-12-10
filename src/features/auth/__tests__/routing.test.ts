@@ -11,7 +11,7 @@ function at(...segments: string[]) {
 describe('resolveRedirect', () => {
   it('signed out: welcome, sign-in and sign-up step 1 only', () => {
     expect(resolveRedirect({ ...base, ...at() })).toBe('/welcome');
-    expect(resolveRedirect({ ...base, ...at('(tabs)', 'map') })).toBe('/welcome');
+    expect(resolveRedirect({ ...base, ...at('(tabs)', 'position') })).toBe('/welcome');
     expect(resolveRedirect({ ...base, ...at('(auth)', 'sign-in') })).toBeNull();
     expect(resolveRedirect({ ...base, ...at('(onboarding)', 'sign-up') })).toBeNull();
     expect(resolveRedirect({ ...base, ...at('(onboarding)', 'prepare-watch') })).toBe('/welcome');
@@ -22,7 +22,7 @@ describe('resolveRedirect', () => {
     expect(resolveRedirect({ ...base, ...invitation })).toBeNull();
     expect(resolveRedirect({ ...base, status: 'onboarding', step: 'link-watch', hasSession: true, ...invitation })).toBeNull();
     expect(resolveRedirect({ ...base, status: 'signedIn', hasSession: true, hasWatch: true, ...invitation })).toBeNull();
-    expect(resolveRedirect({ ...base, status: 'signedIn', hasSession: true, hasWatch: true, ...at('(auth)', 'sign-in') })).toBe('/map');
+    expect(resolveRedirect({ ...base, status: 'signedIn', hasSession: true, hasWatch: true, ...at('(auth)', 'sign-in') })).toBe('/health');
   });
 
   it('developer routes are always reachable', () => {
@@ -33,7 +33,7 @@ describe('resolveRedirect', () => {
   it('sign-up in progress: back to the step reached, earlier steps stay reachable', () => {
     const verify = { ...base, status: 'onboarding', step: 'verify-code' } as const;
     expect(resolveRedirect({ ...verify, ...at() })).toBe('/verify-code');
-    expect(resolveRedirect({ ...verify, ...at('(tabs)', 'map') })).toBe('/verify-code');
+    expect(resolveRedirect({ ...verify, ...at('(tabs)', 'position') })).toBe('/verify-code');
     expect(resolveRedirect({ ...verify, ...at('(onboarding)', 'sign-up') })).toBeNull();
     expect(resolveRedirect({ ...verify, ...at('(onboarding)', 'link-watch') })).toBe('/verify-code');
     expect(resolveRedirect({ ...verify, ...at('(auth)', 'welcome') })).toBeNull();
@@ -48,21 +48,22 @@ describe('resolveRedirect', () => {
     expect(resolveRedirect({ ...link, ...at('(onboarding)', 'child-profile') })).toBe('/link-watch');
   });
 
-  it('signed in with a watch: the map, never auth or account creation; adding another watch is allowed', () => {
+  it('signed in with a watch: Health, never auth or account creation; adding another watch and the health consent are allowed', () => {
     const signedIn = { ...base, status: 'signedIn', hasSession: true, hasWatch: true } as const;
-    expect(resolveRedirect({ ...signedIn, ...at() })).toBe('/map');
-    expect(resolveRedirect({ ...signedIn, ...at('(auth)', 'welcome') })).toBe('/map');
-    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'sign-up') })).toBe('/map');
-    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'verify-code') })).toBe('/map');
+    expect(resolveRedirect({ ...signedIn, ...at() })).toBe('/health');
+    expect(resolveRedirect({ ...signedIn, ...at('(auth)', 'welcome') })).toBe('/health');
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'sign-up') })).toBe('/health');
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'verify-code') })).toBe('/health');
     expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'prepare-watch') })).toBeNull();
     expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'link-watch') })).toBeNull();
     expect(resolveRedirect({ ...signedIn, ...at('watch', 'link-error') })).toBeNull();
-    expect(resolveRedirect({ ...signedIn, ...at('(tabs)', 'alerts') })).toBeNull();
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'health-consent') })).toBeNull();
+    expect(resolveRedirect({ ...signedIn, ...at('(tabs)', 'contacts') })).toBeNull();
   });
 
   it('signed in without a watch: the watch set-up', () => {
     const noWatch = { ...base, status: 'signedIn', hasSession: true, hasWatch: false } as const;
-    expect(resolveRedirect({ ...noWatch, ...at('(tabs)', 'map') })).toBe('/prepare-watch');
+    expect(resolveRedirect({ ...noWatch, ...at('(tabs)', 'position') })).toBe('/prepare-watch');
     expect(resolveRedirect({ ...noWatch, ...at('(onboarding)', 'child-profile') })).toBeNull();
     expect(resolveRedirect({ ...noWatch, ...at('(onboarding)', 'sign-up') })).toBe('/prepare-watch');
   });

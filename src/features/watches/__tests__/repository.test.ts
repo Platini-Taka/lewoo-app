@@ -3,19 +3,21 @@ import { describe, expect, it } from '@jest/globals';
 import { GRACE_WATCH_ID, NATHAN_WATCH_ID } from '@/mocks';
 import { setMockScenario } from '@/mocks/testing';
 
-import { DEFAULT_WATCH_CAPABILITIES } from '../capabilities';
+import { DEFAULT_WATCH_CAPABILITIES, SENSOR_WATCH_HEALTH_METRICS } from '../capabilities';
 import { watchesRepository } from '../repository';
 
 describe('watches repository', () => {
-  it('normal: returns both watches with their default capabilities', async () => {
+  it('normal: returns both watches with their capabilities (mockups)', async () => {
     setMockScenario('normal');
-    const watches = await watchesRepository.getWatches();
+    const [nathan, grace] = await watchesRepository.getWatches();
 
-    expect(watches.map((watch) => watch.childName)).toEqual(['Nathan', 'Grâce']);
-    expect(watches[0]).toMatchObject({ online: true, battery: 76 });
-    for (const watch of watches) {
-      expect(watch.capabilities).toEqual(DEFAULT_WATCH_CAPABILITIES);
-    }
+    expect([nathan?.childName, grace?.childName]).toEqual(['Nathan', 'Grâce']);
+    expect(nathan).toMatchObject({ online: true, battery: 76 });
+    expect(grace).toMatchObject({ online: false, battery: 8 });
+    // Nathan: demo watch with health sensors. Grâce: the current model, steps and sleep only.
+    expect(nathan?.capabilities).toEqual({ ...DEFAULT_WATCH_CAPABILITIES, healthMetrics: SENSOR_WATCH_HEALTH_METRICS });
+    expect(grace?.capabilities).toEqual(DEFAULT_WATCH_CAPABILITIES);
+    expect(DEFAULT_WATCH_CAPABILITIES.healthMetrics).toEqual(['activity', 'sleep']);
     expect(DEFAULT_WATCH_CAPABILITIES).toMatchObject({
       maxContacts: 15,
       maxSosNumbers: 3,

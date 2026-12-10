@@ -36,12 +36,11 @@
     "noWatchMessage": "Liez une montre pour voir sa position et recevoir ses alertes."
   },
   "tabs": {
-    "map": "Carte",
-    "alerts": "Alertes",
+    "health": "Santé",
+    "position": "Position",
+    "contacts": "Contacts",
     "messages": "Messages",
-    "family": "Famille",
-    "watch": "Montre",
-    "unreadAlerts": "nouvelles alertes"
+    "watch": "Montre"
   },
   "screens": {
     "call": "Appel vidéo",
@@ -67,7 +66,11 @@
     "contactNameTooLong": "20 caractères maximum (écran de la montre).",
     "messageTooLong": "Trop long pour l'écran de la montre.",
     "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
-    "childRequired": "Choisissez au moins un enfant."
+    "childRequired": "Choisissez au moins un enfant.",
+    "thresholdRequired": "Entrez votre seuil.",
+    "thresholdInvalid": "Entrez un nombre positif.",
+    "channelRequired": "Choisissez Notification, SMS ou les deux.",
+    "consentRequired": "Cochez la case pour activer le suivi."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -486,9 +489,6 @@
   },
   "family": {
     "noWatch": "Ajoutez la montre de votre enfant pour gérer sa famille et ses contacts.",
-    "sosTitle_one": "Numéros SOS · {{count}} sur {{max}}",
-    "sosTitle_other": "Numéros SOS · {{count}} sur {{max}}",
-    "callOrder": "Ordre d'appel",
     "noSos": "Aucun numéro SOS : la montre n'appellera personne en cas d'alerte.",
     "adultsTitle": "Adultes autorisés dans l'app",
     "invite": "Inviter",
@@ -504,14 +504,27 @@
       "parent": "Position, messages, alertes",
       "viewer": "Position et alertes SOS"
     },
-    "bookTitle_one": "Répertoire de la montre · {{count}} sur {{max}}",
-    "bookTitle_other": "Répertoire de la montre · {{count}} sur {{max}}",
     "emptyBook": "Aucun autre contact. Seuls les numéros enregistrés peuvent appeler la montre.",
     "canCall": "Peut appeler",
     "cannotCall": "Ne peut pas appeler",
     "addContact": "Ajouter un contact",
     "bookFull": "Le répertoire est plein ({{max}} contacts) : supprimez un contact pour en ajouter un.",
     "noContactRight": "Seul l'administrateur peut modifier le répertoire de la montre."
+  },
+  "contactsTab": {
+    "title": "Contacts d'urgence",
+    "sosInfo": "Quand {{name}} appuie sur SOS, la montre appelle ces numéros dans l'ordre, jusqu'à ce que quelqu'un réponde.",
+    "sosTitle_one": "Appelés en cas de SOS · {{count}} sur {{max}}",
+    "sosTitle_other": "Appelés en cas de SOS · {{count}} sur {{max}}",
+    "reorder": "Modifier l'ordre",
+    "reorderDone": "Terminé",
+    "moveUp": "Monter {{name}} dans l'ordre d'appel",
+    "moveDown": "Descendre {{name}} dans l'ordre d'appel",
+    "bookTitle_one": "Contacts autorisés · {{count}} sur {{max}}",
+    "bookTitle_other": "Contacts autorisés · {{count}} sur {{max}}"
+  },
+  "appAccess": {
+    "subtitle": "Les adultes qui peuvent suivre vos enfants, et ce que chacun peut faire."
   },
   "children": {
     "selectA11y": "Afficher {{name}}",
@@ -591,10 +604,7 @@
     "queued": "La montre de {{name}} est hors ligne : vos messages lui seront remis à sa reconnexion."
   },
   "zonesTab": {
-    "title": "Zones et alertes",
-    "zones": "Zones",
-    "received": "Alertes reçues",
-    "segmentA11y": "Afficher les zones ou les alertes reçues",
+    "title": "Zones de sécurité",
     "mapA11y_one": "Carte de {{count}} zone de sécurité",
     "mapA11y_other": "Carte des {{count}} zones de sécurité",
     "detail": "Rayon {{radius}} m · {{when}}",
@@ -629,11 +639,89 @@
     "message": "Message",
     "trips": "Trajets"
   },
+  "positionTab": {
+    "title": "Position",
+    "map": "Carte",
+    "history": "Trajets",
+    "zones": "Zones",
+    "switchA11y": "Vue de l'onglet Position"
+  },
+  "health": {
+    "title": "Santé",
+    "medicalNote": "Mesures indicatives, pas un avis médical.",
+    "metrics": {
+      "heart": "Cœur",
+      "oxygen": "Oxygène",
+      "temperature": "Température",
+      "sleep": "Sommeil",
+      "activity": "Activité"
+    },
+    "invite": {
+      "title": "Suivre la santé de {{name}} ?",
+      "message": "Activez le suivi pour voir son activité, son sommeil et, si sa montre le permet, son cœur, son oxygène et sa température. Rien n'est affiché sans votre accord.",
+      "action": "Activer le suivi de la santé"
+    },
+    "trackingOn": "Suivi de la santé activé pour {{name}}",
+    "measuredBy": "Mesuré par sa montre : {{metrics}}",
+    "alertsRow": "Alertes santé",
+    "alertsOff": "Désactivées",
+    "alertsOn_one": "{{count}} alerte activée",
+    "alertsOn_other": "{{count}} alertes activées"
+  },
+  "healthConsent": {
+    "title": "Suivre la santé de {{name}} ?",
+    "intro": "Activité et sommeil, et, si sa montre le permet, rythme cardiaque, oxygène et température.",
+    "private": {
+      "title": "Privées",
+      "text": "Seuls les adultes autorisés voient ces données."
+    },
+    "erasable": {
+      "title": "Effaçables",
+      "text": "Vous pouvez arrêter le suivi et tout effacer à tout moment."
+    },
+    "indicative": {
+      "title": "Indicatives",
+      "text": "Ces mesures ne remplacent pas un avis médical."
+    },
+    "accept": "J'accepte le suivi de la santé de mon enfant, selon la politique de confidentialité.",
+    "privacyLink": "Lire la politique de confidentialité",
+    "activate": "Activer le suivi de la santé",
+    "later": "Plus tard",
+    "note": "Sans le suivi de la santé, la localisation et les alertes SOS fonctionnent normalement."
+  },
+  "healthAlerts": {
+    "title": "Alertes santé",
+    "subtitle": "Désactivées par défaut. Vous choisissez ce qui vous alerte.",
+    "warning": "Les mesures de la montre peuvent être erronées. Une alerte ne remplace pas un avis médical : en cas de doute, consultez un médecin.",
+    "heartHigh": {
+      "title": "Rythme cardiaque élevé",
+      "hint": "Quand une mesure au repos dépasse votre seuil"
+    },
+    "temperatureHigh": {
+      "title": "Température élevée",
+      "hint": "Quand une mesure au poignet dépasse votre seuil"
+    },
+    "oxygenLow": {
+      "title": "Oxygène bas",
+      "hint": "Quand une mesure descend sous votre seuil"
+    },
+    "notMeasured": "La montre de {{name}} ne mesure pas cette valeur.",
+    "threshold": "Seuil choisi par vous ({{unit}})",
+    "channels": "Recevoir par",
+    "notification": "Notification",
+    "sms": "SMS",
+    "save": "Enregistrer"
+  },
+  "units": {
+    "bpm": "bpm",
+    "celsius": "°C",
+    "percent": "%"
+  },
   "settings": {
     "title": "Paramètres",
     "account": "Compte",
     "security": "Mot de passe et sécurité",
-    "adults": "Adultes autorisés",
+    "adults": "Accès à l'application",
     "myWatches": "Mes montres",
     "count_one": "{{count}}",
     "count_other": "{{count}}",
@@ -699,6 +787,8 @@
     "days_other": "{{count}} jours",
     "retentionHint_one": "Les positions sont effacées après {{count}} jour. Messages vocaux et photos : effacés après 30 jours.",
     "retentionHint_other": "Les positions sont effacées après {{count}} jours. Messages vocaux et photos : effacés après 30 jours.",
+    "healthData": "Données de santé",
+    "healthMetrics": "Cœur, oxygène, température, sommeil",
     "data": "Vos données",
     "export": "Télécharger mes données",
     "exportRequested": "Demande enregistrée : un lien de téléchargement vous sera envoyé par SMS (simulé).",

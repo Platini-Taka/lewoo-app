@@ -10,10 +10,10 @@ export default function OfflineWatchScreen() {
   return (
     <OfflineWatchView
       watchId={watchId}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/position'))}
       onShowOnMap={(id) => {
         selectWatch(id);
-        router.navigate('/map');
+        router.navigate('/position');
       }}
       onContactSupport={() => router.push('/settings/help')}
     />

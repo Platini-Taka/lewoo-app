@@ -15,6 +15,7 @@ const DEFAULT_CAPABILITIES_FOR_TESTS: WatchCapabilities = {
   maxAlarms: 3,
   videoCall: true,
   remotePhoto: true,
+  healthMetrics: ['activity', 'sleep'],
 };
 
 const contact = (id: string, sosOrder: Contact['sosOrder']): Contact => ({

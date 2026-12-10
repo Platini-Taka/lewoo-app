@@ -20,7 +20,7 @@ export default function NotificationsScreen() {
         break;
       case 'geofence_enter':
       case 'geofence_exit':
-        router.navigate('/map');
+        router.navigate('/position/zones');
         break;
       case 'low_battery':
         router.navigate('/watch');
@@ -28,5 +28,5 @@ export default function NotificationsScreen() {
     }
   };
 
-  return <NotificationsView onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))} onOpen={open} />;
+  return <NotificationsView onBack={() => (router.canGoBack() ? router.back() : router.replace('/health'))} onOpen={open} />;
 }
