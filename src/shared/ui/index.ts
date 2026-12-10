@@ -9,6 +9,7 @@ export { ErrorState, type ErrorStateProps } from './ErrorState';
 export { Field, type FieldProps } from './Field';
 export { Icon, type IconName, type IconProps } from './Icon';
 export { IconButton, type IconButtonProps, type IconButtonVariant } from './IconButton';
+export { ComingSoon, type ComingSoonProps } from './ComingSoon';
 export { ListRow, type ListRowProps } from './ListRow';
 export { LoadingState, type LoadingStateProps } from './LoadingState';
 export { SegmentedControl, type SegmentedControlProps, type SegmentOption } from './SegmentedControl';

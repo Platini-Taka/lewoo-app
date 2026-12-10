@@ -113,6 +113,22 @@
         "title": "Network error",
         "description": "Every request fails."
       }
+    },
+    "catalog": {
+      "title": "Component catalog",
+      "description": "Every component, on iOS and Android."
     }
+  },
+  "tabs": {
+    "map": "Map",
+    "alerts": "Alerts",
+    "messages": "Messages",
+    "family": "Family",
+    "watch": "Watch",
+    "unreadAlerts": "new alerts"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "message": "This screen arrives in a future version."
   }
 }

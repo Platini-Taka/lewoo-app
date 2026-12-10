@@ -19,7 +19,7 @@ import {
 import { SCENARIOS, useScenario } from '@/store';
 
 /**
- * Hidden developer menu (long press on the catalog title): simulated scenario and selected child.
+ * Hidden developer menu (long press on the map title or the catalog title): simulated scenario and selected child.
  * In a production build __DEV__ is false: the route only redirects and DevMenuScreen is dropped by the minifier.
  */
 function DevMenuScreen() {
@@ -43,6 +43,15 @@ function DevMenuScreen() {
           </View>
           <IconButton icon="close" accessibilityLabel={t('dev.close')} onPress={() => router.back()} />
         </View>
+
+        <Card padding="none" style={styles.list}>
+          <ListRow
+            title={t('dev.catalog.title')}
+            subtitle={t('dev.catalog.description')}
+            leading={<Icon name="grid-outline" color="primary" />}
+            onPress={() => router.push('/catalog')}
+          />
+        </Card>
 
         <AppText variant="overline" color="textSecondary" accessibilityRole="header">
           {t('dev.scenario')}

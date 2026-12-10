@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -8,11 +8,12 @@ import { ComponentCatalog } from '@/shared/dev/ComponentCatalog';
 import { PlatformProvider, spacing, usePlatformTokens, type AppPlatform } from '@/shared/theme';
 import { AppText, Card, ListRow, Toggle } from '@/shared/ui';
 
-// Temporary screen (step 1): every shared component, optionally iOS and Android side by side.
+// Development-only screen: every shared component, optionally iOS and Android side by side.
+// In a production build __DEV__ is false: the route redirects home and the catalog code is dropped.
 const COLUMN_WIDTH = 360;
 const PLATFORMS: AppPlatform[] = ['ios', 'android'];
 
-export default function CatalogScreen() {
+function CatalogScreen() {
   const { t } = useTranslation();
   const tokens = usePlatformTokens();
   const [sideBySide, setSideBySide] = useState(false);
@@ -58,6 +59,12 @@ export default function CatalogScreen() {
     </SafeAreaView>
   );
 }
+
+function CatalogUnavailable() {
+  return <Redirect href="/" />;
+}
+
+export default __DEV__ ? CatalogScreen : CatalogUnavailable;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },

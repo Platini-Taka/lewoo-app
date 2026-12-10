@@ -51,7 +51,9 @@ export interface PlatformTokens {
     activePill: boolean;
     pillColor: string;
     pillWidth: number;
-    height: number;
+    /** Label font size: 11 on iOS, 12 on Android (Material). */
+    labelSize: number;
+    paddingTop: number;
   };
   /** Android shows a floating "Locate" button on the map. */
   showLocateFab: boolean;
@@ -89,7 +91,8 @@ const iosTokens: PlatformTokens = {
     activePill: false,
     pillColor: colors.transparent,
     pillWidth: 32,
-    height: 84,
+    labelSize: 11,
+    paddingTop: 6,
   },
   showLocateFab: false,
 };
@@ -126,7 +129,8 @@ const androidTokens: PlatformTokens = {
     activePill: true,
     pillColor: colors.androidActivePill,
     pillWidth: 60,
-    height: 80,
+    labelSize: 12,
+    paddingTop: 12,
   },
   showLocateFab: true,
 };

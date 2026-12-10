@@ -113,6 +113,22 @@
         "title": "Erreur réseau",
         "description": "Toutes les requêtes échouent."
       }
+    },
+    "catalog": {
+      "title": "Catalogue des composants",
+      "description": "Tous les composants, en iOS et Android."
     }
+  },
+  "tabs": {
+    "map": "Carte",
+    "alerts": "Alertes",
+    "messages": "Messages",
+    "family": "Famille",
+    "watch": "Montre",
+    "unreadAlerts": "nouvelles alertes"
+  },
+  "comingSoon": {
+    "title": "Bientôt disponible",
+    "message": "Cet écran arrive dans une prochaine version."
   }
 }
