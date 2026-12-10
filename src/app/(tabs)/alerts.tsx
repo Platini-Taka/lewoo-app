@@ -1,9 +1,13 @@
-import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 
-import { ComingSoon } from '@/shared/ui';
+import { ZonesAlertsView } from '@/features/alerts';
 
-// Placeholder until step 3.2.
 export default function AlertsScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.alerts')} />;
+  return (
+    <ZonesAlertsView
+      onNewGeofence={(watchId) => router.push({ pathname: '/watch/new-geofence', params: { watchId } })}
+      onOpenSos={(alertId) => router.push({ pathname: '/sos/[alertId]', params: { alertId } })}
+      onAddWatch={() => router.push('/prepare-watch')}
+    />
+  );
 }

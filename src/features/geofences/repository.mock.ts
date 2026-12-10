@@ -27,5 +27,13 @@ export function createMockGeofencesRepository(): GeofencesRepository {
         findOrThrow(db.geofences, (zone) => zone.id === geofenceId, 'Geofence');
         db.geofences = db.geofences.filter((zone) => zone.id !== geofenceId);
       }),
+
+    setGeofenceEnabled: (geofenceId, enabled) =>
+      simulate((db) => {
+        const zone = findOrThrow(db.geofences, (item) => item.id === geofenceId, 'Geofence');
+        const updated = { ...zone, enabled };
+        db.geofences = db.geofences.map((item) => (item.id === geofenceId ? updated : item));
+        return geofenceSchema.parse(updated);
+      }),
   };
 }

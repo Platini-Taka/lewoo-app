@@ -13,6 +13,7 @@ const zone = (name: string, radiusM = 250) => ({
   alertOnEnter: true,
   alertOnExit: false,
   schedule: null,
+  enabled: true,
 });
 
 describe('geofences repository', () => {

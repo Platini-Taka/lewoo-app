@@ -731,5 +731,23 @@
     "micHint": "Hold the microphone for a voice message of up to {{seconds}} seconds.",
     "voiceSoon": "Voice message recording will come in a later version.",
     "queued": "{{name}}'s watch is offline: your messages will be delivered when it reconnects."
+  },
+  "zonesTab": {
+    "title": "Zones and alerts",
+    "zones": "Zones",
+    "received": "Received alerts",
+    "segmentA11y": "Show zones or received alerts",
+    "mapA11y_one": "Map of {{count}} safe zone",
+    "mapA11y_other": "Map of {{count}} safe zones",
+    "detail": "Radius {{radius}} m · {{when}}",
+    "schedule": "{{days}}, {{from}}–{{to}}",
+    "enterAndExit": "arrival and departure",
+    "enterOnly": "arrival",
+    "exitOnly": "departure",
+    "toggleA11y": "{{name}} zone alerts",
+    "emptyTitle": "No zone",
+    "emptyMessage": "Create a zone (home, school) to know when {{name}} arrives or leaves.",
+    "newZone": "New zone",
+    "confirmNote": "Each zone alert is confirmed on two positions to avoid false alerts."
   }
 }

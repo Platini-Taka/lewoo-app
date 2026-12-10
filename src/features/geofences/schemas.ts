@@ -13,6 +13,8 @@ export const geofenceSchema = z.object({
   alertOnExit: z.boolean(),
   /** Active only in this window (school hours). null: always active. */
   schedule: weeklyScheduleSchema.nullable(),
+  /** Alerts switched on for this zone (the zone stays drawn when off). */
+  enabled: z.boolean(),
 });
 
 export const newGeofenceSchema = geofenceSchema.omit({ id: true });

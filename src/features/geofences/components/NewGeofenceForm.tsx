@@ -127,6 +127,7 @@ function GeofenceForm({
         alertOnEnter: values.alertOnEnter,
         alertOnExit: values.alertOnExit,
         schedule: null,
+        enabled: true,
       },
       { onSuccess: onSaved },
     ),

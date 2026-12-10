@@ -34,6 +34,7 @@ describe('NewGeofenceForm', () => {
       alertOnEnter: true,
       alertOnExit: true,
       schedule: null,
+      enabled: true,
     });
     await renderWithProviders(
       <NewGeofenceForm watchId={NATHAN_WATCH_ID} initialCenter={undefined} onBack={jest.fn()} onSaved={jest.fn()} />,

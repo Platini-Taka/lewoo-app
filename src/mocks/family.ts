@@ -186,6 +186,7 @@ export function buildGeofences(): Geofence[] {
       alertOnEnter: true,
       alertOnExit: true,
       schedule: null,
+      enabled: true,
     },
     {
       id: 'zone-nathan-school',
@@ -196,6 +197,7 @@ export function buildGeofences(): Geofence[] {
       alertOnEnter: true,
       alertOnExit: true,
       schedule: { days: WEEKDAYS, from: '07:00', to: '17:00' },
+      enabled: true,
     },
     {
       id: 'zone-grace-home',
@@ -206,6 +208,7 @@ export function buildGeofences(): Geofence[] {
       alertOnEnter: true,
       alertOnExit: true,
       schedule: null,
+      enabled: true,
     },
   ];
 }

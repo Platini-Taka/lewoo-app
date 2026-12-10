@@ -30,3 +30,12 @@ export function useDeleteGeofence() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: geofenceKeys.all }),
   });
 }
+
+export function useSetGeofenceEnabled() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ geofenceId, enabled }: { geofenceId: string; enabled: boolean }) =>
+      geofencesRepository.setGeofenceEnabled(geofenceId, enabled),
+    onSuccess: (zone) => queryClient.invalidateQueries({ queryKey: geofenceKeys.list(zone.watchId) }),
+  });
+}

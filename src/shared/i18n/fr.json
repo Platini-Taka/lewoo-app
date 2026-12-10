@@ -731,5 +731,23 @@
     "micHint": "Maintenez le micro pour un message vocal de {{seconds}} secondes maximum.",
     "voiceSoon": "L'enregistrement des messages vocaux arrivera dans une prochaine version.",
     "queued": "La montre de {{name}} est hors ligne : vos messages lui seront remis à sa reconnexion."
+  },
+  "zonesTab": {
+    "title": "Zones et alertes",
+    "zones": "Zones",
+    "received": "Alertes reçues",
+    "segmentA11y": "Afficher les zones ou les alertes reçues",
+    "mapA11y_one": "Carte de {{count}} zone de sécurité",
+    "mapA11y_other": "Carte des {{count}} zones de sécurité",
+    "detail": "Rayon {{radius}} m · {{when}}",
+    "schedule": "{{days}}, {{from}}–{{to}}",
+    "enterAndExit": "entrée et sortie",
+    "enterOnly": "entrée",
+    "exitOnly": "sortie",
+    "toggleA11y": "Alertes de la zone {{name}}",
+    "emptyTitle": "Aucune zone",
+    "emptyMessage": "Créez une zone (maison, école) pour être prévenu quand {{name}} arrive ou part.",
+    "newZone": "Nouvelle zone",
+    "confirmNote": "Chaque alerte de zone est confirmée sur deux positions pour éviter les fausses alertes."
   }
 }

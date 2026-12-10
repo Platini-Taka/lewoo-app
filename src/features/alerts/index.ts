@@ -2,9 +2,11 @@ export {
   NotificationsView,
   OfflineWatchView,
   SosAlertView,
+  ZonesAlertsView,
   type NotificationsViewProps,
   type OfflineWatchViewProps,
   type SosAlertViewProps,
+  type ZonesAlertsViewProps,
 } from './components';
 export {
   useActiveSos,
