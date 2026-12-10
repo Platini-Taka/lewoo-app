@@ -157,7 +157,8 @@
     "newGeofence": "New zone",
     "newContact": "New contact",
     "activity": "Activity",
-    "myWatches": "My watches"
+    "myWatches": "My watches",
+    "invite": "Invite an adult"
   },
   "devSession": {
     "title": "Simulated session",
@@ -620,5 +621,34 @@
     "retryScan": "Try scanning again",
     "enterCode": "Enter the code by hand",
     "support": "Contact support"
+  },
+  "family": {
+    "noWatch": "Add your child's watch to manage family and contacts.",
+    "sosTitle_one": "SOS numbers · {{count}} of {{max}}",
+    "sosTitle_other": "SOS numbers · {{count}} of {{max}}",
+    "callOrder": "Call order",
+    "noSos": "No SOS number: the watch will call nobody in an emergency.",
+    "adultsTitle": "Adults allowed in the app",
+    "invite": "Invite",
+    "invited": "Invitation sent",
+    "me": "{{name}} (you)",
+    "roles": {
+      "admin": "Admin",
+      "parent": "Parent",
+      "viewer": "Read only"
+    },
+    "rights": {
+      "admin": "All rights",
+      "parent": "Location, messages, alerts",
+      "viewer": "Location and SOS alerts"
+    },
+    "bookTitle_one": "Watch phone book · {{count}} of {{max}}",
+    "bookTitle_other": "Watch phone book · {{count}} of {{max}}",
+    "emptyBook": "No other contact. Only saved numbers can call the watch.",
+    "canCall": "Can call",
+    "cannotCall": "Cannot call",
+    "addContact": "Add a contact",
+    "bookFull": "The phone book is full ({{max}} contacts): delete a contact to add one.",
+    "noContactRight": "Only the administrator can change the watch phone book."
   }
 }

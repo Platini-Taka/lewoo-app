@@ -31,3 +31,4 @@ export { StepScreen, type StepScreenProps } from './StepScreen';
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
 export { Slider, type SliderProps } from './Slider';
 export { ProgressRing, type ProgressRingProps } from './ProgressRing';
+export { TabScreen, type TabScreenProps } from './TabScreen';

@@ -157,7 +157,8 @@
     "newGeofence": "Nouvelle zone",
     "newContact": "Nouveau contact",
     "activity": "Activité",
-    "myWatches": "Mes montres"
+    "myWatches": "Mes montres",
+    "invite": "Inviter un adulte"
   },
   "devSession": {
     "title": "Session simulée",
@@ -620,5 +621,34 @@
     "retryScan": "Réessayer le scan",
     "enterCode": "Saisir le code à la main",
     "support": "Contacter l'assistance"
+  },
+  "family": {
+    "noWatch": "Ajoutez la montre de votre enfant pour gérer sa famille et ses contacts.",
+    "sosTitle_one": "Numéros SOS · {{count}} sur {{max}}",
+    "sosTitle_other": "Numéros SOS · {{count}} sur {{max}}",
+    "callOrder": "Ordre d'appel",
+    "noSos": "Aucun numéro SOS : la montre n'appellera personne en cas d'alerte.",
+    "adultsTitle": "Adultes autorisés dans l'app",
+    "invite": "Inviter",
+    "invited": "Invitation envoyée",
+    "me": "{{name}} (vous)",
+    "roles": {
+      "admin": "Admin",
+      "parent": "Parent",
+      "viewer": "Lecture"
+    },
+    "rights": {
+      "admin": "Tous les droits",
+      "parent": "Position, messages, alertes",
+      "viewer": "Position et alertes SOS"
+    },
+    "bookTitle_one": "Répertoire de la montre · {{count}} sur {{max}}",
+    "bookTitle_other": "Répertoire de la montre · {{count}} sur {{max}}",
+    "emptyBook": "Aucun autre contact. Seuls les numéros enregistrés peuvent appeler la montre.",
+    "canCall": "Peut appeler",
+    "cannotCall": "Ne peut pas appeler",
+    "addContact": "Ajouter un contact",
+    "bookFull": "Le répertoire est plein ({{max}} contacts) : supprimez un contact pour en ajouter un.",
+    "noContactRight": "Seul l'administrateur peut modifier le répertoire de la montre."
   }
 }

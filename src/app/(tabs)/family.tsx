@@ -1,9 +1,7 @@
-import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 
-import { ComingSoon } from '@/shared/ui';
+import { FamilyView } from '@/features/access';
 
-// Placeholder until step 3.4.
 export default function FamilyScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.family')} />;
+  return <FamilyView onInvite={() => router.push('/settings/invite')} onAddContact={() => router.push('/watch/new-contact')} />;
 }
