@@ -17,6 +17,7 @@ import {
   buildNathanWatch,
   momSession,
 } from './family';
+import { buildActivities } from './activity';
 import { PLACES } from './places';
 import { daysBefore, iso, latestAt, minutesBefore } from './time';
 import type { MockDb } from './types';
@@ -42,6 +43,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
       contacts: [],
       messages: [],
       members: buildMembers().filter((member) => member.id === MEMBER_MOM_ID),
+      activities: [],
     };
   }
 
@@ -56,6 +58,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
     contacts: buildContacts(),
     messages: buildMessages(now),
     members: buildMembers(),
+    activities: buildActivities(now),
   };
 
   switch (scenario) {

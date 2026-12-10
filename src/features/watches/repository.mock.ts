@@ -9,8 +9,10 @@ import { applySettingsPatch } from './rules';
 import {
   linkWatchInputSchema,
   newWatchSchema,
+  watchActivitySchema,
   watchCommandSchema,
   watchLinkSchema,
+  watchRewardSchema,
   watchSchema,
   watchSettingsPatchSchema,
 } from './schemas';
@@ -61,6 +63,22 @@ export function createMockWatchesRepository(): WatchesRepository {
         });
         pendingLinks.set(link.linkId, link);
         return link;
+      }),
+
+    getActivity: (watchId) =>
+      simulate((db) => {
+        findOrThrow(db.watches, (item) => item.id === watchId, 'Watch');
+        const activity = db.activities.find((item) => item.watchId === watchId);
+        return activity ? watchActivitySchema.parse(activity) : null;
+      }),
+
+    sendReward: (watchId, reward) =>
+      simulate((db) => {
+        const watch = findOrThrow(db.watches, (item) => item.id === watchId, 'Watch');
+        watchRewardSchema.parse(reward);
+        if (!watch.online) throw new AppError('watch_offline', 'Watch offline');
+        // Simulated: nothing reaches a real watch.
+        return { sentAt: new Date().toISOString() };
       }),
 
     reachOfflineWatch: (watchId, method) =>

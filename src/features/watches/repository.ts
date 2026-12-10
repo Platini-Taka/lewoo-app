@@ -1,5 +1,14 @@
 import { createMockWatchesRepository } from './repository.mock';
-import type { NewWatch, ReachMethod, Watch, WatchCommand, WatchLink, WatchSettingsPatch } from './types';
+import type {
+  NewWatch,
+  ReachMethod,
+  Watch,
+  WatchActivity,
+  WatchCommand,
+  WatchLink,
+  WatchReward,
+  WatchSettingsPatch,
+} from './types';
 
 /** Contract of the watches data source. A future HTTP implementation implements the same interface. */
 export interface WatchesRepository {
@@ -17,6 +26,10 @@ export interface WatchesRepository {
   reachOfflineWatch(watchId: string, method: ReachMethod): Promise<{ sentAt: string }>;
   /** Creates the child profile of a linked watch. */
   createWatch(input: NewWatch): Promise<Watch>;
+  /** Today's activity (steps, exercise, last night's sleep). Null if the watch sent none yet. */
+  getActivity(watchId: string): Promise<WatchActivity | null>;
+  /** Shows a reward on the watch screen. Free (data message), visible to the child. */
+  sendReward(watchId: string, reward: WatchReward): Promise<{ sentAt: string }>;
 }
 
 /** The single binding point: swap for createHttpWatchesRepository() when the API exists. */

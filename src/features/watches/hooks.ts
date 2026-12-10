@@ -3,12 +3,13 @@ import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/reac
 import { useAppStore } from '@/store';
 
 import { watchesRepository } from './repository';
-import type { NewWatch, ReachMethod, Watch, WatchCommand, WatchSettingsPatch } from './types';
+import type { NewWatch, ReachMethod, Watch, WatchCommand, WatchReward, WatchSettingsPatch } from './types';
 
 export const watchKeys = {
   all: ['watches'] as const,
   list: () => [...watchKeys.all, 'list'] as const,
   detail: (watchId: string) => [...watchKeys.all, 'detail', watchId] as const,
+  activity: (watchId: string) => [...watchKeys.all, 'activity', watchId] as const,
 };
 
 export function useWatches({ enabled = true }: { enabled?: boolean } = {}) {
@@ -96,5 +97,21 @@ export function useReachOfflineWatch() {
   return useMutation({
     mutationFn: ({ watchId, method }: { watchId: string; method: ReachMethod }) =>
       watchesRepository.reachOfflineWatch(watchId, method),
+  });
+}
+
+/** Today's activity of a watch (steps, exercise, sleep). */
+export function useWatchActivity(watchId: string | undefined) {
+  return useQuery({
+    queryKey: watchKeys.activity(watchId ?? 'none'),
+    queryFn: watchId ? () => watchesRepository.getActivity(watchId) : skipToken,
+  });
+}
+
+/** Shows a reward on the watch screen (simulated). */
+export function useSendReward() {
+  return useMutation({
+    mutationFn: ({ watchId, reward }: { watchId: string; reward: WatchReward }) =>
+      watchesRepository.sendReward(watchId, reward),
   });
 }

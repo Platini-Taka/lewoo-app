@@ -54,6 +54,7 @@ function RootNavigator() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }}>
       <Stack.Screen name="dev" options={{ presentation: 'modal' }} />
       <Stack.Screen name="sos/[alertId]" options={{ presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="call" options={{ presentation: 'fullScreenModal' }} />
     </Stack>
   );
 }

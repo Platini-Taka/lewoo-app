@@ -5,7 +5,7 @@ import type { Message } from '@/features/chat';
 import type { Contact } from '@/features/contacts';
 import type { Geofence } from '@/features/geofences';
 import type { Position, Trip } from '@/features/location';
-import type { Watch } from '@/features/watches';
+import type { Watch, WatchActivity } from '@/features/watches';
 
 /** In-memory "backend" for one scenario. Simulated repositories read and mutate it. */
 export interface MockDb {
@@ -20,4 +20,6 @@ export interface MockDb {
   contacts: Contact[];
   messages: Message[];
   members: Member[];
+  /** Today's activity, one per watch. */
+  activities: WatchActivity[];
 }

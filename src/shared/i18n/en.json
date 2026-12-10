@@ -155,7 +155,9 @@
     "help": "Help and support",
     "history": "History",
     "newGeofence": "New zone",
-    "newContact": "New contact"
+    "newContact": "New contact",
+    "activity": "Activity",
+    "myWatches": "My watches"
   },
   "devSession": {
     "title": "Simulated session",
@@ -332,7 +334,11 @@
     "offlineHint": "\"Offline watch\" scenario for Grâce.",
     "newGeofence": "New zone",
     "newContact": "New contact",
-    "history": "Trip history"
+    "history": "Trip history",
+    "call": "Video call",
+    "activity": "Activity",
+    "myWatches": "My watches",
+    "linkError": "QR code not recognised"
   },
   "time": {
     "justNow": "just now",
@@ -531,5 +537,88 @@
     "inZone": "{{zone}} zone",
     "approximate": "Approximate position (antenna) · {{accuracy}} m",
     "precise": "{{source}} · accuracy {{accuracy}} m"
+  },
+  "call": {
+    "status": "{{duration}} · watch {{network}} network",
+    "durationA11y": "Call in progress for {{duration}}, watch {{network}} network",
+    "networks": {
+      "4g": "4G",
+      "3g": "3G",
+      "2g": "2G",
+      "none": "unavailable"
+    },
+    "childVideo": "Watch camera image",
+    "childVideoA11y": "{{name}}'s watch camera image (simulated)",
+    "you": "You",
+    "selfA11y": "Your image",
+    "selfOffA11y": "Your camera is off",
+    "visible": "The watch shows the call: {{name}} can see it is in progress.",
+    "micOff": "Mute microphone",
+    "micOn": "Unmute microphone",
+    "cameraOff": "Turn camera off",
+    "cameraOn": "Turn camera on",
+    "speaker": "Speaker",
+    "hangUp": "Hang up",
+    "dataNote": "About 5 MB of data per minute",
+    "offline": "{{name}}'s watch is offline: the call is not possible.",
+    "unsupported": "This watch does not support video calls."
+  },
+  "activity": {
+    "title": "{{name}}'s activity",
+    "disclaimer": "Indicative watch data, not medical.",
+    "empty": "{{name}}'s watch has not sent any activity today yet.",
+    "ringA11y": "{{percent}} of the step goal reached",
+    "steps_one": "{{value}} step",
+    "steps_other": "{{value}} steps",
+    "goal": "Goal: {{value}}",
+    "distance": "distance",
+    "exercise": "of exercise",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "exerciseA11y_one": "{{count}} minute of exercise",
+    "exerciseA11y_other": "{{count}} minutes of exercise",
+    "week": "This week",
+    "weekA11y": "Steps this week: {{summary}}",
+    "sleep": "Last night's sleep",
+    "sleepDuration": "{{hours}} h {{minutes}}",
+    "sleepRange": "Asleep at {{bedtime}} · woke up at {{wakeUp}}",
+    "noSleep": "The watch was not worn last night.",
+    "reward": "Send a reward",
+    "rewardHint": "A star appears on {{name}}'s watch.",
+    "rewardOffline": "The watch is offline.",
+    "rewardSent": "Reward sent: {{name}} will see it on the watch."
+  },
+  "myWatches": {
+    "title": "My watches",
+    "subtitle": "Each watch belongs to one child.",
+    "empty": "No watch linked yet.",
+    "online": "Online",
+    "offlineSince": "Offline since {{time}}",
+    "battery": "Battery {{value}}",
+    "details": "{{model}} · firmware {{firmware}}",
+    "add": "Add a watch",
+    "adminNote": "You are the administrator of these watches. Other adults get access by invitation.",
+    "notAdminNote": "Only the account administrator can add a watch. Ask them to do it."
+  },
+  "linkError": {
+    "title": "This QR code is not recognised",
+    "subtitle": "The watch could not be linked. Here are the most common causes.",
+    "causes": {
+      "otherApp": {
+        "title": "QR code from another app",
+        "fix": "Use the watch \"App\" or \"REG CODE\" code."
+      },
+      "alreadyLinked": {
+        "title": "Watch already linked to another account",
+        "fix": "Ask its administrator to invite you."
+      },
+      "blurry": {
+        "title": "Blurry or too dark image",
+        "fix": "Move the phone closer and turn up the watch brightness."
+      }
+    },
+    "retryScan": "Try scanning again",
+    "enterCode": "Enter the code by hand",
+    "support": "Contact support"
   }
 }

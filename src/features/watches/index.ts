@@ -1,13 +1,31 @@
-export { ChildProfileStep, LinkWatchStep, PrepareWatchStep } from './components';
-export type { ChildProfileStepProps, LinkWatchStepProps, PrepareWatchStepProps } from './components';
+export {
+  ActivityView,
+  ChildProfileStep,
+  LinkErrorView,
+  LinkWatchStep,
+  MyWatchesView,
+  PrepareWatchStep,
+  VideoCallView,
+} from './components';
+export type {
+  ActivityViewProps,
+  ChildProfileStepProps,
+  LinkErrorViewProps,
+  LinkWatchStepProps,
+  MyWatchesViewProps,
+  PrepareWatchStepProps,
+  VideoCallViewProps,
+} from './components';
 export {
   useCreateWatch,
   useLinkWatch,
   useReachOfflineWatch,
   useSelectWatch,
   useSelectedWatch,
+  useSendReward,
   useUpdateWatchSettings,
   useWatch,
+  useWatchActivity,
   useWatchCommand,
   useWatches,
 } from './hooks';
@@ -22,9 +40,11 @@ export type {
   WatchLink,
   LocationInterval,
   Watch,
+  WatchActivity,
   WatchCapabilities,
   WatchCommand,
   WatchNetwork,
+  WatchReward,
   WatchSettings,
   WatchSettingsPatch,
 } from './types';

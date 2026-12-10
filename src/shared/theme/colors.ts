@@ -56,6 +56,19 @@ export const colors = {
   /** Text on the dark QR scan frame. */
   scanHint: '#C7D2FE',
 
+  /** Video call (dark full screen). Hang up uses `sos` red. */
+  callBackground: '#14183A',
+  callVideo: '#2E2A7A',
+  callTile: '#2B2F55',
+  callTileBorder: '#3F4475',
+  callControl: 'rgba(255,255,255,0.14)',
+  onCall: '#FFFFFF',
+  /** Secondary text on the call screen (≥ 4.5:1 on #14183A). */
+  onCallMuted: '#C7D2FE',
+
+  /** Activity histogram: other days (today uses `primary`). */
+  chartBarMuted: '#C7C4FF',
+
   /** Android Material surfaces. */
   androidAppBar: '#F3F2FA',
   androidActivePill: '#E0DEFF',

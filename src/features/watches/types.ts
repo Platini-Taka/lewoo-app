@@ -10,8 +10,10 @@ import type {
   watchLinkSchema,
   locationIntervalSchema,
   watchCapabilitiesSchema,
+  watchActivitySchema,
   watchCommandSchema,
   watchNetworkSchema,
+  watchRewardSchema,
   watchSchema,
   watchSettingsPatchSchema,
   watchSettingsSchema,
@@ -35,3 +37,5 @@ export type ChildProfileFormInput = z.input<typeof childProfileSchema>;
 
 /** Ways to reach an offline watch through its SIM card. */
 export type ReachMethod = 'wake_sms' | 'voice_call';
+export type WatchActivity = z.infer<typeof watchActivitySchema>;
+export type WatchReward = z.infer<typeof watchRewardSchema>;

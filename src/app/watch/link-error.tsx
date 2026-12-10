@@ -1,10 +1,14 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { LinkErrorView } from '@/features/watches';
 
-// "Coming soon" screen (later step).
 export default function LinkErrorScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.linkError')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
+  return (
+    <LinkErrorView
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/link-watch'))}
+      onRetryScan={() => (router.canGoBack() ? router.back() : router.replace('/link-watch'))}
+      onEnterCode={() => router.replace({ pathname: '/link-watch', params: { focus: 'code' } })}
+      onContactSupport={() => router.push('/settings/help')}
+    />
+  );
 }

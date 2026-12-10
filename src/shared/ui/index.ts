@@ -30,3 +30,4 @@ export { StatusBanner, type StatusBannerTone } from './StatusBanner';
 export { StepScreen, type StepScreenProps } from './StepScreen';
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
 export { Slider, type SliderProps } from './Slider';
+export { ProgressRing, type ProgressRingProps } from './ProgressRing';

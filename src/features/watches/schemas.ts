@@ -115,3 +115,23 @@ export const newWatchSchema = z.object({
   relation: guardianRelationSchema,
   operator: mobileOperatorSchema,
 });
+
+/** Local day "YYYY-MM-DD". */
+const dayKeySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/** Daily activity measured by the watch. Indicative figures, not medical data. */
+export const watchActivitySchema = z.object({
+  watchId: idSchema,
+  day: dayKeySchema,
+  steps: z.number().int().nonnegative(),
+  stepGoal: z.number().int().positive(),
+  distanceM: z.number().nonnegative(),
+  exerciseMin: z.number().int().nonnegative(),
+  /** The last 7 days, oldest first, today last. */
+  week: z.array(z.object({ day: dayKeySchema, steps: z.number().int().nonnegative() })).length(7),
+  /** Last night, null when the watch was not worn. */
+  sleep: z.object({ bedtimeAt: isoDateTimeSchema, wakeUpAt: isoDateTimeSchema }).nullable(),
+});
+
+/** Reward shown on the watch screen (stars, applause): visible to the child, nothing else. */
+export const watchRewardSchema = z.enum(['star', 'applause', 'trophy']);

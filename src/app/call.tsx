@@ -1,10 +1,15 @@
-import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import { router, useLocalSearchParams } from 'expo-router';
 
-import { ComingSoon } from '@/shared/ui';
+import { useSelectedWatch, VideoCallView } from '@/features/watches';
 
-// "Coming soon" until a later step.
 export default function CallScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.call')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))} />;
+  const params = useLocalSearchParams<{ watchId?: string }>();
+  const { watch } = useSelectedWatch();
+
+  return (
+    <VideoCallView
+      watchId={params.watchId ?? watch?.id}
+      onHangUp={() => (router.canGoBack() ? router.back() : router.replace('/map'))}
+    />
+  );
 }

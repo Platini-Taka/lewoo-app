@@ -40,11 +40,15 @@ describe('resolveRedirect', () => {
     expect(resolveRedirect({ ...link, ...at('(onboarding)', 'child-profile') })).toBe('/link-watch');
   });
 
-  it('signed in with a watch: the map, never auth or onboarding', () => {
+  it('signed in with a watch: the map, never auth or account creation; adding another watch is allowed', () => {
     const signedIn = { ...base, status: 'signedIn', hasSession: true, hasWatch: true } as const;
     expect(resolveRedirect({ ...signedIn, ...at() })).toBe('/map');
     expect(resolveRedirect({ ...signedIn, ...at('(auth)', 'welcome') })).toBe('/map');
-    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'link-watch') })).toBe('/map');
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'sign-up') })).toBe('/map');
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'verify-code') })).toBe('/map');
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'prepare-watch') })).toBeNull();
+    expect(resolveRedirect({ ...signedIn, ...at('(onboarding)', 'link-watch') })).toBeNull();
+    expect(resolveRedirect({ ...signedIn, ...at('watch', 'link-error') })).toBeNull();
     expect(resolveRedirect({ ...signedIn, ...at('(tabs)', 'alerts') })).toBeNull();
   });
 

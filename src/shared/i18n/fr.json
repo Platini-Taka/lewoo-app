@@ -155,7 +155,9 @@
     "help": "Aide et assistance",
     "history": "Historique",
     "newGeofence": "Nouvelle zone",
-    "newContact": "Nouveau contact"
+    "newContact": "Nouveau contact",
+    "activity": "Activité",
+    "myWatches": "Mes montres"
   },
   "devSession": {
     "title": "Session simulée",
@@ -332,7 +334,11 @@
     "offlineHint": "Scénario « Montre hors ligne » pour Grâce.",
     "newGeofence": "Nouvelle zone",
     "newContact": "Nouveau contact",
-    "history": "Historique des trajets"
+    "history": "Historique des trajets",
+    "call": "Appel vidéo",
+    "activity": "Activité",
+    "myWatches": "Mes montres",
+    "linkError": "QR code non reconnu"
   },
   "time": {
     "justNow": "à l'instant",
@@ -531,5 +537,88 @@
     "inZone": "Zone {{zone}}",
     "approximate": "Position approximative (antenne) · {{accuracy}} m",
     "precise": "{{source}} · précision {{accuracy}} m"
+  },
+  "call": {
+    "status": "{{duration}} · réseau {{network}} de la montre",
+    "durationA11y": "Appel en cours depuis {{duration}}, réseau {{network}} de la montre",
+    "networks": {
+      "4g": "4G",
+      "3g": "3G",
+      "2g": "2G",
+      "none": "indisponible"
+    },
+    "childVideo": "Image de la caméra de la montre",
+    "childVideoA11y": "Image de la caméra de la montre de {{name}} (simulée)",
+    "you": "Vous",
+    "selfA11y": "Votre image",
+    "selfOffA11y": "Votre caméra est coupée",
+    "visible": "La montre affiche l'appel : {{name}} voit qu'il est en cours.",
+    "micOff": "Couper le micro",
+    "micOn": "Rétablir le micro",
+    "cameraOff": "Couper la caméra",
+    "cameraOn": "Rétablir la caméra",
+    "speaker": "Haut-parleur",
+    "hangUp": "Raccrocher",
+    "dataNote": "Environ 5 Mo de données par minute",
+    "offline": "La montre de {{name}} est hors ligne : l'appel est impossible.",
+    "unsupported": "Cette montre ne permet pas l'appel vidéo."
+  },
+  "activity": {
+    "title": "Activité de {{name}}",
+    "disclaimer": "Données indicatives de la montre, non médicales.",
+    "empty": "La montre de {{name}} n'a pas encore envoyé d'activité aujourd'hui.",
+    "ringA11y": "{{percent}} de l'objectif de pas atteint",
+    "steps_one": "{{value}} pas",
+    "steps_other": "{{value}} pas",
+    "goal": "Objectif : {{value}}",
+    "distance": "distance",
+    "exercise": "d'exercice",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "exerciseA11y_one": "{{count}} minute d'exercice",
+    "exerciseA11y_other": "{{count}} minutes d'exercice",
+    "week": "Cette semaine",
+    "weekA11y": "Pas de la semaine : {{summary}}",
+    "sleep": "Sommeil de la nuit",
+    "sleepDuration": "{{hours}} h {{minutes}}",
+    "sleepRange": "Couché à {{bedtime}} · réveillé à {{wakeUp}}",
+    "noSleep": "La montre n'a pas été portée cette nuit.",
+    "reward": "Envoyer une récompense",
+    "rewardHint": "Une étoile s'affiche sur la montre de {{name}}.",
+    "rewardOffline": "La montre est hors ligne.",
+    "rewardSent": "Récompense envoyée : {{name}} la verra sur sa montre."
+  },
+  "myWatches": {
+    "title": "Mes montres",
+    "subtitle": "Chaque montre correspond à un enfant.",
+    "empty": "Aucune montre liée pour le moment.",
+    "online": "En ligne",
+    "offlineSince": "Hors ligne depuis {{time}}",
+    "battery": "Batterie {{value}}",
+    "details": "{{model}} · firmware {{firmware}}",
+    "add": "Ajouter une montre",
+    "adminNote": "Vous êtes l'administrateur de ces montres. Les autres adultes y accèdent par invitation.",
+    "notAdminNote": "Seul l'administrateur du compte peut ajouter une montre. Demandez-lui de le faire."
+  },
+  "linkError": {
+    "title": "Ce QR code n'est pas reconnu",
+    "subtitle": "La montre n'a pas pu être liée. Voici les causes les plus fréquentes.",
+    "causes": {
+      "otherApp": {
+        "title": "QR code d'une autre application",
+        "fix": "Utilisez le code « App » ou « REG CODE » de la montre."
+      },
+      "alreadyLinked": {
+        "title": "Montre déjà liée à un autre compte",
+        "fix": "Demandez à son administrateur de vous inviter."
+      },
+      "blurry": {
+        "title": "Image floue ou trop sombre",
+        "fix": "Rapprochez le téléphone et augmentez la luminosité de la montre."
+      }
+    },
+    "retryScan": "Réessayer le scan",
+    "enterCode": "Saisir le code à la main",
+    "support": "Contacter l'assistance"
   }
 }

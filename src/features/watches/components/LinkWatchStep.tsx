@@ -19,10 +19,12 @@ export interface LinkWatchStepProps {
   onLinked: (link: WatchLink) => void;
   /** The code matches no watch. */
   onUnknownWatch: () => void;
+  /** Opens with the keyboard on the registration code ("enter the code by hand"). */
+  focusCode?: boolean;
 }
 
 /** Step 4: QR frame (no camera yet) or the 15-digit registration code. */
-export function LinkWatchStep({ step, totalSteps, onBack, onLinked, onUnknownWatch }: LinkWatchStepProps) {
+export function LinkWatchStep({ step, totalSteps, onBack, onLinked, onUnknownWatch, focusCode = false }: LinkWatchStepProps) {
   const { t } = useTranslation();
   const { fieldError, serverError } = useErrorText();
   const link = useLinkWatch();
@@ -74,6 +76,7 @@ export function LinkWatchStep({ step, totalSteps, onBack, onLinked, onUnknownWat
             returnKeyType="done"
             onSubmitEditing={() => void submit()}
             editable={!link.isPending}
+            autoFocus={focusCode}
           />
         )}
       />

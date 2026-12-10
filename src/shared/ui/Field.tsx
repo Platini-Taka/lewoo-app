@@ -23,6 +23,7 @@ export interface FieldProps
     | 'editable'
     | 'returnKeyType'
     | 'onSubmitEditing'
+    | 'autoFocus'
   > {
   label: string;
   /** Fixed text before the input, e.g. "+237". */

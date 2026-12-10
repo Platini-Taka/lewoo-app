@@ -5,7 +5,8 @@ import { colors, shadows, usePlatformTokens, type ColorName } from '@/shared/the
 
 import { Icon, type IconName } from './Icon';
 
-export type IconButtonVariant = 'plain' | 'surface' | 'tonal';
+/** `onDark`: translucent, on the call screen. `hangUp`: filled red (end a call). */
+export type IconButtonVariant = 'plain' | 'surface' | 'tonal' | 'onDark' | 'hangUp';
 
 export interface IconButtonProps {
   icon: IconName;
@@ -15,6 +16,10 @@ export interface IconButtonProps {
   variant?: IconButtonVariant;
   disabled?: boolean;
   iconColor?: ColorName;
+  /** Diameter; never below the platform touch target. */
+  size?: number;
+  /** For on / off controls (microphone, camera): read as "selected". */
+  selected?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -22,6 +27,8 @@ const backgrounds: Record<IconButtonVariant, string> = {
   plain: colors.transparent,
   surface: colors.surface,
   tonal: colors.primaryLight,
+  onDark: colors.callControl,
+  hangUp: colors.sos,
 };
 
 export function IconButton({
@@ -31,10 +38,14 @@ export function IconButton({
   variant = 'plain',
   disabled = false,
   iconColor,
+  size,
+  selected,
   style,
 }: IconButtonProps) {
   const { minTouchTarget } = usePlatformTokens();
-  const color: ColorName = iconColor ?? (variant === 'tonal' ? 'primaryDark' : 'text');
+  const diameter = Math.max(minTouchTarget, size ?? 0);
+  const onColor = variant === 'onDark' || variant === 'hangUp';
+  const color: ColorName = iconColor ?? (variant === 'tonal' ? 'primaryDark' : onColor ? 'onCall' : 'text');
 
   return (
     <PressScale style={style}>
@@ -43,21 +54,21 @@ export function IconButton({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
-        accessibilityState={{ disabled }}
+        accessibilityState={selected === undefined ? { disabled } : { disabled, selected }}
         android_ripple={{ color: colors.border, borderless: true }}
         style={({ pressed }) => [
           styles.base,
           variant === 'surface' ? shadows.sm : null,
           {
-            width: minTouchTarget,
-            height: minTouchTarget,
-            borderRadius: minTouchTarget / 2,
+            width: diameter,
+            height: diameter,
+            borderRadius: diameter / 2,
             backgroundColor: backgrounds[variant],
             opacity: disabled ? 0.5 : pressed ? 0.7 : 1,
           },
         ]}
       >
-        <Icon name={icon} size={22} color={color} />
+        <Icon name={icon} size={diameter > 52 ? 26 : 22} color={color} />
       </Pressable>
     </PressScale>
   );

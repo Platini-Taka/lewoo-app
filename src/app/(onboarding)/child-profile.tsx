@@ -16,8 +16,11 @@ export default function ChildProfileScreen() {
       firstPositionAt={draft.firstPositionAt}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/link-watch'))}
       onLinkWatch={() => router.replace('/link-watch')}
-      // The root layout then opens the map on the new child.
-      onCreated={onboardingCompleted}
+      // The new watch is already selected (useCreateWatch): open the map on the child.
+      onCreated={() => {
+        onboardingCompleted();
+        router.replace('/map');
+      }}
     />
   );
 }

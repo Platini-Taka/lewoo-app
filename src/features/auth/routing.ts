@@ -40,7 +40,8 @@ function isStep(name: string | undefined, steps: readonly OnboardingStep[]): boo
  * - signed out: (auth) screens and the first sign-up step only;
  * - sign-up in progress: the onboarding steps already reached;
  * - signed in without a watch: the watch set-up steps;
- * - signed in with a watch: the app, never (auth) or (onboarding) again.
+ * - signed in with a watch: the app and the watch set-up steps (adding another watch from
+ *   "My watches"), never (auth) or the account creation steps again.
  */
 export function resolveRedirect({ status, step, hasSession, hasWatch, segments }: RedirectInput): AuthRedirect | null {
   const [group, screen] = segments;
@@ -69,6 +70,7 @@ export function resolveRedirect({ status, step, hasSession, hasWatch, segments }
     if (isLinkError) return null;
     return '/prepare-watch';
   }
+  if (group === '(onboarding)' && isStep(screen, WATCH_STEPS)) return null;
   if (group === undefined || group === '(auth)' || group === '(onboarding)') return '/map';
   return null;
 }

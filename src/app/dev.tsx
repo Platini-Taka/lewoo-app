@@ -103,6 +103,30 @@ function DevMenuScreen() {
             title={t('devScreens.history')}
             leading={<Icon name="time-outline" color="primary" />}
             onPress={() => router.push('/watch/history')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.call')}
+            leading={<Icon name="videocam-outline" color="primary" />}
+            onPress={() => router.push('/call')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.activity')}
+            leading={<Icon name="walk-outline" color="primary" />}
+            onPress={() => router.push('/watch/activity')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.myWatches')}
+            leading={<Icon name="watch-outline" color="primary" />}
+            onPress={() => router.push('/watch/my-watches')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.linkError')}
+            leading={<Icon name="qr-code-outline" color="primary" />}
+            onPress={() => router.push('/watch/link-error')}
           />
         </Card>
 
