@@ -139,10 +139,6 @@
     "watch": "Montre",
     "unreadAlerts": "nouvelles alertes"
   },
-  "comingSoon": {
-    "title": "Bientôt disponible",
-    "message": "Cet écran arrive dans une prochaine version."
-  },
   "screens": {
     "welcome": "Bienvenue",
     "signIn": "Connexion",
@@ -271,7 +267,8 @@
     "resent": "Nouveau code envoyé.",
     "editPhone": "Modifier le numéro",
     "submit": "Vérifier",
-    "devHint": "Simulation (développement uniquement) : le code valide est 123456."
+    "devHint": "Simulation (développement uniquement) : le code valide est 123456.",
+    "missing": "Aucun code en attente. Saisissez de nouveau votre numéro pour en recevoir un."
   },
   "prepareWatch": {
     "title": "Préparez la montre",

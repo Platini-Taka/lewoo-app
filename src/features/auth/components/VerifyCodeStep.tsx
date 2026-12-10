@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { useErrorText } from '@/shared/i18n';
 import { useSecondsLeft } from '@/shared/lib/useSecondsLeft';
 import { fontFamily, spacing } from '@/shared/theme';
-import { AppText, Button, CodeInput, FormError, ScreenHeading, StepScreen, TextLink } from '@/shared/ui';
+import { AppText, Button, CodeInput, EmptyState, FormError, ScreenHeading, StepScreen, TextLink } from '@/shared/ui';
 
 import { useAuthState, useEditPhone, useOnboardingProgress, useResendCode, useVerifyCode } from '../hooks';
 import { codeFormSchema } from '../schemas';
@@ -32,8 +32,24 @@ export function VerifyCodeStep(props: VerifyCodeStepProps) {
   // leaves, otherwise the success callback (navigation) would never run.
   const [initial] = useState(verification);
   const current = verification ?? initial;
-  if (!current) return null;
+  if (!current) return <NoPendingCode {...props} />;
   return <VerifyCodeForm {...props} verification={current} />;
+}
+
+/** Opened without a pending code (e.g. the app was closed before the SMS step): back to the number. */
+function NoPendingCode({ onBack, onEditPhone }: VerifyCodeStepProps) {
+  const { t } = useTranslation();
+  const progress = useOnboardingProgress('verify-code');
+  return (
+    <StepScreen {...progress} onBack={onBack}>
+      <ScreenHeading title={t('verifyCode.title')} />
+      <EmptyState
+        title={t('verifyCode.missing')}
+        icon="chatbox-ellipses-outline"
+        action={{ label: t('verifyCode.editPhone'), onPress: onEditPhone }}
+      />
+    </StepScreen>
+  );
 }
 
 function VerifyCodeForm({

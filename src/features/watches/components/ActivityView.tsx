@@ -21,6 +21,7 @@ import {
 } from '@/shared/ui';
 
 import { useSendReward, useWatch, useWatchActivity } from '../hooks';
+import { MissingWatchState } from './MissingWatchState';
 import type { Watch, WatchActivity } from '../types';
 
 export interface ActivityViewProps {
@@ -38,7 +39,8 @@ export function ActivityView({ watchId, onBack }: ActivityViewProps) {
   const name = watch.data?.childName;
 
   let body;
-  if ((watch.isPending || activity.isPending) && watchId) body = <LoadingState />;
+  if (!watchId) body = <MissingWatchState />;
+  else if (watch.isPending || activity.isPending) body = <LoadingState />;
   else if (watch.isError || activity.isError) {
     body = (
       <ErrorState

@@ -6,6 +6,7 @@ export {
   HelpView,
   LinkErrorView,
   LinkWatchStep,
+  MissingWatchState,
   MyWatchesView,
   PrepareWatchStep,
   VideoCallView,

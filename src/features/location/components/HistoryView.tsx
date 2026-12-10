@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useGeofences, type Geofence } from '@/features/geofences';
-import { useWatch } from '@/features/watches';
+import { MissingWatchState, useWatch } from '@/features/watches';
 import { useTimeText } from '@/shared/i18n';
 import { lastDays, localDayKey } from '@/shared/lib/dates';
 import { isInsideCircle } from '@/shared/lib/distances';
@@ -52,6 +52,7 @@ export function HistoryView({ watchId, onBack }: HistoryViewProps) {
   };
 
   const body = () => {
+    if (!watchId) return <MissingWatchState />;
     if (watch.isPending || trip.isPending) return <LoadingState />;
     if (watch.isError || trip.isError) {
       return (

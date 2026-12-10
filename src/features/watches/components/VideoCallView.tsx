@@ -20,6 +20,7 @@ import {
 } from '@/shared/ui';
 
 import { useWatch } from '../hooks';
+import { MissingWatchState } from './MissingWatchState';
 import type { Watch } from '../types';
 
 export interface VideoCallViewProps {
@@ -42,7 +43,8 @@ export function VideoCallView({ watchId, onHangUp }: VideoCallViewProps) {
   }
 
   let body;
-  if (watch.isPending && watchId) body = <LoadingState />;
+  if (!watchId) body = <MissingWatchState />;
+  else if (watch.isPending) body = <LoadingState />;
   else if (watch.isError) body = <ErrorState onRetry={() => void watch.refetch()} />;
   else if (!watch.data) body = <EmptyState title={t('offline.noWatch')} icon="watch-outline" />;
   else if (!watch.data.capabilities.videoCall) {

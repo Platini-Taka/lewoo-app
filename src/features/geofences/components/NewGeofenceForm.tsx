@@ -4,7 +4,7 @@ import { Controller, useForm, useFormState, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { useWatch as useWatchQuery } from '@/features/watches';
+import { MissingWatchState, useWatch as useWatchQuery } from '@/features/watches';
 import { useErrorText } from '@/shared/i18n';
 import { AppMap, DEFAULT_MAP_CENTER, type Coordinate } from '@/shared/map';
 import { colors, radius, shadows, spacing } from '@/shared/theme';
@@ -51,7 +51,8 @@ export function NewGeofenceForm({ watchId, ...props }: NewGeofenceFormProps) {
   const zones = useGeofences(watchId);
 
   let body;
-  if (watch.isPending || zones.isPending) body = <LoadingState />;
+  if (!watchId) body = <MissingWatchState />;
+  else if (watch.isPending || zones.isPending) body = <LoadingState />;
   else if (watch.isError || zones.isError)
     body = (
       <ErrorState

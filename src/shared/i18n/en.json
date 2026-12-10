@@ -139,10 +139,6 @@
     "watch": "Watch",
     "unreadAlerts": "new alerts"
   },
-  "comingSoon": {
-    "title": "Coming soon",
-    "message": "This screen arrives in a future version."
-  },
   "screens": {
     "welcome": "Welcome",
     "signIn": "Sign in",
@@ -271,7 +267,8 @@
     "resent": "New code sent.",
     "editPhone": "Change the number",
     "submit": "Verify",
-    "devHint": "Simulation (development only): the valid code is 123456."
+    "devHint": "Simulation (development only): the valid code is 123456.",
+    "missing": "No code is pending. Enter your number again to get one."
   },
   "prepareWatch": {
     "title": "Prepare the watch",

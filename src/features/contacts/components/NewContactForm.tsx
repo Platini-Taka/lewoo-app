@@ -4,7 +4,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { useWatch as useWatchQuery, type WatchCapabilities } from '@/features/watches';
+import { MissingWatchState, useWatch as useWatchQuery, type WatchCapabilities } from '@/features/watches';
 import { useErrorText } from '@/shared/i18n';
 import { spacing } from '@/shared/theme';
 import {
@@ -57,7 +57,9 @@ export function NewContactForm({ watchId, onBack, onSaved }: NewContactFormProps
   return (
     <FormScreen onBack={onBack}>
       <ScreenHeading title={t('newContact.title')} />
-      {watch.isError || contacts.isError ? (
+      {!watchId ? (
+        <MissingWatchState />
+      ) : watch.isError || contacts.isError ? (
         <ErrorState
           onRetry={() => {
             void watch.refetch();
