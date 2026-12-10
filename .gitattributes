@@ -1,0 +1,13 @@
+# Keep Unix line endings in the repository and working copy (Expo / React Native tooling, macOS builds)
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

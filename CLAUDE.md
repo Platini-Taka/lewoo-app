@@ -1,0 +1,109 @@
+# Lewoo Heart rate — règles du projet
+
+Application mobile (iOS et Android) pour suivre la montre connectée GPS d'un enfant : position, zones de sécurité, alertes SOS, messages, contacts.
+Stack : Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6), Expo Router, React Compiler activé.
+Voir aussi [AGENTS.md](AGENTS.md) : consulter la doc Expo versionnée (v58) avant de toucher une API Expo.
+
+Maquettes de référence : https://claude.ai/artifact/986ucFzM7WLcGVnDmUucCJ (canevas « Application montres enfants – écrans Android et iOS »). Chaque écran y existe en version iOS et Android.
+
+## Périmètre de la phase actuelle
+
+- UNIQUEMENT les interfaces, alimentées par des données simulées.
+- PAS d'API, PAS de vraie carte, PAS d'animations. Leurs points de branchement uniques existent déjà (repository.ts, `<AppMap>`, shared/motion) : on les ajoutera plus tard sans modifier les écrans.
+- Git : ne pas committer, l'utilisateur gère Git lui-même.
+
+## Architecture (à respecter strictement)
+
+```
+src/
+├─ app/                         routes uniquement, écrans courts
+│  ├─ _layout.tsx               polices, thème, fournisseurs (React Query, i18n)
+│  ├─ (auth)/                   welcome, sign-in, forgot-password, invitation
+│  ├─ (onboarding)/             sign-up, verify-code, prepare-watch, link-watch, child-profile
+│  ├─ (tabs)/                   _layout, map (accueil), alerts, messages, family, watch
+│  ├─ sos.tsx, call.tsx, notifications.tsx
+│  ├─ settings/                 index, notifications, subscription, privacy, help, invite
+│  └─ watch/                    history, new-geofence, new-contact, offline, activity, my-watches
+├─ features/                    un dossier par domaine : auth, watches, location, geofences, alerts, contacts, chat, access
+│  └─ <domaine>/  components/, repository.ts, hooks.ts, schemas.ts, types.ts, index.ts
+├─ shared/
+│  ├─ ui/        Button, Card, Badge, Chip, Toggle, Field, ListRow, SegmentedControl, Avatar, EmptyState, ErrorState
+│  ├─ map/       AppMap.tsx (interface unique), AppMap.placeholder.tsx (dessin), types.ts (Coordinate, Marker, Circle, Route)
+│  ├─ motion/    FadeIn, SlideUp, PressScale, Pulse : aujourd'hui sans effet, ils affichent seulement leur contenu
+│  ├─ theme/     colors.ts, typography.ts, spacing.ts, platform.ts
+│  ├─ i18n/      fr.json, en.json, index.ts (français par défaut, langue détectée avec expo-localization)
+│  └─ lib/       dates, distances, formatage, wrapper expo-secure-store
+├─ mocks/        données simulées + scenarios.ts (normal, sos, offline, lowBattery)
+└─ store/        Zustand : enfant sélectionné, scénario affiché
+```
+
+## Règles d'architecture
+
+- Un écran (src/app/) assemble des composants et appelle des hooks. Aucune logique de données dans src/app/.
+- Les écrans n'importent JAMAIS `mocks/` directement. Ils passent par les hooks du domaine (useWatches, useAlerts…), branchés sur React Query.
+- `repository.ts` : fonctions asynchrones qui lisent les mocks avec un petit délai et une erreur simulable. Chaque écran gère les états chargement, erreur et vide.
+- Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
+- Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
+- La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.
+- Les capacités de la montre (15 contacts, 3 numéros SOS, 3 zones, rayon minimum 200 m, message vocal 15 s, texte 30 caractères, 3 réveils) sont des valeurs par défaut dans `features/watches`, attachées à chaque montre simulée : aucune constante en dur dans les écrans.
+- Code, noms de fichiers et de routes en anglais. Tous les textes visibles passent par i18n (fr et en, mêmes clés dans les deux fichiers).
+- Animations : uniquement via `shared/motion` (aujourd'hui sans effet).
+
+## Sécurité
+
+- TypeScript `"strict": true`, aucun `any`.
+- Aucun secret, clé ou mot de passe dans le code. Toute variable `EXPO_PUBLIC_` est publique (embarquée dans le bundle).
+- `.env` et `.env.*` dans `.gitignore`.
+- Aucune vraie donnée personnelle dans les mocks : numéros masqués (`+237 6•• •• 41 12`), lieux génériques à Douala, aucune photo réelle (avatars = initiales).
+- Stockage sensible prévu avec expo-secure-store (wrapper dans `shared/lib`, sans utilisation réelle pour l'instant).
+- Pas d'écoute discrète de la montre : l'enfant doit toujours voir quand un appel ou une photo est en cours. Aucune fonction « écoute silencieuse » ni prise de photo cachée, et l'interface le dit.
+- Le moins de dépendances possible. Demander à l'utilisateur avant d'en ajouter une qui n'est pas listée ci-dessous.
+
+## Dépendances autorisées
+
+```
+npm install @tanstack/react-query zustand zod react-hook-form @hookform/resolvers i18next react-i18next
+npx expo install expo-localization expo-secure-store expo-font @expo-google-fonts/plus-jakarta-sans
+```
+Plus ce qui est déjà dans le projet généré, et l'outillage ESLint installé par `npx expo lint` (eslint, eslint-config-expo), validé par l'utilisateur.
+
+## Design (respecter les maquettes)
+
+- Police : Plus Jakarta Sans (400, 500, 600, 700, 800).
+- Couleurs :
+  - indigo principal `#4F46E5` (foncé `#3730A3`, clair `#ECEBFF`)
+  - texte `#14183A`, texte secondaire `#5B6178`
+  - fond iOS `#F4F5FA`, fond Android `#FBFAFF`, surfaces `#FFFFFF`, bordures `#DADCE6`
+  - vert « en sécurité » `#0E9F6E` (texte `#08765A`, fond `#E3F6EE`)
+  - orange avertissement `#B45309` (fond `#FFF1E6`)
+  - rouge réservé au SOS `#C0281C` (fond `#FDE8E6`)
+- Rayons : cartes 16 px ; boutons 14 px sur iOS, en pilule (26 px) sur Android.
+- Cibles tactiles d'au moins 44 px, contraste du texte d'au moins 4,5:1, `accessibilityLabel` sur chaque bouton icône.
+- Icônes : un seul jeu cohérent en trait, celui fourni avec Expo (`@expo/vector-icons`). Pas d'emoji.
+- iOS : grands titres et barre d'onglets simple. Android : barre d'application et barre de navigation Material avec pastille sur l'onglet actif, bouton flottant « Localiser » sur la carte.
+- Onglets : Carte, Alertes, Messages, Famille, Montre.
+
+## Données simulées
+
+- Famille : Maman (Aïcha, administratrice), Papa (parent), Tante Mireille (lecture seule).
+- Enfants : Nathan (montre en ligne, à l'école, batterie 76 %, GPS précision 8 m) et Grâce (hors ligne depuis 14 h 12, batterie 8 %).
+- Coordonnées réelles à Douala pour la maison, l'école et un trajet (6 h 58 → 7 h 42).
+- Chaque position a une source (`gps`, `wifi`, `lbs`), une précision en mètres et une heure.
+- Zones Maison (250 m) et École (300 m). Messages vocaux et texte avec état lu ou reçu. Alertes SOS, zone, batterie, hors ligne.
+- Scénarios : `normal`, `sos`, `offline`, `lowBattery`, choisis via un menu de développement caché.
+
+## Ordre de travail (une étape à la fois)
+
+1. Thème, polices, i18n, fournisseurs, composants shared/ui, AppMap placeholder, motion.
+2. Mocks, scénarios, repository + hooks de chaque domaine.
+3. Onglets : Carte, Alertes et zones, Messages, Famille, Montre.
+4. Inscription et mise en service.
+5. Écrans secondaires.
+6. Compte et paramètres. Menu de développement caché pour changer de scénario.
+
+## Vérifications à chaque étape
+
+- `npx tsc --noEmit` sans erreur.
+- `npx expo lint` sans erreur.
+- L'application démarre avec `npx expo start`.
+- Résumer ce qui a été fait, ce qui reste, et toute décision prise à la place de l'utilisateur.
