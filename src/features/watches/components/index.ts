@@ -5,3 +5,5 @@ export { ActivityView, type ActivityViewProps } from './ActivityView';
 export { LinkErrorView, type LinkErrorViewProps } from './LinkErrorView';
 export { MyWatchesView, type MyWatchesViewProps } from './MyWatchesView';
 export { VideoCallView, type VideoCallViewProps } from './VideoCallView';
+export { ChildSwitcher, type ChildSwitcherProps } from './ChildSwitcher';
+export { WatchView, type WatchViewProps } from './WatchView';

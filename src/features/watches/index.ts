@@ -1,20 +1,24 @@
 export {
   ActivityView,
   ChildProfileStep,
+  ChildSwitcher,
   LinkErrorView,
   LinkWatchStep,
   MyWatchesView,
   PrepareWatchStep,
   VideoCallView,
+  WatchView,
 } from './components';
 export type {
   ActivityViewProps,
   ChildProfileStepProps,
+  ChildSwitcherProps,
   LinkErrorViewProps,
   LinkWatchStepProps,
   MyWatchesViewProps,
   PrepareWatchStepProps,
   VideoCallViewProps,
+  WatchViewProps,
 } from './components';
 export {
   useCreateWatch,

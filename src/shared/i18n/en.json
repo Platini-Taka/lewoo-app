@@ -33,7 +33,9 @@
     "label": "Map",
     "marker": "{{name}}'s location",
     "zone": "{{name}} zone, {{radius}} m radius",
-    "route": "Route"
+    "route": "Route",
+    "noWatchTitle": "Add your child's watch",
+    "noWatchMessage": "Link a watch to see its location and receive its alerts."
   },
   "catalog": {
     "title": "Component catalog",
@@ -158,7 +160,8 @@
     "newContact": "New contact",
     "activity": "Activity",
     "myWatches": "My watches",
-    "invite": "Invite an adult"
+    "invite": "Invite an adult",
+    "settings": "Settings"
   },
   "devSession": {
     "title": "Simulated session",
@@ -650,5 +653,51 @@
     "addContact": "Add a contact",
     "bookFull": "The phone book is full ({{max}} contacts): delete a contact to add one.",
     "noContactRight": "Only the administrator can change the watch phone book."
+  },
+  "children": {
+    "selectA11y": "Show {{name}}",
+    "add": "Add",
+    "addA11y": "Add a watch"
+  },
+  "watchTab": {
+    "activity": "Activity",
+    "settings": "Settings",
+    "watchOf": "{{name}}'s watch",
+    "online": "Online · {{network}} · seen at {{time}}",
+    "offline": "Offline since {{time}}",
+    "offlineBanner": "{{name}}'s watch is offline: settings will be sent when it reconnects, remote actions are unavailable.",
+    "readOnly": "You are viewing the settings: only the administrator can change them.",
+    "frequency": "Location frequency",
+    "intervals": {
+      "1": "1 min",
+      "10": "10 min",
+      "60": "1 h"
+    },
+    "recommended": "Recommended. 1 minute drains the battery faster.",
+    "batteryWarning": "Every minute: the battery will last much less.",
+    "hourly": "One position per hour: longer battery, less up-to-date map.",
+    "classMode": "Class mode",
+    "nightMode": "Night mode",
+    "alarm": "Alarm",
+    "weekdays": "Mon–Fri",
+    "everyDay": "Every day",
+    "nightDetail": "Network off {{range}}",
+    "alarmDetail": "{{days}} at {{time}}",
+    "noAlarm": "No alarm set",
+    "ring": "Ring",
+    "photo": "Remote photo",
+    "photoHint": "{{name}} sees that a photo is taken.",
+    "visibleNote": "The watch always shows a photo or call in progress: {{name}} sees it. There is no silent listening.",
+    "sent": {
+      "ring": "{{name}}'s watch is ringing.",
+      "take_photo": "Photo requested: it will arrive in messages.",
+      "power_off": "{{name}}'s watch will turn off.",
+      "locate_now": "Location requested."
+    },
+    "diagnostic": "Watch diagnostics",
+    "powerOff": "Turn off remotely",
+    "powerOffTitle": "Turn off {{name}}'s watch?",
+    "powerOffMessage": "You will no longer see its location and it cannot call, even for SOS, until {{name}} turns it back on.",
+    "powerOffConfirm": "Turn off the watch"
   }
 }

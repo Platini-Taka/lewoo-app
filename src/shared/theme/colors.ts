@@ -9,6 +9,8 @@ export const colors = {
   primarySoft: '#F1F0FF',
   primaryDeep: '#312E81',
   onPrimary: '#FFFFFF',
+  /** Secondary text on indigo (≥ 4.5:1 on #4F46E5). */
+  onPrimarySoft: '#E0E7FF',
 
   text: '#14183A',
   textSecondary: '#5B6178',

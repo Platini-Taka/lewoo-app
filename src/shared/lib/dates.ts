@@ -38,3 +38,17 @@ export function lastDays(count: number, now: Date = new Date()): Date[] {
     return day;
   });
 }
+
+/** "07:30" → "7 h 30", "12:00" → "12 h" (fr) or "7:30", "12:00" (en). */
+export function formatTimeOfDay(hhmm: string, language: string): string {
+  const [hours = '0', minutes = '00'] = hhmm.split(':');
+  const h = Number(hours);
+  if (language !== 'fr') return `${h}:${minutes}`;
+  return minutes === '00' ? `${h} h` : `${h} h ${minutes}`;
+}
+
+/** ISO weekday (1 = Monday … 7 = Sunday), short name in the given language ("lun."). */
+export function weekdayShort(day: number, language: string): string {
+  // 1 January 2024 was a Monday.
+  return new Date(2024, 0, day, 12).toLocaleDateString(language, { weekday: 'short' });
+}

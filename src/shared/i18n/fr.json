@@ -33,7 +33,9 @@
     "label": "Carte",
     "marker": "Position de {{name}}",
     "zone": "Zone {{name}}, rayon {{radius}} m",
-    "route": "Trajet"
+    "route": "Trajet",
+    "noWatchTitle": "Ajoutez la montre de votre enfant",
+    "noWatchMessage": "Liez une montre pour voir sa position et recevoir ses alertes."
   },
   "catalog": {
     "title": "Catalogue des composants",
@@ -158,7 +160,8 @@
     "newContact": "Nouveau contact",
     "activity": "Activité",
     "myWatches": "Mes montres",
-    "invite": "Inviter un adulte"
+    "invite": "Inviter un adulte",
+    "settings": "Paramètres"
   },
   "devSession": {
     "title": "Session simulée",
@@ -650,5 +653,51 @@
     "addContact": "Ajouter un contact",
     "bookFull": "Le répertoire est plein ({{max}} contacts) : supprimez un contact pour en ajouter un.",
     "noContactRight": "Seul l'administrateur peut modifier le répertoire de la montre."
+  },
+  "children": {
+    "selectA11y": "Afficher {{name}}",
+    "add": "Ajouter",
+    "addA11y": "Ajouter une montre"
+  },
+  "watchTab": {
+    "activity": "Activité",
+    "settings": "Paramètres",
+    "watchOf": "Montre de {{name}}",
+    "online": "En ligne · {{network}} · vue à {{time}}",
+    "offline": "Hors ligne depuis {{time}}",
+    "offlineBanner": "La montre de {{name}} est hors ligne : les réglages lui seront envoyés à sa reconnexion, les actions à distance sont indisponibles.",
+    "readOnly": "Vous consultez les réglages : seul l'administrateur peut les modifier.",
+    "frequency": "Fréquence de localisation",
+    "intervals": {
+      "1": "1 min",
+      "10": "10 min",
+      "60": "1 h"
+    },
+    "recommended": "Recommandé. 1 minute vide la batterie plus vite.",
+    "batteryWarning": "Toutes les minutes : la batterie tiendra nettement moins longtemps.",
+    "hourly": "Une position par heure : la batterie dure plus longtemps, la carte est moins à jour.",
+    "classMode": "Mode classe",
+    "nightMode": "Mode nuit",
+    "alarm": "Réveil",
+    "weekdays": "Lun.–ven.",
+    "everyDay": "Tous les jours",
+    "nightDetail": "Réseau coupé de {{range}}",
+    "alarmDetail": "{{days}} à {{time}}",
+    "noAlarm": "Aucun réveil programmé",
+    "ring": "Faire sonner",
+    "photo": "Photo à distance",
+    "photoHint": "{{name}} voit qu'une photo est prise.",
+    "visibleNote": "La montre affiche toujours une photo ou un appel en cours : {{name}} le voit. Il n'y a pas d'écoute discrète.",
+    "sent": {
+      "ring": "La montre de {{name}} sonne.",
+      "take_photo": "Photo demandée : elle arrivera dans les messages.",
+      "power_off": "La montre de {{name}} va s'éteindre.",
+      "locate_now": "Position demandée."
+    },
+    "diagnostic": "Diagnostic de la montre",
+    "powerOff": "Éteindre à distance",
+    "powerOffTitle": "Éteindre la montre de {{name}} ?",
+    "powerOffMessage": "Vous ne verrez plus sa position et elle ne pourra plus appeler, même en SOS, jusqu'à ce que {{name}} la rallume.",
+    "powerOffConfirm": "Éteindre la montre"
   }
 }

@@ -1,9 +1,18 @@
-import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 
-import { ComingSoon } from '@/shared/ui';
+import { useCurrentMember } from '@/features/access';
+import { WatchView } from '@/features/watches';
 
-// Placeholder until step 3.5.
 export default function WatchScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.watch')} />;
+  const member = useCurrentMember();
+
+  return (
+    <WatchView
+      canManage={member?.rights.manageWatch}
+      onOpenActivity={() => router.push('/watch/activity')}
+      onOpenSettings={() => router.push('/settings')}
+      onOpenDiagnostic={(watchId) => router.push({ pathname: '/watch/offline', params: { watchId } })}
+      onAddWatch={() => router.push('/prepare-watch')}
+    />
+  );
 }
