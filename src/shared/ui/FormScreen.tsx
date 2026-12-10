@@ -49,6 +49,15 @@ export function useRevealFocusedInput(): () => void {
 function noop() {}
 
 /**
+ * Focused native input, if the platform can tell. react-native-web has no `currentlyFocusedInput`
+ * (calling it crashed every focus on web): there the browser scrolls to the focused field itself.
+ */
+function focusedInput() {
+  const state: Partial<typeof TextInput.State> = TextInput.State;
+  return typeof state.currentlyFocusedInput === 'function' ? state.currentlyFocusedInput() : undefined;
+}
+
+/**
  * Wraps the main button when it sits inside the scrolling content (not in the footer):
  * when a field gets focus, the screen scrolls so both the field and this button stay above the keyboard.
  */
@@ -103,9 +112,9 @@ export function FormScreen({ children, onBack, headerAccessory, footer }: FormSc
   }, []);
 
   const revealFocusedInput = useCallback(() => {
-    const input = TextInput.State.currentlyFocusedInput();
+    const input = focusedInput();
     const content = contentRef.current;
-    if (!input || !content) return;
+    if (!input || !content || typeof input.measureLayout !== 'function') return;
     input.measureLayout(content, (_x, inputTop, _width, inputHeight) => {
       const inputBottom = inputTop + inputHeight;
       const area = submitArea.current;

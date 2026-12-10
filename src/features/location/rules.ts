@@ -21,3 +21,12 @@ export function buildTrip(watchId: string, positions: Position[]): Trip {
     durationMin: first && last ? minutesBetween(first.recordedAt, last.recordedAt) : 0,
   };
 }
+
+/**
+ * Steps shown under a trip: departure, arrival and every imprecise position
+ * (wifi, antenna), so parents see where the trace can be trusted less.
+ */
+export function historySteps(trip: Trip): Position[] {
+  const last = trip.positions.length - 1;
+  return trip.positions.filter((position, index) => index === 0 || index === last || position.source !== 'gps');
+}

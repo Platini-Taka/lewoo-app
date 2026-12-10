@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
 
 import { colors, radius, shadows, spacing } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
 
-import { metersToPixels, project, type ScreenPoint } from './projection';
+import { metersToPixels, panCenter, project, type ScreenPoint } from './projection';
 import type { AppMapProps, CircleTone, MapCircle, MapMarker, MarkerTone } from './types';
 
 /**
@@ -130,11 +130,33 @@ export function AppMapPlaceholder({
   markers = [],
   circles = [],
   route,
+  onRegionChange,
   style,
   accessibilityLabel,
 }: AppMapProps) {
   const { t } = useTranslation();
   const [size, setSize] = useState({ width: 0, height: 0 });
+  // The drawn streets are pinned to the first centre, so they slide when the map is dragged.
+  const [decorAnchor] = useState(center);
+  const dragStart = useRef({ center, x: 0, y: 0 });
+
+  // Plain responder props (not PanResponder): the handlers only run on touch events.
+  const dragHandlers = onRegionChange
+    ? {
+        onStartShouldSetResponder: () => true,
+        onMoveShouldSetResponder: () => true,
+        onResponderTerminationRequest: () => false,
+        onResponderGrant: (event: GestureResponderEvent) => {
+          dragStart.current = { center, x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+        },
+        onResponderMove: (event: GestureResponderEvent) => {
+          const start = dragStart.current;
+          const dx = event.nativeEvent.pageX - start.x;
+          const dy = event.nativeEvent.pageY - start.y;
+          onRegionChange({ center: panCenter(start.center, dx, dy, zoom), zoom });
+        },
+      }
+    : null;
 
   const onLayout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
@@ -145,12 +167,16 @@ export function AppMapPlaceholder({
   const sx = width / REF_W;
   const sy = height / REF_H;
   const toScreen = (coordinate: MapMarker['coordinate']) => project(coordinate, center, zoom, width, height);
+  const anchor = width > 0 ? toScreen(decorAnchor) : { x: 0, y: 0 };
+  const ox = anchor.x - width / 2;
+  const oy = anchor.y - height / 2;
 
   return (
     <View
       style={[styles.container, style]}
       onLayout={onLayout}
       accessibilityLabel={accessibilityLabel ?? t('map.label')}
+      {...dragHandlers}
     >
       {width > 0 ? (
         <>
@@ -160,8 +186,8 @@ export function AppMapPlaceholder({
               pointerEvents="none"
               style={{
                 position: 'absolute',
-                left: block.x * sx,
-                top: block.y * sy,
+                left: block.x * sx + ox,
+                top: block.y * sy + oy,
                 width: block.w * sx,
                 height: block.h * sy,
                 borderRadius: radius.md,
@@ -172,8 +198,8 @@ export function AppMapPlaceholder({
           {STREETS.map((street) => (
             <Segment
               key={`${street.x1}-${street.y1}`}
-              from={{ x: street.x1 * sx, y: street.y1 * sy }}
-              to={{ x: street.x2 * sx, y: street.y2 * sy }}
+              from={{ x: street.x1 * sx + ox, y: street.y1 * sy + oy }}
+              to={{ x: street.x2 * sx + ox, y: street.y2 * sy + oy }}
               width={street.w}
               color={colors.mapStreet}
             />

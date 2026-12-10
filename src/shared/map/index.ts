@@ -1,5 +1,6 @@
 export { AppMap } from './AppMap';
-export { metersPerPixel, metersToPixels, project } from './projection';
+export { DEFAULT_MAP_CENTER } from './types';
+export { fitRegion, metersPerPixel, metersToPixels, panCenter, project } from './projection';
 export type {
   AppMapProps,
   CircleTone,

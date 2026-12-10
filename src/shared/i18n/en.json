@@ -152,7 +152,10 @@
     "childProfile": "Child profile",
     "linkError": "Watch not recognised",
     "call": "Video call",
-    "help": "Help and support"
+    "help": "Help and support",
+    "history": "History",
+    "newGeofence": "New zone",
+    "newContact": "New contact"
   },
   "devSession": {
     "title": "Simulated session",
@@ -181,7 +184,10 @@
     "invalid": "Invalid value.",
     "regCodeInvalid": "The code has 15 digits.",
     "childNameTooLong": "20 characters maximum.",
-    "relationRequired": "Choose your relationship to the child."
+    "relationRequired": "Choose your relationship to the child.",
+    "zoneNameTooLong": "30 characters maximum.",
+    "alertRequired": "Choose at least one alert.",
+    "contactNameTooLong": "20 characters maximum (watch screen)."
   },
   "errors": {
     "network": "Cannot connect. Check your network and try again.",
@@ -323,7 +329,10 @@
     "sos": "Active SOS alert",
     "sosHint": "Choose the \"SOS in progress\" scenario.",
     "offline": "Offline watch",
-    "offlineHint": "\"Offline watch\" scenario for Grâce."
+    "offlineHint": "\"Offline watch\" scenario for Grâce.",
+    "newGeofence": "New zone",
+    "newContact": "New contact",
+    "history": "Trip history"
   },
   "time": {
     "justNow": "just now",
@@ -456,5 +465,71 @@
       "wake_sms": "Wake-up SMS sent at {{time}} (simulation). The watch should reconnect within a few minutes.",
       "voice_call": "Call started at {{time}} (simulation)."
     }
+  },
+  "newGeofence": {
+    "title": "New zone",
+    "limit": "{{name}} already has {{count}} of {{max}} zones, the most the watch allows. Delete a zone to create another.",
+    "mapA11y": "Map: drag it to place the zone centre",
+    "mapHint": "Move the map: the zone centre stays in the middle.",
+    "radius": "Radius",
+    "meters": "{{value}} m",
+    "radiusA11y": "Zone radius",
+    "radiusHelper": "From {{min}} m to 1 km. Below {{min}} m, the watch accuracy would cause false alerts.",
+    "name": "Zone name",
+    "namePlaceholder": "E.g. Home",
+    "suggestions": {
+      "home": "Home",
+      "school": "School",
+      "grandma": "Grandma"
+    },
+    "onEnter": "Alert on arrival",
+    "onEnterHint": "When {{name}} enters the zone",
+    "onExit": "Alert on departure",
+    "onExitHint": "When {{name}} leaves the zone",
+    "save": "Save zone"
+  },
+  "newContact": {
+    "title": "New contact",
+    "subtitle": "Only saved numbers can call the watch.",
+    "book": "Watch phone book",
+    "count_one": "{{count}} of {{max}}",
+    "count_other": "{{count}} of {{max}}",
+    "full": "The phone book is full ({{max}} contacts). Delete a contact to add one.",
+    "name": "Name shown on the watch",
+    "namePlaceholder": "E.g. Uncle Paul",
+    "nameHelper": "20 characters maximum, shown on the watch screen.",
+    "phone": "Phone",
+    "canCall": "Can call the watch",
+    "canCallHint": "The watch rejects other numbers.",
+    "sos": "SOS number",
+    "sosHint": "Called when the child presses SOS.",
+    "sosSlot": "SOS number {{order}} of {{max}}",
+    "sosFull": "All {{max}} SOS numbers are taken: choose which one to replace.",
+    "replaceWhich": "Replace which SOS number?",
+    "sosOption": "{{order}}. {{name}}",
+    "replaceHelper": "{{name}} stays in the phone book but will no longer be called for SOS.",
+    "save": "Save contact",
+    "confirmTitle": "Replace {{name}}?",
+    "confirmMessage": "{{name}} will no longer be SOS number {{order}}. The watch will call the new contact instead.",
+    "confirm": "Replace and save"
+  },
+  "history": {
+    "title": "{{name}}'s trips",
+    "today": "Today",
+    "emptyTitle": "No trip that day",
+    "emptyDescription": "{{name}}'s watch recorded no movement.",
+    "mapA11y": "Trip map",
+    "routeA11y": "Trip route",
+    "startA11y": "Departure at {{time}}",
+    "endA11y": "Arrival at {{time}}",
+    "distance": "Distance",
+    "duration": "Duration",
+    "positions": "Positions",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": "Steps",
+    "inZone": "{{zone}} zone",
+    "approximate": "Approximate position (antenna) · {{accuracy}} m",
+    "precise": "{{source}} · accuracy {{accuracy}} m"
   }
 }

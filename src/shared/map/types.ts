@@ -55,8 +55,14 @@ export interface AppMapProps {
   markers?: MapMarker[];
   circles?: MapCircle[];
   route?: MapRoute;
-  /** Called when the user pans or zooms. The placeholder never moves, so never calls it. */
+  /**
+   * Called while the user drags the map (the placeholder supports dragging, not zooming).
+   * Without it the map does not move. Controlled: pass the new centre back as `center`.
+   */
   onRegionChange?: (region: Region) => void;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
 }
+
+/** Where a map opens when nothing better is known (city centre, Douala). */
+export const DEFAULT_MAP_CENTER: Coordinate = { latitude: 4.05, longitude: 9.7 };

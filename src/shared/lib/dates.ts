@@ -21,3 +21,20 @@ export function formatClock(iso: string, language: string): string {
   const minutes = String(date.getMinutes()).padStart(2, '0');
   return language === 'fr' ? `${hours} h ${minutes}` : `${hours}:${minutes}`;
 }
+
+/** Local calendar day as "YYYY-MM-DD" (the day the user sees, not UTC). */
+export function localDayKey(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+/** The last `count` local days, oldest first, today last. */
+export function lastDays(count: number, now: Date = new Date()): Date[] {
+  return Array.from({ length: count }, (_, index) => {
+    const day = new Date(now);
+    day.setHours(12, 0, 0, 0);
+    day.setDate(day.getDate() - (count - 1 - index));
+    return day;
+  });
+}

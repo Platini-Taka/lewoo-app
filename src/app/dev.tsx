@@ -85,6 +85,24 @@ function DevMenuScreen() {
             subtitle={t('devScreens.offlineHint')}
             leading={<Icon name="cloud-offline-outline" color="primary" />}
             onPress={() => router.push('/watch/offline')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.newGeofence')}
+            leading={<Icon name="locate-outline" color="primary" />}
+            onPress={() => router.push('/watch/new-geofence')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.newContact')}
+            leading={<Icon name="person-add-outline" color="primary" />}
+            onPress={() => router.push('/watch/new-contact')}
+            divider
+          />
+          <ListRow
+            title={t('devScreens.history')}
+            leading={<Icon name="time-outline" color="primary" />}
+            onPress={() => router.push('/watch/history')}
           />
         </Card>
 

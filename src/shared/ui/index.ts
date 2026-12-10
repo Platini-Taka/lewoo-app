@@ -29,3 +29,4 @@ export { ScreenHeading } from './ScreenHeading';
 export { StatusBanner, type StatusBannerTone } from './StatusBanner';
 export { StepScreen, type StepScreenProps } from './StepScreen';
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
+export { Slider, type SliderProps } from './Slider';

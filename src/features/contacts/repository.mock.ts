@@ -26,6 +26,13 @@ export function createMockContactsRepository(): ContactsRepository {
       simulate((db) => {
         const data = newContactSchema.parse(input);
         const watch = findOrThrow(db.watches, (item) => item.id === data.watchId, 'Watch');
+        // Replacing an SOS number: the replaced contact loses its slot but stays in the phone book.
+        if (data.replacesSosContactId) {
+          findOrThrow(db.contacts, (contact) => contact.id === data.replacesSosContactId, 'Contact');
+          db.contacts = db.contacts.map((contact) =>
+            contact.id === data.replacesSosContactId ? { ...contact, sosOrder: null } : contact,
+          );
+        }
         const existing = db.contacts.filter((contact) => contact.watchId === data.watchId);
         assertCanAddContact(existing, watch.capabilities);
         if (data.sosOrder !== null) assertCanAssignSos(existing, watch.capabilities, data.sosOrder, null);

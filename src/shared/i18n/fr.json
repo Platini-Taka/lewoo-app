@@ -152,7 +152,10 @@
     "childProfile": "Profil de l'enfant",
     "linkError": "Montre non reconnue",
     "call": "Appel vidéo",
-    "help": "Aide et assistance"
+    "help": "Aide et assistance",
+    "history": "Historique",
+    "newGeofence": "Nouvelle zone",
+    "newContact": "Nouveau contact"
   },
   "devSession": {
     "title": "Session simulée",
@@ -181,7 +184,10 @@
     "invalid": "Valeur invalide.",
     "regCodeInvalid": "Le code compte 15 chiffres.",
     "childNameTooLong": "20 caractères maximum.",
-    "relationRequired": "Choisissez votre lien avec l'enfant."
+    "relationRequired": "Choisissez votre lien avec l'enfant.",
+    "zoneNameTooLong": "30 caractères maximum.",
+    "alertRequired": "Choisissez au moins une alerte.",
+    "contactNameTooLong": "20 caractères maximum (écran de la montre)."
   },
   "errors": {
     "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
@@ -323,7 +329,10 @@
     "sos": "Alerte SOS en cours",
     "sosHint": "Choisissez le scénario « SOS en cours ».",
     "offline": "Montre hors ligne",
-    "offlineHint": "Scénario « Montre hors ligne » pour Grâce."
+    "offlineHint": "Scénario « Montre hors ligne » pour Grâce.",
+    "newGeofence": "Nouvelle zone",
+    "newContact": "Nouveau contact",
+    "history": "Historique des trajets"
   },
   "time": {
     "justNow": "à l'instant",
@@ -456,5 +465,71 @@
       "wake_sms": "SMS de réveil envoyé à {{time}} (simulation). La montre devrait se reconnecter dans quelques minutes.",
       "voice_call": "Appel lancé à {{time}} (simulation)."
     }
+  },
+  "newGeofence": {
+    "title": "Nouvelle zone",
+    "limit": "{{name}} a déjà {{count}} zones sur {{max}}, le maximum de sa montre. Supprimez une zone pour en créer une autre.",
+    "mapA11y": "Carte : faites-la glisser pour placer le centre de la zone",
+    "mapHint": "Déplacez la carte : le centre de la zone reste au milieu.",
+    "radius": "Rayon",
+    "meters": "{{value}} m",
+    "radiusA11y": "Rayon de la zone",
+    "radiusHelper": "De {{min}} m à 1 km. Au-dessous de {{min}} m, la précision de la montre provoquerait de fausses alertes.",
+    "name": "Nom de la zone",
+    "namePlaceholder": "Ex. : Maison",
+    "suggestions": {
+      "home": "Maison",
+      "school": "École",
+      "grandma": "Grand-mère"
+    },
+    "onEnter": "Alerte à l'arrivée",
+    "onEnterHint": "Quand {{name}} entre dans la zone",
+    "onExit": "Alerte au départ",
+    "onExitHint": "Quand {{name}} quitte la zone",
+    "save": "Enregistrer la zone"
+  },
+  "newContact": {
+    "title": "Nouveau contact",
+    "subtitle": "Seuls les numéros enregistrés peuvent appeler la montre.",
+    "book": "Répertoire de la montre",
+    "count_one": "{{count}} sur {{max}}",
+    "count_other": "{{count}} sur {{max}}",
+    "full": "Le répertoire est plein ({{max}} contacts). Supprimez un contact pour en ajouter un.",
+    "name": "Nom affiché sur la montre",
+    "namePlaceholder": "Ex. : Tonton Paul",
+    "nameHelper": "20 caractères maximum, visible sur l'écran de la montre.",
+    "phone": "Téléphone",
+    "canCall": "Peut appeler la montre",
+    "canCallHint": "Les autres numéros sont refusés par la montre.",
+    "sos": "Numéro SOS",
+    "sosHint": "Appelé quand l'enfant appuie sur SOS.",
+    "sosSlot": "Numéro SOS {{order}} sur {{max}}",
+    "sosFull": "Les {{max}} numéros SOS sont pris : choisissez lequel remplacer.",
+    "replaceWhich": "Remplacer quel numéro SOS ?",
+    "sosOption": "{{order}}. {{name}}",
+    "replaceHelper": "{{name}} reste dans le répertoire mais ne sera plus appelé en cas de SOS.",
+    "save": "Enregistrer le contact",
+    "confirmTitle": "Remplacer {{name}} ?",
+    "confirmMessage": "{{name}} ne sera plus le numéro SOS {{order}}. La montre appellera le nouveau contact à sa place.",
+    "confirm": "Remplacer et enregistrer"
+  },
+  "history": {
+    "title": "Trajets de {{name}}",
+    "today": "Auj.",
+    "emptyTitle": "Aucun trajet ce jour-là",
+    "emptyDescription": "La montre de {{name}} n'a enregistré aucun déplacement.",
+    "mapA11y": "Carte du trajet",
+    "routeA11y": "Tracé du trajet",
+    "startA11y": "Départ à {{time}}",
+    "endA11y": "Arrivée à {{time}}",
+    "distance": "Distance",
+    "duration": "Durée",
+    "positions": "Positions",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": "Étapes",
+    "inZone": "Zone {{zone}}",
+    "approximate": "Position approximative (antenne) · {{accuracy}} m",
+    "precise": "{{source}} · précision {{accuracy}} m"
   }
 }

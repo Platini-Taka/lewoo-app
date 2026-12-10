@@ -69,3 +69,20 @@ describe('contacts repository', () => {
     });
   });
 });
+
+describe('contacts repository: SOS replacement', () => {
+  it('the replaced contact gives its slot and stays in the phone book', async () => {
+    setMockScenario('normal');
+    const before = await contactsRepository.getContacts(NATHAN_WATCH_ID);
+    const third = before.find((contact) => contact.sosOrder === 3);
+    if (!third) throw new Error('Expected an SOS 3');
+
+    const created = await contactsRepository.createContact({ ...newContact('Tonton', 3), replacesSosContactId: third.id });
+    expect(created.sosOrder).toBe(3);
+
+    const after = await contactsRepository.getContacts(NATHAN_WATCH_ID);
+    expect(after).toHaveLength(before.length + 1);
+    expect(after.find((contact) => contact.id === third.id)?.sosOrder).toBeNull();
+    expect(after.filter((contact) => contact.sosOrder !== null)).toHaveLength(3);
+  });
+});

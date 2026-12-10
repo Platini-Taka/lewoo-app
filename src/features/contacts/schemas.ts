@@ -15,6 +15,19 @@ export const contactSchema = z.object({
   sosOrder: sosOrderSchema.nullable(),
 });
 
+/** New-contact form. */
+export const contactFormSchema = z.object({
+  name: z.string().trim().min(1, 'validation.required').max(20, 'validation.contactNameTooLong'),
+  phone: z
+    .string()
+    .trim()
+    .min(1, 'validation.required')
+    .transform((value) => value.replace(/\s/g, ''))
+    .pipe(z.string().regex(/^6\d{8}$/, 'validation.phoneInvalid')),
+  canCall: z.boolean(),
+  isSos: z.boolean(),
+});
+
 /** Form input: the full number is typed once, sent to the watch, then only shown masked. */
 export const newContactSchema = z.object({
   watchId: idSchema,
@@ -23,4 +36,6 @@ export const newContactSchema = z.object({
   phone: z.string().regex(/^6\d{8}$/, 'Cameroon mobile number expected'),
   canCall: z.boolean(),
   sosOrder: sosOrderSchema.nullable(),
+  /** All SOS slots taken: this contact gives its slot (`sosOrder`) to the new one and stays in the phone book. */
+  replacesSosContactId: idSchema.nullable().optional(),
 });

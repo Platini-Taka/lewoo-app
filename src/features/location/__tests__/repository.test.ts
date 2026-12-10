@@ -2,9 +2,11 @@ import { describe, expect, it } from '@jest/globals';
 
 import { GRACE_WATCH_ID, NATHAN_WATCH_ID } from '@/mocks';
 import { setMockScenario } from '@/mocks/testing';
+import { localDayKey } from '@/shared/lib/dates';
 import { pathLengthMeters } from '@/shared/lib/distances';
 
 import { locationRepository } from '../repository';
+import { historySteps } from '../rules';
 
 describe('location repository', () => {
   it('normal: Nathan at school, GPS 8 m', async () => {
@@ -47,5 +49,27 @@ describe('location repository', () => {
   it('error: fails with a network error', async () => {
     setMockScenario('error');
     await expect(locationRepository.getLastPosition(NATHAN_WATCH_ID)).rejects.toMatchObject({ code: 'network' });
+  });
+});
+
+describe('location repository: trips by day', () => {
+  it('returns the trip of the asked local day, null for a day without trip', async () => {
+    setMockScenario('normal');
+    const latest = await locationRepository.getTrip(NATHAN_WATCH_ID);
+    if (!latest) throw new Error('Expected a trip');
+    const day = localDayKey(new Date(latest.positions[0].recordedAt));
+    const sameDay = await locationRepository.getTrip(NATHAN_WATCH_ID, day);
+    expect(sameDay?.positions[0].recordedAt).toBe(latest.positions[0].recordedAt);
+    await expect(locationRepository.getTrip(NATHAN_WATCH_ID, '2001-01-01')).resolves.toBeNull();
+  });
+
+  it('historySteps: departure, arrival and every non-GPS fix', async () => {
+    setMockScenario('normal');
+    const trip = await locationRepository.getTrip(NATHAN_WATCH_ID);
+    if (!trip) throw new Error('Expected a trip');
+    const steps = historySteps(trip);
+    expect(steps[0]).toBe(trip.positions[0]);
+    expect(steps[steps.length - 1]).toBe(trip.positions[trip.positions.length - 1]);
+    expect(steps.map((step) => step.source)).toEqual(expect.arrayContaining(['lbs', 'wifi']));
   });
 });

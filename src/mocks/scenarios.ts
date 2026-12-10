@@ -18,7 +18,7 @@ import {
   momSession,
 } from './family';
 import { PLACES } from './places';
-import { iso, latestAt, minutesBefore } from './time';
+import { daysBefore, iso, latestAt, minutesBefore } from './time';
 import type { MockDb } from './types';
 
 /**
@@ -49,7 +49,8 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
     session: { ...momSession },
     watches: [buildNathanWatch(now), buildGraceWatch(now)],
     lastPositions: [buildNathanAtSchool(now), buildGraceAtHome(minutesBefore(4, now))],
-    trips: [buildTrip(NATHAN_WATCH_ID, buildNathanTrip(now))],
+    // Way to school on 4 of the last 5 days (no trip 2 days ago: day off).
+    trips: [0, 1, 3, 4].map((days) => buildTrip(NATHAN_WATCH_ID, buildNathanTrip(daysBefore(now, days)))),
     geofences: buildGeofences(),
     alerts: buildBaseAlerts(now),
     contacts: buildContacts(),

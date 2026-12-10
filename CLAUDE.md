@@ -68,6 +68,7 @@ src/
 ```
 npm install @tanstack/react-query zustand zod react-hook-form @hookform/resolvers i18next react-i18next
 npx expo install expo-localization expo-secure-store expo-font @expo-google-fonts/plus-jakarta-sans
+npx expo install react-native-svg   # anneau d'activité (accord de l'utilisateur, étape 5)
 ```
 Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'icônes imposé, absent du modèle SDK 58) et l'outillage ESLint installé par `npx expo lint` (eslint, eslint-config-expo).
 

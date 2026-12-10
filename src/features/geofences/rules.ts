@@ -3,6 +3,14 @@ import { AppError } from '@/shared/lib/errors';
 
 import type { Geofence, NewGeofence } from './types';
 
+/** Largest radius offered by the new-zone slider. */
+export const MAX_GEOFENCE_RADIUS_M = 1000;
+export const GEOFENCE_RADIUS_STEP_M = 50;
+/** Default radius of a new zone (within the watch minimum and the slider maximum). */
+export function defaultGeofenceRadius(minRadiusM: number): number {
+  return Math.min(MAX_GEOFENCE_RADIUS_M, Math.max(minRadiusM, 300));
+}
+
 /** Refuses a zone the watch cannot hold: too many zones, or radius below the minimum. */
 export function assertCanCreateGeofence(
   existing: readonly Geofence[],

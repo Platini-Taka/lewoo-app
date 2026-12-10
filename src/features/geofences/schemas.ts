@@ -16,3 +16,16 @@ export const geofenceSchema = z.object({
 });
 
 export const newGeofenceSchema = geofenceSchema.omit({ id: true });
+
+/** New-zone form. Radius bounds come from the watch (rules.ts); centre comes from the map. */
+export const geofenceFormSchema = z
+  .object({
+    name: z.string().trim().min(1, 'validation.required').max(30, 'validation.zoneNameTooLong'),
+    radiusM: z.number().positive(),
+    alertOnEnter: z.boolean(),
+    alertOnExit: z.boolean(),
+  })
+  .refine((value) => value.alertOnEnter || value.alertOnExit, {
+    message: 'validation.alertRequired',
+    path: ['alertOnExit'],
+  });
