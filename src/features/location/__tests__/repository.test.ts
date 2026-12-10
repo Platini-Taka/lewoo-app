@@ -73,3 +73,12 @@ describe('location repository: trips by day', () => {
     expect(steps.map((step) => step.source)).toEqual(expect.arrayContaining(['lbs', 'wifi']));
   });
 });
+
+describe('location repository: privacy', () => {
+  it('clearHistory erases every trip but keeps the last position', async () => {
+    setMockScenario('normal');
+    await locationRepository.clearHistory();
+    await expect(locationRepository.getTrip(NATHAN_WATCH_ID)).resolves.toBeNull();
+    await expect(locationRepository.getLastPosition(NATHAN_WATCH_ID)).resolves.not.toBeNull();
+  });
+});

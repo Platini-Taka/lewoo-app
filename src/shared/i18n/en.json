@@ -161,7 +161,9 @@
     "activity": "Activity",
     "myWatches": "My watches",
     "invite": "Invite an adult",
-    "settings": "Settings"
+    "settings": "Settings",
+    "security": "Password and security",
+    "subscription": "Subscription"
   },
   "devSession": {
     "title": "Simulated session",
@@ -770,5 +772,173 @@
     "call": "Call",
     "message": "Message",
     "trips": "Trips"
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "security": "Password and security",
+    "adults": "Allowed adults",
+    "myWatches": "My watches",
+    "count_one": "{{count}}",
+    "count_other": "{{count}}",
+    "app": "App",
+    "notifications": "Notifications",
+    "language": "Language",
+    "subscription": "Subscription",
+    "plans": {
+      "free": "Free",
+      "plus": "Lewoo Plus"
+    },
+    "helpPrivacy": "Help and privacy",
+    "privacy": "Privacy and data",
+    "help": "Help and support",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out?",
+    "signOutMessage": "You will no longer receive alerts on this phone until you sign in again, SOS included.",
+    "version": "Version {{version}}"
+  },
+  "notificationPrefs": {
+    "title": "Notifications",
+    "subtitle": "Choose the alerts this phone receives.",
+    "sosTitle": "SOS alerts · notification and SMS",
+    "sosLocked": "Always on: an SOS reaches you even during quiet hours. They cannot be turned off.",
+    "alerts": "Alerts",
+    "delivery": "Delivery",
+    "items": {
+      "zones": {
+        "title": "Zone arrivals and departures",
+        "hint": "Home, school and other safe zones"
+      },
+      "lowBattery": {
+        "title": "Low battery",
+        "hint": "Below 20%"
+      },
+      "offline": {
+        "title": "Watch offline",
+        "hint": "After 30 minutes without news"
+      },
+      "messages": {
+        "title": "New messages",
+        "hint": "The child's voice and text messages"
+      },
+      "quietHours": {
+        "title": "Quiet hours",
+        "hint": "10 pm–6 am, except SOS"
+      },
+      "smsFallback": {
+        "title": "SMS fallback",
+        "hint": "If the notification does not arrive (weak network)"
+      },
+      "eveningSummary": {
+        "title": "Evening summary",
+        "hint": "Every day at 7 pm: trips, zones, battery"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy and data",
+    "noListening": "Silent listening does not exist in Lewoo Heart rate: the child always sees when a call or a photo is in progress.",
+    "retention": "Location history retention",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "retentionHint_one": "Positions are erased after {{count}} day. Voice messages and photos: erased after 30 days.",
+    "retentionHint_other": "Positions are erased after {{count}} days. Voice messages and photos: erased after 30 days.",
+    "data": "Your data",
+    "export": "Download my data",
+    "exportRequested": "Request saved: a download link will be sent to you by SMS (simulated).",
+    "clearHistory": "Erase location history",
+    "historyCleared": "The location history has been erased.",
+    "clearTitle": "Erase location history?",
+    "clearMessage": "All past trips of the watches will be deleted. The last position stays on the map.",
+    "clearConfirm": "Erase history",
+    "whoViewed": "Who viewed the location",
+    "viewed": "{{member}} viewed {{child}}'s location",
+    "noViews": "Nobody viewed the location recently.",
+    "simulatedLog": "Simulated log.",
+    "deleteAccount": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteMessage": "The account, linked watches, zones, contacts and the whole history will be deleted for good. The other adults will lose access.",
+    "deleteWord": "DELETE",
+    "deleteTypeLabel": "Type {{word}} to confirm",
+    "deleteConfirm": "Delete for good"
+  },
+  "help": {
+    "title": "Help and support",
+    "search": "Search help",
+    "searchPlaceholder": "E.g. battery, zone, SOS",
+    "shortcuts": {
+      "offline": "My watch is offline",
+      "link": "Link a new watch",
+      "inaccurate": "Inaccurate location",
+      "noRing": "The watch does not ring"
+    },
+    "faqTitle": "Frequently asked questions",
+    "noResult": "No answer found",
+    "noResultHint": "Try another word or contact us.",
+    "faq": {
+      "battery": {
+        "q": "How long does the battery last?",
+        "a": "About 2 days with a position every 10 minutes. One position per minute drains it in less than a day."
+      },
+      "zones": {
+        "q": "Why does a zone alert arrive late?",
+        "a": "Each alert is confirmed on two positions to avoid false alerts: allow the time of two readings."
+      },
+      "sos": {
+        "q": "What happens when my child presses SOS?",
+        "a": "Every allowed adult gets the alert, then the watch calls the SOS numbers in order. An SMS is sent as a fallback if needed."
+      },
+      "contacts": {
+        "q": "Who can call the watch?",
+        "a": "Only the numbers saved in the watch phone book. Other calls are rejected."
+      },
+      "listening": {
+        "q": "Can I listen silently?",
+        "a": "No. The child always sees when a call or a photo is in progress on the watch."
+      },
+      "sim": {
+        "q": "Which SIM card should I use?",
+        "a": "An Orange, MTN or Camtel SIM card with a data plan, without a PIN code."
+      }
+    },
+    "contactTitle": "Contact us",
+    "channels": {
+      "whatsapp": {
+        "title": "WhatsApp",
+        "hint": "Usually answered within an hour"
+      },
+      "chat": {
+        "title": "Chat",
+        "hint": "An adviser in the app"
+      },
+      "callback": {
+        "title": "Call me back",
+        "hint": "We call you on your number"
+      }
+    },
+    "contacted": {
+      "whatsapp": "Request sent: an adviser will write to you on WhatsApp.",
+      "chat": "Request sent: an adviser will open the chat.",
+      "callback": "Request saved: we will call you back shortly."
+    },
+    "simulated": "Contact requests are simulated for now.",
+    "unknownArticle": "This help page does not exist.",
+    "stillStuck": "Still stuck? Contact us",
+    "articles": {
+      "inaccurate": {
+        "title": "Inaccurate location",
+        "intro": "Without GPS, the watch uses Wi-Fi or the phone antenna: accuracy then goes from a few metres to several hundred.",
+        "step1": "Check the source under the position: \"Antenna\" means an approximate position.",
+        "step2": "Indoors, GPS reception is poor: wait until the child is outside.",
+        "step3": "Use \"Locate\" to ask for a new position."
+      },
+      "noRing": {
+        "title": "The watch does not ring",
+        "intro": "Several settings can silence the watch.",
+        "step1": "Class mode blocks calls during school hours: check its times in the Watch tab.",
+        "step2": "Night mode turns the network off at night.",
+        "step3": "Check that the watch is online and its volume is not at the minimum."
+      }
+    }
   }
 }

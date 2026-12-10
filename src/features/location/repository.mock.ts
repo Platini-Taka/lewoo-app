@@ -22,5 +22,10 @@ export function createMockLocationRepository(): LocationRepository {
           : trips[0];
         return trip ? tripSchema.parse(trip) : null;
       }),
+
+    clearHistory: () =>
+      simulate((db) => {
+        db.trips = [];
+      }),
   };
 }

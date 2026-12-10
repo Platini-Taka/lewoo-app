@@ -161,7 +161,9 @@
     "activity": "Activité",
     "myWatches": "Mes montres",
     "invite": "Inviter un adulte",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "security": "Mot de passe et sécurité",
+    "subscription": "Abonnement"
   },
   "devSession": {
     "title": "Session simulée",
@@ -770,5 +772,173 @@
     "call": "Appeler",
     "message": "Message",
     "trips": "Trajets"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "account": "Compte",
+    "security": "Mot de passe et sécurité",
+    "adults": "Adultes autorisés",
+    "myWatches": "Mes montres",
+    "count_one": "{{count}}",
+    "count_other": "{{count}}",
+    "app": "Application",
+    "notifications": "Notifications",
+    "language": "Langue",
+    "subscription": "Abonnement",
+    "plans": {
+      "free": "Gratuit",
+      "plus": "Lewoo Plus"
+    },
+    "helpPrivacy": "Aide et confidentialité",
+    "privacy": "Confidentialité et données",
+    "help": "Aide et assistance",
+    "signOut": "Se déconnecter",
+    "signOutTitle": "Se déconnecter ?",
+    "signOutMessage": "Vous ne recevrez plus les alertes sur ce téléphone jusqu'à votre prochaine connexion, y compris les SOS.",
+    "version": "Version {{version}}"
+  },
+  "notificationPrefs": {
+    "title": "Notifications",
+    "subtitle": "Choisissez les alertes reçues sur ce téléphone.",
+    "sosTitle": "Alertes SOS · notification et SMS",
+    "sosLocked": "Toujours actives : un SOS vous parvient même en heures silencieuses. Elles ne peuvent pas être désactivées.",
+    "alerts": "Alertes",
+    "delivery": "Réception",
+    "items": {
+      "zones": {
+        "title": "Arrivée et départ des zones",
+        "hint": "Maison, école et autres zones de sécurité"
+      },
+      "lowBattery": {
+        "title": "Batterie faible",
+        "hint": "Sous 20 %"
+      },
+      "offline": {
+        "title": "Montre hors ligne",
+        "hint": "Après 30 minutes sans nouvelles"
+      },
+      "messages": {
+        "title": "Nouveaux messages",
+        "hint": "Messages vocaux et texte de l'enfant"
+      },
+      "quietHours": {
+        "title": "Heures silencieuses",
+        "hint": "22 h–6 h, sauf SOS"
+      },
+      "smsFallback": {
+        "title": "SMS en secours",
+        "hint": "Si la notification n'arrive pas (réseau faible)"
+      },
+      "eveningSummary": {
+        "title": "Résumé du soir",
+        "hint": "Chaque jour à 19 h : trajets, zones, batterie"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Confidentialité et données",
+    "noListening": "L'écoute discrète n'existe pas dans Lewoo Heart rate : l'enfant voit toujours quand un appel ou une photo est en cours.",
+    "retention": "Conservation de l'historique des positions",
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "retentionHint_one": "Les positions sont effacées après {{count}} jour. Messages vocaux et photos : effacés après 30 jours.",
+    "retentionHint_other": "Les positions sont effacées après {{count}} jours. Messages vocaux et photos : effacés après 30 jours.",
+    "data": "Vos données",
+    "export": "Télécharger mes données",
+    "exportRequested": "Demande enregistrée : un lien de téléchargement vous sera envoyé par SMS (simulé).",
+    "clearHistory": "Effacer l'historique des positions",
+    "historyCleared": "L'historique des positions a été effacé.",
+    "clearTitle": "Effacer l'historique des positions ?",
+    "clearMessage": "Tous les trajets passés des montres seront supprimés. La dernière position reste visible sur la carte.",
+    "clearConfirm": "Effacer l'historique",
+    "whoViewed": "Qui a vu la position",
+    "viewed": "{{member}} a consulté la position de {{child}}",
+    "noViews": "Personne n'a consulté la position récemment.",
+    "simulatedLog": "Journal simulé.",
+    "deleteAccount": "Supprimer mon compte",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteMessage": "Le compte, les montres liées, les zones, les contacts et tout l'historique seront supprimés définitivement. Les autres adultes perdront l'accès.",
+    "deleteWord": "SUPPRIMER",
+    "deleteTypeLabel": "Tapez {{word}} pour confirmer",
+    "deleteConfirm": "Supprimer définitivement"
+  },
+  "help": {
+    "title": "Aide et assistance",
+    "search": "Rechercher dans l'aide",
+    "searchPlaceholder": "Ex. : batterie, zone, SOS",
+    "shortcuts": {
+      "offline": "Ma montre est hors ligne",
+      "link": "Lier une nouvelle montre",
+      "inaccurate": "Position imprécise",
+      "noRing": "La montre ne sonne pas"
+    },
+    "faqTitle": "Questions fréquentes",
+    "noResult": "Aucune réponse trouvée",
+    "noResultHint": "Essayez un autre mot ou contactez-nous.",
+    "faq": {
+      "battery": {
+        "q": "Combien de temps dure la batterie ?",
+        "a": "Environ 2 jours avec une position toutes les 10 minutes. Une position par minute la vide en moins d'une journée."
+      },
+      "zones": {
+        "q": "Pourquoi une alerte de zone arrive-t-elle en retard ?",
+        "a": "Chaque alerte est confirmée sur deux positions pour éviter les fausses alertes : comptez la durée de deux relevés."
+      },
+      "sos": {
+        "q": "Que se passe-t-il quand mon enfant appuie sur SOS ?",
+        "a": "Tous les adultes autorisés reçoivent l'alerte, puis la montre appelle les numéros SOS dans l'ordre. Un SMS part en secours si besoin."
+      },
+      "contacts": {
+        "q": "Qui peut appeler la montre ?",
+        "a": "Seuls les numéros enregistrés dans le répertoire de la montre. Les autres appels sont refusés."
+      },
+      "listening": {
+        "q": "Puis-je écouter discrètement ?",
+        "a": "Non. L'enfant voit toujours quand un appel ou une photo est en cours sur sa montre."
+      },
+      "sim": {
+        "q": "Quelle carte SIM utiliser ?",
+        "a": "Une carte SIM Orange, MTN ou Camtel avec un forfait data, sans code PIN."
+      }
+    },
+    "contactTitle": "Nous contacter",
+    "channels": {
+      "whatsapp": {
+        "title": "WhatsApp",
+        "hint": "Réponse en général sous une heure"
+      },
+      "chat": {
+        "title": "Chat",
+        "hint": "Un conseiller dans l'application"
+      },
+      "callback": {
+        "title": "Être rappelé",
+        "hint": "Nous vous appelons sur votre numéro"
+      }
+    },
+    "contacted": {
+      "whatsapp": "Demande envoyée : un conseiller vous écrira sur WhatsApp.",
+      "chat": "Demande envoyée : un conseiller va ouvrir le chat.",
+      "callback": "Demande enregistrée : nous vous rappelons au plus vite."
+    },
+    "simulated": "Prises de contact simulées pour le moment.",
+    "unknownArticle": "Cette page d'aide n'existe pas.",
+    "stillStuck": "Toujours un problème ? Contactez-nous",
+    "articles": {
+      "inaccurate": {
+        "title": "Position imprécise",
+        "intro": "Sans GPS, la montre se repère avec le Wi-Fi ou l'antenne téléphonique : la précision passe alors de quelques mètres à plusieurs centaines.",
+        "step1": "Vérifiez la source sous la position : « Antenne » signifie une position approximative.",
+        "step2": "À l'intérieur des bâtiments, le GPS capte mal : attendez que l'enfant soit dehors.",
+        "step3": "Utilisez « Localiser » pour demander une nouvelle position."
+      },
+      "noRing": {
+        "title": "La montre ne sonne pas",
+        "intro": "Plusieurs réglages peuvent couper la sonnerie de la montre.",
+        "step1": "Le mode classe bloque les appels pendant les heures d'école : vérifiez ses horaires dans l'onglet Montre.",
+        "step2": "Le mode nuit coupe le réseau la nuit.",
+        "step3": "Vérifiez que la montre est en ligne et que son volume n'est pas au minimum."
+      }
+    }
   }
 }

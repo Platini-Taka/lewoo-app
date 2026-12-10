@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { useSessionStore } from '../sessionStore';
 
 const result = {
-  session: { userId: 'member-mom', name: 'Aïcha', phoneMasked: '+237 6•• •• 11 22' },
+  session: { userId: 'member-mom', name: 'Aïcha', phoneMasked: '+237 6•• •• 11 22', plan: 'free' as const },
   accessToken: 'sim_token-0000000000000',
 };
 

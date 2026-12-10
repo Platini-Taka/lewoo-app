@@ -3,6 +3,7 @@ import { router, useSegments } from 'expo-router';
 import { useEffect } from 'react';
 
 import { useWatches } from '@/features/watches';
+import { usePreferencesStore } from '@/store';
 
 import { authRepository } from './repository';
 import { resolveRedirect } from './routing';
@@ -143,4 +144,19 @@ export function useResetOnboarding(): () => void {
     reset();
     queryClient.clear();
   };
+}
+
+/** Deletes the account, then leaves nothing of it on the phone (session, cache, preferences). */
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+  const signOut = useSessionStore((state) => state.signOut);
+  const resetPreferences = usePreferencesStore((state) => state.resetPreferences);
+  return useMutation({
+    mutationFn: () => authRepository.deleteAccount(),
+    onSuccess: () => {
+      signOut();
+      resetPreferences();
+      queryClient.clear();
+    },
+  });
 }

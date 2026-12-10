@@ -7,3 +7,5 @@ export { MyWatchesView, type MyWatchesViewProps } from './MyWatchesView';
 export { VideoCallView, type VideoCallViewProps } from './VideoCallView';
 export { ChildSwitcher, type ChildSwitcherProps } from './ChildSwitcher';
 export { WatchView, type WatchViewProps } from './WatchView';
+export { HelpArticleView, type HelpArticleViewProps } from './HelpArticleView';
+export { HelpView, type HelpArticleTopic, type HelpViewProps } from './HelpView';

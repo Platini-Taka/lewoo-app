@@ -1,4 +1,4 @@
-import type { Member } from '@/features/access';
+import type { LocationView, Member } from '@/features/access';
 import { ROLE_RIGHTS } from '@/features/access/rights';
 import type { Alert } from '@/features/alerts';
 import type { Session } from '@/features/auth';
@@ -38,7 +38,7 @@ const WEEKDAYS = [1, 2, 3, 4, 5];
 
 // ---------------------------------------------------------------- session & members
 
-export const momSession: Session = { userId: MEMBER_MOM_ID, name: 'Aïcha', phoneMasked: PHONES.mom };
+export const momSession: Session = { userId: MEMBER_MOM_ID, name: 'Aïcha', phoneMasked: PHONES.mom, plan: 'free' };
 
 export function buildMembers(): Member[] {
   return [
@@ -324,5 +324,16 @@ export function buildBaseAlerts(now: Date): Alert[] {
       handledBy: null,
       details: { batteryLevel: 18 },
     },
+  ];
+}
+
+// ---------------------------------------------------------------- privacy log
+
+/** Who looked at a child's position (privacy screen). */
+export function buildLocationViews(now: Date): LocationView[] {
+  return [
+    { id: 'view-1', memberId: MEMBER_DAD_ID, memberName: 'Papa', childName: 'Nathan', viewedAt: iso(minutesBefore(25, now)) },
+    { id: 'view-2', memberId: MEMBER_MOM_ID, memberName: 'Maman', childName: 'Nathan', viewedAt: iso(minutesBefore(70, now)) },
+    { id: 'view-3', memberId: MEMBER_AUNT_ID, memberName: 'Tante Mireille', childName: 'Grâce', viewedAt: iso(latestAt(18, 5, minutesBefore(24 * 60, now))) },
   ];
 }

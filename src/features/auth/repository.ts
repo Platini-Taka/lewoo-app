@@ -14,6 +14,8 @@ export interface AuthRepository {
   /** Sends a reset code by SMS. Never says whether the number has an account. */
   requestPasswordReset(phone: string): Promise<CodeChallenge>;
   signOut(): Promise<void>;
+  /** Deletes the account and its data for good. */
+  deleteAccount(): Promise<void>;
 }
 
 export const authRepository: AuthRepository = createMockAuthRepository();

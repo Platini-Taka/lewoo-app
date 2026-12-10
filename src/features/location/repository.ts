@@ -9,6 +9,8 @@ export interface LocationRepository {
    * null: the child did not move that day.
    */
   getTrip(watchId: string, day?: string): Promise<Trip | null>;
+  /** Erases every past trip of the account's watches (the last known position stays). */
+  clearHistory(): Promise<void>;
 }
 
 export const locationRepository: LocationRepository = createMockLocationRepository();

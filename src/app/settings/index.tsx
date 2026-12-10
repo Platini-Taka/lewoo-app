@@ -1,10 +1,18 @@
 import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/shared/ui';
+import { SettingsView } from '@/features/access';
 
-// "Coming soon" until step 6.
 export default function SettingsScreen() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('screens.settings')} onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))} />;
+  return (
+    <SettingsView
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/map'))}
+      onSecurity={() => router.push('/settings/security')}
+      onAdults={() => router.navigate('/family')}
+      onMyWatches={() => router.push('/watch/my-watches')}
+      onNotifications={() => router.push('/settings/notifications')}
+      onSubscription={() => router.push('/settings/subscription')}
+      onPrivacy={() => router.push('/settings/privacy')}
+      onHelp={() => router.push('/settings/help')}
+    />
+  );
 }

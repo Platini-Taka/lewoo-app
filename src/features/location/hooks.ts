@@ -1,4 +1,4 @@
-import { skipToken, useQuery } from '@tanstack/react-query';
+import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { locationRepository } from './repository';
 
@@ -24,5 +24,14 @@ export function useTrip(watchId: string | undefined, day?: string) {
   return useQuery({
     queryKey: locationKeys.trip(watchId ?? 'none', day),
     queryFn: watchId ? () => locationRepository.getTrip(watchId, day) : skipToken,
+  });
+}
+
+/** Privacy: erases the trip history (asks for confirmation on screen). */
+export function useClearLocationHistory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => locationRepository.clearHistory(),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: locationKeys.all }),
   });
 }

@@ -6,7 +6,7 @@ import { maskCameroonPhone } from '@/shared/lib/phone';
 
 import type { AccessRepository } from './repository';
 import { ROLE_RIGHTS } from './rights';
-import { memberSchema, newInvitationSchema } from './schemas';
+import { locationViewSchema, memberSchema, newInvitationSchema } from './schemas';
 import type { MemberRole } from './types';
 
 const ROLE_ORDER: Record<MemberRole, number> = { admin: 0, parent: 1, viewer: 2 };
@@ -38,6 +38,18 @@ export function createMockAccessRepository(): AccessRepository {
         });
         db.members = [...db.members, created];
         return created;
+      }),
+
+    getLocationViews: () =>
+      simulate((db) =>
+        z.array(locationViewSchema).parse([...db.locationViews].sort((a, b) => Date.parse(b.viewedAt) - Date.parse(a.viewedAt))),
+      ),
+
+    requestDataExport: () =>
+      simulate((db) => {
+        if (!db.session) throw new AppError('unauthorized', 'Not signed in');
+        // Simulated: no file is built, no SMS is sent.
+        return { requestedAt: new Date().toISOString() };
       }),
   };
 }

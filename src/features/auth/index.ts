@@ -12,6 +12,7 @@ export {
   useAuthRedirect,
   useAuthState,
   useAuthStatus,
+  useDeleteAccount,
   useEditPhone,
   useOnboardingProgress,
   useRequestPasswordReset,

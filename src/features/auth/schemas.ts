@@ -11,6 +11,8 @@ export const sessionSchema = z.object({
   userId: idSchema,
   name: z.string().min(1),
   phoneMasked: maskedPhoneSchema,
+  /** Subscription of the account (free by default). */
+  plan: z.enum(['free', 'plus']).default('free'),
 });
 
 /** Returned by sign-in and code verification. The token is the only credential kept on the phone. */

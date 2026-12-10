@@ -46,6 +46,7 @@ src/
 - `index.ts` d'un domaine n'exporte que les hooks, les types publics et les composants de `components/` (jamais le dépôt, le store ni les schémas).
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
 - Session : `features/auth/sessionStore.ts` (Zustand persisté chiffré via `shared/lib/secureStorage.ts`, jeton simulé uniquement, jamais le mot de passe). Les redirections (welcome / étape d'inscription atteinte / carte) sont décidées par `features/auth/routing.ts` et appliquées par `useAuthRedirect()` dans `_layout.tsx`. En simulation, le code SMS valide est `123456`, en `__DEV__` uniquement.
+- Préférences du compte (notifications, conservation de l'historique) : `store/preferencesStore.ts`, Zustand persisté via `shared/lib/secureStorage.ts`, conservées après redémarrage. Les alertes SOS ne sont pas désactivables.
 - SOS : un SOS non pris en charge ouvre l'écran plein `sos/[alertId]` (`useOpenActiveSos()` dans `_layout.tsx`). Lien profond prévu pour les notifications push : `lewoo://sos/<alertId>` (schéma `lewoo` dans app.json).
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
 - La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.

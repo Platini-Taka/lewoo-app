@@ -87,5 +87,12 @@ export function createMockAuthRepository(): AuthRepository {
       simulate((db) => {
         db.session = null;
       }),
+
+    deleteAccount: () =>
+      simulate((db) => {
+        if (!db.session) throw new AppError('unauthorized', 'Not signed in');
+        // Simulated: nothing real is deleted, the dataset comes back with the next scenario.
+        db.session = null;
+      }),
   };
 }

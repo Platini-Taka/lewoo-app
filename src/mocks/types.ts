@@ -1,4 +1,4 @@
-import type { Member } from '@/features/access';
+import type { LocationView, Member } from '@/features/access';
 import type { Alert } from '@/features/alerts';
 import type { Session } from '@/features/auth';
 import type { Message } from '@/features/chat';
@@ -22,4 +22,6 @@ export interface MockDb {
   members: Member[];
   /** Today's activity, one per watch. */
   activities: WatchActivity[];
+  /** Privacy log: who viewed a child's position. */
+  locationViews: LocationView[];
 }

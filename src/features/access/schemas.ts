@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { idSchema, maskedPhoneSchema } from '@/shared/lib/schemas';
+import { idSchema, isoDateTimeSchema, maskedPhoneSchema } from '@/shared/lib/schemas';
 
 export const roleSchema = z.enum(['admin', 'parent', 'viewer']);
 
@@ -25,6 +25,15 @@ export const memberSchema = z.object({
   phoneMasked: maskedPhoneSchema,
   /** "invited": invitation sent, not accepted yet. */
   status: z.enum(['active', 'invited']),
+});
+
+/** Privacy log: an adult looked at a child's position. */
+export const locationViewSchema = z.object({
+  id: idSchema,
+  memberId: idSchema,
+  memberName: z.string().min(1),
+  childName: z.string().min(1),
+  viewedAt: isoDateTimeSchema,
 });
 
 export const newInvitationSchema = z.object({

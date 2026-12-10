@@ -1,8 +1,10 @@
 export {
+  NotificationPrefsView,
   NotificationsView,
   OfflineWatchView,
   SosAlertView,
   ZonesAlertsView,
+  type NotificationPrefsViewProps,
   type NotificationsViewProps,
   type OfflineWatchViewProps,
   type SosAlertViewProps,

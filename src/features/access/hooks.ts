@@ -8,6 +8,7 @@ import type { Member, NewInvitation } from './types';
 export const accessKeys = {
   all: ['access'] as const,
   members: () => [...accessKeys.all, 'members'] as const,
+  locationViews: () => [...accessKeys.all, 'locationViews'] as const,
 };
 
 export function useMembers() {
@@ -27,4 +28,14 @@ export function useInviteMember() {
     mutationFn: (input: NewInvitation) => accessRepository.inviteMember(input),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: accessKeys.members() }),
   });
+}
+
+/** Privacy log: who looked at the children's position. */
+export function useLocationViews() {
+  return useQuery({ queryKey: accessKeys.locationViews(), queryFn: () => accessRepository.getLocationViews() });
+}
+
+/** "Download my data" (simulated: a link would arrive by SMS). */
+export function useRequestDataExport() {
+  return useMutation({ mutationFn: () => accessRepository.requestDataExport() });
 }
