@@ -20,6 +20,8 @@ export interface ListRowProps {
   divider?: boolean;
   /** Defaults to "title, subtitle". */
   accessibilityLabel?: string;
+  /** Selected option in a list of choices (announced by screen readers). */
+  selected?: boolean;
 }
 
 export function ListRow({
@@ -31,6 +33,7 @@ export function ListRow({
   onPress,
   divider = false,
   accessibilityLabel,
+  selected,
 }: ListRowProps) {
   const chevron = showChevron ?? Boolean(onPress);
   const label = accessibilityLabel ?? (subtitle ? `${title}, ${subtitle}` : title);
@@ -59,6 +62,7 @@ export function ListRow({
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={label}
+        accessibilityState={selected === undefined ? undefined : { selected }}
         android_ripple={{ color: colors.divider }}
         style={({ pressed }) => [rowStyle, pressed ? styles.pressed : null]}
       >

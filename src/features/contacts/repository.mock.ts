@@ -1,0 +1,64 @@
+import { z } from 'zod';
+
+import { findOrThrow, nextMockId, simulate } from '@/mocks';
+import { maskCameroonPhone } from '@/shared/lib/phone';
+
+import type { ContactsRepository } from './repository';
+import { assertCanAddContact, assertCanAssignSos } from './rules';
+import { contactSchema, newContactSchema } from './schemas';
+import type { Contact } from './types';
+
+function byDisplayOrder(a: Contact, b: Contact): number {
+  if (a.sosOrder !== null && b.sosOrder !== null) return a.sosOrder - b.sosOrder;
+  if (a.sosOrder !== null) return -1;
+  if (b.sosOrder !== null) return 1;
+  return a.name.localeCompare(b.name, 'fr');
+}
+
+export function createMockContactsRepository(): ContactsRepository {
+  return {
+    getContacts: (watchId) =>
+      simulate((db) =>
+        z.array(contactSchema).parse(db.contacts.filter((contact) => contact.watchId === watchId).sort(byDisplayOrder)),
+      ),
+
+    createContact: (input) =>
+      simulate((db) => {
+        const data = newContactSchema.parse(input);
+        const watch = findOrThrow(db.watches, (item) => item.id === data.watchId, 'Watch');
+        const existing = db.contacts.filter((contact) => contact.watchId === data.watchId);
+        assertCanAddContact(existing, watch.capabilities);
+        if (data.sosOrder !== null) assertCanAssignSos(existing, watch.capabilities, data.sosOrder, null);
+        const created = contactSchema.parse({
+          id: nextMockId('contact'),
+          watchId: data.watchId,
+          name: data.name,
+          // The full number goes to the watch; the app keeps only the masked form.
+          phoneMasked: maskCameroonPhone(data.phone),
+          canCall: data.canCall,
+          sosOrder: data.sosOrder,
+        });
+        db.contacts = [...db.contacts, created];
+        return created;
+      }),
+
+    deleteContact: (contactId) =>
+      simulate((db) => {
+        findOrThrow(db.contacts, (contact) => contact.id === contactId, 'Contact');
+        db.contacts = db.contacts.filter((contact) => contact.id !== contactId);
+      }),
+
+    setSosOrder: (contactId, order) =>
+      simulate((db) => {
+        const contact = findOrThrow(db.contacts, (item) => item.id === contactId, 'Contact');
+        const watch = findOrThrow(db.watches, (item) => item.id === contact.watchId, 'Watch');
+        if (order !== null) {
+          const siblings = db.contacts.filter((item) => item.watchId === contact.watchId);
+          assertCanAssignSos(siblings, watch.capabilities, order, contactId);
+        }
+        const updated = contactSchema.parse({ ...contact, sosOrder: order });
+        db.contacts = db.contacts.map((item) => (item.id === contactId ? updated : item));
+        return updated;
+      }),
+  };
+}

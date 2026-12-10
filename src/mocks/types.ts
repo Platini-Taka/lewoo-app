@@ -1,0 +1,23 @@
+import type { Member } from '@/features/access';
+import type { Alert } from '@/features/alerts';
+import type { Session } from '@/features/auth';
+import type { Message } from '@/features/chat';
+import type { Contact } from '@/features/contacts';
+import type { Geofence } from '@/features/geofences';
+import type { Position, Trip } from '@/features/location';
+import type { Watch } from '@/features/watches';
+
+/** In-memory "backend" for one scenario. Simulated repositories read and mutate it. */
+export interface MockDb {
+  session: Session | null;
+  watches: Watch[];
+  /** Latest known position, one per watch. */
+  lastPositions: Position[];
+  /** Today's trip, at most one per watch. */
+  trips: Trip[];
+  geofences: Geofence[];
+  alerts: Alert[];
+  contacts: Contact[];
+  messages: Message[];
+  members: Member[];
+}

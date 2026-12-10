@@ -10,7 +10,7 @@ Maquettes de référence : https://claude.ai/artifact/986ucFzM7WLcGVnDmUucCJ (ca
 
 - UNIQUEMENT les interfaces, alimentées par des données simulées.
 - PAS d'API, PAS de vraie carte, PAS d'animations. Leurs points de branchement uniques existent déjà (repository.ts, `<AppMap>`, shared/motion) : on les ajoutera plus tard sans modifier les écrans.
-- Git : ne pas committer, l'utilisateur gère Git lui-même.
+- Git : l'utilisateur gère le dépôt (branche de travail `platinidev`, fusion dans `main` par Pull Request). Commit uniquement quand l'étape le demande, sur `platinidev` ; jamais de push ni de merge.
 
 ## Architecture (à respecter strictement)
 
@@ -41,7 +41,9 @@ src/
 
 - Un écran (src/app/) assemble des composants et appelle des hooks. Aucune logique de données dans src/app/.
 - Les écrans n'importent JAMAIS `mocks/` directement. Ils passent par les hooks du domaine (useWatches, useAlerts…), branchés sur React Query.
-- `repository.ts` : fonctions asynchrones qui lisent les mocks avec un petit délai et une erreur simulable. Chaque écran gère les états chargement, erreur et vide.
+- `repository.ts` : l'interface du dépôt et son unique point de branchement (`export const xRepository = createMockXRepository()`). `repository.mock.ts` : l'implémentation simulée, qui passe par `simulate()` de `mocks/` (délai 300–800 ms, erreur réseau en scénario `error`). Une implémentation HTTP remplacera la ligne de branchement sans toucher aux hooks. Chaque écran gère les états chargement, erreur et vide.
+- Les sorties des dépôts sont validées par les schémas Zod du domaine. Les règles métier liées aux capacités de la montre sont dans `features/<domaine>/rules.ts` et lèvent une `AppError` (`shared/lib/errors.ts`) avec un code (`limit_reached`, `invalid_input`, `network`…).
+- `index.ts` d'un domaine n'exporte que les hooks et les types publics.
 - Un domaine n'importe que l'`index.ts` d'un autre domaine. `shared/` ne dépend d'aucun domaine (ni de `mocks/`, ni de `store/`). Règle ESLint `no-restricted-imports` qui l'impose.
 - Les différences iOS / Android passent par `shared/theme/platform.ts`, jamais par des `Platform.OS` dispersés dans les écrans.
 - La carte passe toujours par `<AppMap>` (centre, zoom, marqueurs, cercles en mètres, tracé, onRegionChange). Le placeholder dessine des rues stylisées, les cercles et les marqueurs.
@@ -65,7 +67,7 @@ src/
 npm install @tanstack/react-query zustand zod react-hook-form @hookform/resolvers i18next react-i18next
 npx expo install expo-localization expo-secure-store expo-font @expo-google-fonts/plus-jakarta-sans
 ```
-Plus ce qui est déjà dans le projet généré, et l'outillage ESLint installé par `npx expo lint` (eslint, eslint-config-expo), validé par l'utilisateur.
+Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'icônes imposé, absent du modèle SDK 58) et l'outillage ESLint installé par `npx expo lint` (eslint, eslint-config-expo).
 
 ## Design (respecter les maquettes)
 
@@ -90,7 +92,8 @@ Plus ce qui est déjà dans le projet généré, et l'outillage ESLint installé
 - Coordonnées réelles à Douala pour la maison, l'école et un trajet (6 h 58 → 7 h 42).
 - Chaque position a une source (`gps`, `wifi`, `lbs`), une précision en mètres et une heure.
 - Zones Maison (250 m) et École (300 m). Messages vocaux et texte avec état lu ou reçu. Alertes SOS, zone, batterie, hors ligne.
-- Scénarios : `normal`, `sos`, `offline`, `lowBattery`, choisis via un menu de développement caché.
+- Scénarios : `normal`, `sos`, `offline`, `lowBattery`, `empty`, `error` (liste dans `store/scenarios.ts`, données dans `mocks/scenarios.ts`), choisis dans le menu de développement caché `/dev` (appui long sur le titre du catalogue, `__DEV__` uniquement).
+- Les horodatages simulés partent de l'horloge réelle : « 7 h 42 » = le dernier 7 h 42 passé, jamais dans le futur.
 
 ## Ordre de travail (une étape à la fois)
 
@@ -105,5 +108,6 @@ Plus ce qui est déjà dans le projet généré, et l'outillage ESLint installé
 
 - `npx tsc --noEmit` sans erreur.
 - `npx expo lint` sans erreur.
+- `npm test` (Jest + jest-expo) sans échec. Les tests de dépôt utilisent `setMockScenario()` de `mocks/testing.ts`.
 - L'application démarre avec `npx expo start`.
 - Résumer ce qui a été fait, ce qui reste, et toute décision prise à la place de l'utilisateur.

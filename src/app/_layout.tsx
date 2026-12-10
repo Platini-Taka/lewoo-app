@@ -66,7 +66,9 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <ThemeProvider value={navigationTheme}>
             <StatusBar style="dark" />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }} />
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.background } }}>
+              <Stack.Screen name="dev" options={{ presentation: 'modal' }} />
+            </Stack>
           </ThemeProvider>
         </QueryClientProvider>
       ) : (

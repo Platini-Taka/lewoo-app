@@ -11,3 +11,12 @@ export function digitsOnly(value: string): string {
 export function isCompleteCameroonNumber(value: string): boolean {
   return digitsOnly(value).length === CAMEROON_NATIONAL_LENGTH;
 }
+
+/**
+ * "+237 6•• •• 41 12" from a national number: only the last four digits are kept.
+ * The app never displays or stores a full number after it has been sent.
+ */
+export function maskCameroonPhone(nationalNumber: string): string {
+  const digits = digitsOnly(nationalNumber);
+  return `${CAMEROON_DIAL_CODE} 6•• •• ${digits.slice(-4, -2)} ${digits.slice(-2)}`;
+}

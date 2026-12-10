@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -20,7 +21,12 @@ export default function CatalogScreen() {
     <SafeAreaView style={[styles.screen, { backgroundColor: tokens.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <AppText variant={tokens.header.titleVariant} accessibilityRole="header">
+          <AppText
+            variant={tokens.header.titleVariant}
+            accessibilityRole="header"
+            onLongPress={__DEV__ ? () => router.push('/dev') : undefined}
+            accessibilityHint={__DEV__ ? t('dev.openHint') : undefined}
+          >
             {t('catalog.title')}
           </AppText>
           <Card padding="none" style={styles.toggleCard}>

@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+import { idSchema, latLngSchema, weeklyScheduleSchema } from '@/shared/lib/schemas';
+
+export const geofenceSchema = z.object({
+  id: idSchema,
+  watchId: idSchema,
+  name: z.string().trim().min(1).max(30),
+  center: latLngSchema,
+  /** Radius in metres. Minimum: watch.capabilities.minGeofenceRadiusM (checked in rules.ts). */
+  radiusM: z.number().positive(),
+  alertOnEnter: z.boolean(),
+  alertOnExit: z.boolean(),
+  /** Active only in this window (school hours). null: always active. */
+  schedule: weeklyScheduleSchema.nullable(),
+});
+
+export const newGeofenceSchema = geofenceSchema.omit({ id: true });

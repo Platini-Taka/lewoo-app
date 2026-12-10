@@ -78,5 +78,41 @@
     "emptyMessage": "Voice and text messages from the watch will appear here.",
     "map": "Map (placeholder)",
     "mapZone": "School"
+  },
+  "dev": {
+    "title": "Developer menu",
+    "devOnly": "Only visible in development.",
+    "close": "Close the menu",
+    "openHint": "Long press: developer menu",
+    "scenario": "Simulated scenario",
+    "child": "Selected child",
+    "noWatch": "No watch in this scenario.",
+    "selected": "selected",
+    "scenarios": {
+      "normal": {
+        "title": "Normal",
+        "description": "Nathan at school, Grâce at home."
+      },
+      "sos": {
+        "title": "SOS in progress",
+        "description": "Nathan pressed SOS 1 min ago."
+      },
+      "offline": {
+        "title": "Watch offline",
+        "description": "Grâce offline since 14:12, battery 8%."
+      },
+      "lowBattery": {
+        "title": "Low battery",
+        "description": "Grâce's watch at 8%."
+      },
+      "empty": {
+        "title": "No watch",
+        "description": "Account created, no watch linked."
+      },
+      "error": {
+        "title": "Network error",
+        "description": "Every request fails."
+      }
+    }
   }
 }

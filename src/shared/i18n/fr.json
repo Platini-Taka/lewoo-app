@@ -78,5 +78,41 @@
     "emptyMessage": "Les messages vocaux et texte de la montre apparaîtront ici.",
     "map": "Carte (placeholder)",
     "mapZone": "École"
+  },
+  "dev": {
+    "title": "Menu de développement",
+    "devOnly": "Visible uniquement en développement.",
+    "close": "Fermer le menu",
+    "openHint": "Appui long : menu de développement",
+    "scenario": "Scénario simulé",
+    "child": "Enfant sélectionné",
+    "noWatch": "Aucune montre dans ce scénario.",
+    "selected": "sélectionné",
+    "scenarios": {
+      "normal": {
+        "title": "Normal",
+        "description": "Nathan à l'école, Grâce à la maison."
+      },
+      "sos": {
+        "title": "SOS en cours",
+        "description": "Nathan a appuyé sur SOS il y a 1 min."
+      },
+      "offline": {
+        "title": "Montre hors ligne",
+        "description": "Grâce hors ligne depuis 14 h 12, batterie 8 %."
+      },
+      "lowBattery": {
+        "title": "Batterie faible",
+        "description": "Montre de Grâce à 8 %."
+      },
+      "empty": {
+        "title": "Aucune montre",
+        "description": "Compte créé, aucune montre liée."
+      },
+      "error": {
+        "title": "Erreur réseau",
+        "description": "Toutes les requêtes échouent."
+      }
+    }
   }
 }

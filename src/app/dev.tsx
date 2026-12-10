@@ -1,0 +1,107 @@
+import { Redirect, router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useSelectWatch, useSelectedWatch } from '@/features/watches';
+import { spacing, usePlatformTokens } from '@/shared/theme';
+import {
+  AppText,
+  Avatar,
+  Card,
+  EmptyState,
+  ErrorState,
+  Icon,
+  IconButton,
+  ListRow,
+  LoadingState,
+} from '@/shared/ui';
+import { SCENARIOS, useScenario } from '@/store';
+
+/**
+ * Hidden developer menu (long press on the catalog title): simulated scenario and selected child.
+ * In a production build __DEV__ is false: the route only redirects and DevMenuScreen is dropped by the minifier.
+ */
+function DevMenuScreen() {
+  const { t } = useTranslation();
+  const tokens = usePlatformTokens();
+  const [scenario, setScenario] = useScenario();
+  const { watch, watches, isPending, isError, refetch } = useSelectedWatch();
+  const selectWatch = useSelectWatch();
+
+  return (
+    <SafeAreaView style={[styles.screen, { backgroundColor: tokens.background }]} edges={['top', 'bottom']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <View style={styles.flex}>
+            <AppText variant={tokens.header.titleVariant} accessibilityRole="header">
+              {t('dev.title')}
+            </AppText>
+            <AppText variant="caption" color="textSecondary">
+              {t('dev.devOnly')}
+            </AppText>
+          </View>
+          <IconButton icon="close" accessibilityLabel={t('dev.close')} onPress={() => router.back()} />
+        </View>
+
+        <AppText variant="overline" color="textSecondary" accessibilityRole="header">
+          {t('dev.scenario')}
+        </AppText>
+        <Card padding="none" style={styles.list}>
+          {SCENARIOS.map((name, index) => (
+            <ListRow
+              key={name}
+              title={t(`dev.scenarios.${name}.title`)}
+              subtitle={t(`dev.scenarios.${name}.description`)}
+              selected={name === scenario}
+              showChevron={false}
+              trailing={name === scenario ? <Icon name="checkmark-circle" color="primary" /> : null}
+              onPress={() => setScenario(name)}
+              divider={index < SCENARIOS.length - 1}
+            />
+          ))}
+        </Card>
+
+        <AppText variant="overline" color="textSecondary" accessibilityRole="header">
+          {t('dev.child')}
+        </AppText>
+        <Card padding="none" style={styles.list}>
+          {isPending ? (
+            <LoadingState />
+          ) : isError ? (
+            <ErrorState onRetry={() => void refetch()} />
+          ) : watches.length === 0 ? (
+            <EmptyState title={t('dev.noWatch')} icon="watch-outline" />
+          ) : (
+            watches.map((item, index) => (
+              <ListRow
+                key={item.id}
+                title={item.childName}
+                leading={<Avatar name={item.childName} size={36} tone={index === 0 ? 'primary' : 'peach'} decorative />}
+                selected={item.id === watch?.id}
+                showChevron={false}
+                trailing={item.id === watch?.id ? <Icon name="checkmark-circle" color="primary" /> : null}
+                onPress={() => selectWatch(item.id)}
+                divider={index < watches.length - 1}
+              />
+            ))
+          )}
+        </Card>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function DevMenuUnavailable() {
+  return <Redirect href="/" />;
+}
+
+export default __DEV__ ? DevMenuScreen : DevMenuUnavailable;
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  content: { gap: spacing.md, padding: spacing.lg, paddingBottom: spacing.xxxl },
+  header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md, marginBottom: spacing.sm },
+  flex: { flex: 1 },
+  list: { paddingHorizontal: spacing.lg },
+});
