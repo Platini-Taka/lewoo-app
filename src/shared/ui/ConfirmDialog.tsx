@@ -48,7 +48,7 @@ function DialogContent({
 
   return (
     <View style={styles.backdrop}>
-      <Pressable style={StyleSheet.absoluteFill} onPress={onCancel} accessibilityLabel={cancelLabel} />
+      <Pressable style={StyleSheet.absoluteFill} onPress={onCancel} accessibilityRole="button" accessibilityLabel={cancelLabel} />
       <View style={[styles.card, shadows.md]} accessibilityViewIsModal accessibilityRole="alert">
         <AppText variant="subtitle" accessibilityRole="header">
           {title}

@@ -16,8 +16,8 @@ export const colors = {
   textSecondary: '#5B6178',
   /** Labels and chip text. */
   textStrong: '#3A3F5C',
-  /** Placeholders: still ≥ 4.5:1 on white. */
-  textMuted: '#6B7088',
+  /** Placeholders: ≥ 4.5:1 on every light background, including surfaceSunken. */
+  textMuted: '#62677E',
 
   backgroundIos: '#F4F5FA',
   backgroundAndroid: '#FBFAFF',

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useGeofences } from '@/features/geofences';
@@ -41,6 +41,7 @@ const MAP_ZOOM = 15;
 
 /** Home: the child on the map, safe zones, and a panel with status and quick actions. */
 export function MapHomeView(props: MapHomeViewProps) {
+  const { height: windowHeight } = useWindowDimensions();
   const { t } = useTranslation();
   const tokens = usePlatformTokens();
   const selected = useSelectedWatch();
@@ -156,7 +157,10 @@ export function MapHomeView(props: MapHomeViewProps) {
         ) : null}
         <View style={[styles.sheet, shadows.md, { borderTopLeftRadius: tokens.sheetRadius, borderTopRightRadius: tokens.sheetRadius }]}>
           <View style={styles.handle} />
-          {panel}
+          {/* Large system text: the panel scrolls instead of covering the whole map. */}
+          <ScrollView style={{ maxHeight: windowHeight * 0.55 }} bounces={false}>
+            {panel}
+          </ScrollView>
         </View>
       </View>
     </View>

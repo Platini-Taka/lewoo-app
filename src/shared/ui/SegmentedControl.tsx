@@ -50,8 +50,9 @@ export function SegmentedControl<T extends string>({
             <AppText
               variant="label"
               color={selected ? 'text' : 'textSecondary'}
+              align="center"
               style={selected ? styles.selectedLabel : styles.label}
-              numberOfLines={1}
+              numberOfLines={2}
             >
               {option.label}
             </AppText>

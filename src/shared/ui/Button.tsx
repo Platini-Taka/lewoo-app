@@ -78,7 +78,8 @@ export function Button({
         ) : (
           <View style={styles.content}>
             {icon ? <Icon name={icon} size={18} color={look.foreground} /> : null}
-            <AppText variant="button" color={look.foreground} numberOfLines={1}>
+            {/* Wraps instead of being cut when the system text size is large. */}
+            <AppText variant="button" color={look.foreground} align="center" style={styles.label}>
               {label}
             </AppText>
           </View>
@@ -94,6 +95,7 @@ const styles = StyleSheet.create({
   base: {
     minHeight: 52,
     paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -103,5 +105,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
+    flexShrink: 1,
   },
+  label: { flexShrink: 1 },
 });

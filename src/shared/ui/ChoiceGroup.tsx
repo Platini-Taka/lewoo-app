@@ -65,8 +65,9 @@ export function ChoiceGroup<T extends string>({
               <AppText
                 variant="label"
                 color={selected ? 'primaryDark' : 'text'}
+                align="center"
                 style={{ fontFamily: selected ? fontFamily.bold : fontFamily.semiBold }}
-                numberOfLines={1}
+                numberOfLines={2}
               >
                 {option.label}
               </AppText>

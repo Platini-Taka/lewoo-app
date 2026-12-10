@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { formatDuration } from '@/shared/lib/formatting';
@@ -72,7 +72,11 @@ function CallScreen({ watch, onHangUp }: { watch: Watch; onHangUp: () => void })
   const network = t(`call.networks.${watch.network.type}`);
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.lg }]}>
+    // Scrolls only when the system text size is very large.
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={[styles.screen, { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.lg }]}
+    >
       <StatusBar style="light" />
       <View style={styles.header} accessible accessibilityRole="header">
         <AppText variant="title" color="onCall">
@@ -134,15 +138,17 @@ function CallScreen({ watch, onHangUp }: { watch: Watch; onHangUp: () => void })
       <AppText variant="small" color="onCallMuted" align="center">
         {t('call.dataNote')}
       </AppText>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, gap: spacing.lg, paddingHorizontal: spacing.lg, backgroundColor: colors.callBackground },
+  scroll: { flex: 1, backgroundColor: colors.callBackground },
+  screen: { flexGrow: 1, gap: spacing.lg, paddingHorizontal: spacing.lg },
   header: { alignItems: 'center', gap: spacing.xs },
   video: {
     flex: 1,
+    minHeight: 220,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.md,
