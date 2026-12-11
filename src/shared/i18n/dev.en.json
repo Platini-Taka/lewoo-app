@@ -125,5 +125,13 @@
   },
   "devHints": {
     "smsCode": "Simulation (development only): the valid code is {{code}}."
+  },
+  "healthGallery": {
+    "title": "Health components",
+    "description": "Every health component with Nathan's and Grâce's data.",
+    "common": "Shared",
+    "home": "Health home (assembled)",
+    "rails": "Rails: position of the dot",
+    "detail": "Measure detail"
   }
 }

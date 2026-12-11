@@ -66,7 +66,7 @@ export function buildNathanHealth(now: Date): HealthReadings {
           { value: { kind: 'measure', value: 118, unit: 'bpm' }, label: { key: 'health.stats.heart.highestRecess' } },
           { value: { kind: 'measure', value: 71, unit: 'bpm' }, label: { key: 'health.stats.heart.lowestNight' } },
         ],
-        highlight: { key: 'health.highlight.heartPeak', params: { peak: 118, time: { time: '12:30' } } },
+        highlight: { key: 'health.highlight.heartRestingStable', params: { time: { time: '12:30' } } },
         about: { key: 'health.about.heart' },
       },
       oxygen: {

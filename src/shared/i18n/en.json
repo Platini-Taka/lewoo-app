@@ -691,7 +691,7 @@
     "statusLabel": {
       "unmeasured": "Not measured",
       "heart": {
-        "usual": "As usual",
+        "usual": "Usual",
         "below": "Lower than usual",
         "above": "Higher than usual"
       },
@@ -732,7 +732,7 @@
     "highlightTitle": "Key point",
     "aboutTitle": "About this measure",
     "highlight": {
-      "heartPeak": "Peak of {{peak}} bpm at the {{time}} break, normal after exercise.",
+      "heartRestingStable": "Resting heart rate steady all week. The {{time}} peak is break time.",
       "oxygenAllInRange": "All {{count}} measures today are within their usual range.",
       "temperatureRecessSun": "Slight rise around {{time}}, after break time in the sun. It is back within their usual range.",
       "sleepEarlier": "{{name}} went to bed {{minutes}} earlier than usual."
@@ -765,7 +765,50 @@
         "bedtime": "average bedtime",
         "wakeups": "wake-ups per night"
       }
-    }
+    },
+    "statusAtWrist": "{{status}} · on the wrist",
+    "seeDay": "See the day",
+    "seeActivity": "See activity",
+    "safety": {
+      "inZone": "Safe · {{zone}} · {{ago}}",
+      "atPlace": "{{place}} · {{ago}}",
+      "offline": "Watch offline since {{time}}",
+      "battery": "Battery {{percent}}",
+      "hint": "Opens {{name}}'s position"
+    },
+    "alertsOffShort": "Health alerts off",
+    "adjust": "Set up",
+    "setAlerts": "Set up health alerts",
+    "otherMetrics": "Other measures",
+    "period": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "sixMonths": "6 months",
+      "soon": "No data for this period yet."
+    },
+    "rangeLegend": "Usual range (last 30 days)",
+    "unmeasuredDetail": {
+      "title": "{{metric}}: not measured",
+      "message": "{{name}}'s watch does not measure this. No value is shown."
+    },
+    "noData": {
+      "title": "No measures yet",
+      "message": "{{name}}'s watch has not sent any measure yet."
+    },
+    "a11y": {
+      "heart": "Heart rate: {{value}} BPM",
+      "ring": "{{value}}, {{percent}} of their goal",
+      "dayChart": "{{metric}} today, {{status}}",
+      "barsChart": "Sleep duration over the last 7 nights",
+      "row": "{{metric}}: {{value}}, {{status}}",
+      "gauge": "{{summary}}. {{hint}}",
+      "nightMode": "Watch night mode",
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "bpm": "BPM",
+    "demo": "Demo"
   },
   "healthConsent": {
     "title": "Track {{name}}'s health?",
@@ -817,8 +860,8 @@
     "percent": "%",
     "steps": "steps",
     "minutes": "{{count}} min",
-    "durationHm": "{{h}} h {{m}} min",
-    "durationH": "{{h}} h"
+    "durationHm": "{{h}}h {{m}}",
+    "durationH": "{{h}}h"
   },
   "settings": {
     "title": "Settings",

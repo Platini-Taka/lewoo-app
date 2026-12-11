@@ -25,6 +25,7 @@ export type {
 } from './types';
 export {
   HealthAlertsView,
+  HealthComponentsGallery,
   HealthConsentView,
   HealthHomeView,
   type HealthAlertsViewProps,

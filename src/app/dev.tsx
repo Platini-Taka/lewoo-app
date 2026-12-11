@@ -56,6 +56,13 @@ function DevMenuScreen() {
             subtitle={t('dev.catalog.description')}
             leading={<Icon name="grid-outline" color="primary" />}
             onPress={() => router.push('/catalog')}
+            divider
+          />
+          <ListRow
+            title={t('healthGallery.title')}
+            subtitle={t('healthGallery.description')}
+            leading={<Icon name="fitness-outline" color="primary" />}
+            onPress={() => router.push('/health-components')}
           />
         </Card>
 

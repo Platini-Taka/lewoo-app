@@ -66,6 +66,9 @@
     },
     "testMatch": [
       "<rootDir>/src/**/*.test.ts?(x)"
+    ],
+    "setupFiles": [
+      "<rootDir>/src/test/jestSetup.ts"
     ]
   }
 }

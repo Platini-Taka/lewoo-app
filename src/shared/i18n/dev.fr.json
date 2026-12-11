@@ -125,5 +125,13 @@
   },
   "devHints": {
     "smsCode": "Simulation (développement uniquement) : le code valide est {{code}}."
+  },
+  "healthGallery": {
+    "title": "Composants santé",
+    "description": "Chaque composant santé avec les données de Nathan et de Grâce.",
+    "common": "Communs",
+    "home": "Accueil Santé (assemblage)",
+    "rails": "Réglettes : position du point",
+    "detail": "Détail d'une mesure"
   }
 }

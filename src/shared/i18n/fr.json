@@ -691,7 +691,7 @@
     "statusLabel": {
       "unmeasured": "Non mesuré",
       "heart": {
-        "usual": "Comme d'habitude",
+        "usual": "Habituel",
         "below": "Plus bas que d'habitude",
         "above": "Plus haut que d'habitude"
       },
@@ -732,7 +732,7 @@
     "highlightTitle": "À retenir",
     "aboutTitle": "À propos de cette mesure",
     "highlight": {
-      "heartPeak": "Pic à {{peak}} bpm à la récréation de {{time}}, normal après un effort.",
+      "heartRestingStable": "Rythme au repos stable toute la semaine. Le pic de {{time}}, c'est la récréation.",
       "oxygenAllInRange": "Les {{count}} mesures du jour sont dans sa plage habituelle.",
       "temperatureRecessSun": "Légère hausse vers {{time}}, après la récréation au soleil. Elle est revenue dans ses habitudes.",
       "sleepEarlier": "{{name}} s'est couché {{minutes}} plus tôt que d'habitude."
@@ -765,7 +765,50 @@
         "bedtime": "coucher moyen",
         "wakeups": "réveils par nuit"
       }
-    }
+    },
+    "statusAtWrist": "{{status}} · au poignet",
+    "seeDay": "Voir la journée",
+    "seeActivity": "Voir l'activité",
+    "safety": {
+      "inZone": "En sécurité · {{zone}} · {{ago}}",
+      "atPlace": "{{place}} · {{ago}}",
+      "offline": "Montre hors ligne depuis {{time}}",
+      "battery": "Batterie {{percent}}",
+      "hint": "Ouvre la position de {{name}}"
+    },
+    "alertsOffShort": "Alertes santé désactivées",
+    "adjust": "Régler",
+    "setAlerts": "Régler les alertes santé",
+    "otherMetrics": "Autres mesures",
+    "period": {
+      "day": "Jour",
+      "week": "Semaine",
+      "month": "Mois",
+      "sixMonths": "6 mois",
+      "soon": "Pas encore de données sur cette période."
+    },
+    "rangeLegend": "Sa plage (30 derniers jours)",
+    "unmeasuredDetail": {
+      "title": "{{metric}} : non mesuré",
+      "message": "La montre de {{name}} ne mesure pas cette donnée. Aucune valeur n'est affichée."
+    },
+    "noData": {
+      "title": "Pas encore de mesures",
+      "message": "La montre de {{name}} n'a encore envoyé aucune mesure."
+    },
+    "a11y": {
+      "heart": "Rythme cardiaque : {{value}} BPM",
+      "ring": "{{value}}, {{percent}} de son objectif",
+      "dayChart": "{{metric}} de la journée, {{status}}",
+      "barsChart": "Durée de sommeil des 7 dernières nuits",
+      "row": "{{metric}} : {{value}}, {{status}}",
+      "gauge": "{{summary}}. {{hint}}",
+      "nightMode": "Mode nuit de la montre",
+      "notifications": "Notifications",
+      "settings": "Paramètres"
+    },
+    "bpm": "BPM",
+    "demo": "Démo"
   },
   "healthConsent": {
     "title": "Suivre la santé de {{name}} ?",

@@ -2,7 +2,7 @@
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
-const DOMAINS = ['auth', 'watches', 'location', 'geofences', 'alerts', 'contacts', 'chat', 'access'];
+const DOMAINS = ['auth', 'watches', 'location', 'geofences', 'alerts', 'contacts', 'chat', 'access', 'health'];
 
 // A domain's internals (anything below features/<domain>/) are private: import its index.ts.
 const deepFeatureImport = {
