@@ -13,3 +13,4 @@ export {
   type AppPlatform,
   type PlatformTokens,
 } from './platform';
+export { healthColors, metricColors, type MetricKey } from './health';

@@ -666,7 +666,106 @@
     "alertsRow": "Alertes santé",
     "alertsOff": "Désactivées",
     "alertsOn_one": "{{count}} alerte activée",
-    "alertsOn_other": "{{count}} alertes activées"
+    "alertsOn_other": "{{count}} alertes activées",
+    "hero": {
+      "heartUsual": "Son cœur bat comme d'habitude",
+      "heartPeak": "Pic à {{peak}} bpm à la récréation de {{time}}, normal après un effort. Sa plage : {{min}} à {{max}}.",
+      "activityGoal": "{{percent}} % de son objectif",
+      "activityStale": "Données jusqu'à {{time}}. Rechargez sa montre."
+    },
+    "summary": {
+      "inRange": "{{count}} sur {{total}} dans ses habitudes",
+      "inRangeHint": "Comparé à ses 30 derniers jours",
+      "toWatch_one": "{{count}} mesure à surveiller",
+      "toWatch_other": "{{count}} mesures à surveiller",
+      "watchMetrics": "Sa montre : {{metrics}}",
+      "compatibleWatches": "Voir les montres compatibles"
+    },
+    "subtitle": {
+      "lastMeasure": "Dernière mesure",
+      "spo2": "SpO2, dernière mesure",
+      "wrist": "Au poignet",
+      "lastNight": "Nuit dernière",
+      "today": "Aujourd'hui"
+    },
+    "statusLabel": {
+      "unmeasured": "Non mesuré",
+      "heart": {
+        "usual": "Comme d'habitude",
+        "below": "Plus bas que d'habitude",
+        "above": "Plus haut que d'habitude"
+      },
+      "oxygen": {
+        "usual": "Habituel",
+        "below": "Plus bas que d'habitude",
+        "above": "Plus haut que d'habitude"
+      },
+      "temperature": {
+        "usual": "Habituelle",
+        "below": "Plus basse que d'habitude",
+        "above": "Plus haute que d'habitude"
+      },
+      "sleep": {
+        "usual": "Bonne nuit",
+        "below": "Plus courte que d'habitude",
+        "above": "Plus longue que d'habitude"
+      },
+      "activity": {
+        "usual": "Dans ses habitudes",
+        "below": "Moins que d'habitude",
+        "above": "Plus que d'habitude"
+      }
+    },
+    "goalPercent": "{{percent}} % de l'objectif",
+    "usualRange": "Sa plage : {{min}} à {{max}}",
+    "measuredLegend": "{{time}} · fiabilité {{reliability}}",
+    "reliability": {
+      "good": "bonne",
+      "medium": "moyenne",
+      "low": "faible"
+    },
+    "sleepWindow": "Couché {{from}} · levé {{to}}",
+    "nightMode": {
+      "title": "Mode nuit de la montre",
+      "text": "Réseau coupé de {{from}} à {{to}}, la montre mesure toujours le sommeil"
+    },
+    "highlightTitle": "À retenir",
+    "aboutTitle": "À propos de cette mesure",
+    "highlight": {
+      "heartPeak": "Pic à {{peak}} bpm à la récréation de {{time}}, normal après un effort.",
+      "oxygenAllInRange": "Les {{count}} mesures du jour sont dans sa plage habituelle.",
+      "temperatureRecessSun": "Légère hausse vers {{time}}, après la récréation au soleil. Elle est revenue dans ses habitudes.",
+      "sleepEarlier": "{{name}} s'est couché {{minutes}} plus tôt que d'habitude."
+    },
+    "about": {
+      "heart": "Le rythme monte naturellement quand {{name}} court ou joue. Une montre mal serrée peut fausser la mesure.",
+      "oxygen": "La montre mesure toutes les heures, quand {{name}} est immobile. Le mouvement et le froid peuvent fausser la mesure.",
+      "temperature": "Au poignet, la température est souvent plus basse que celle du corps et varie avec le soleil ou l'effort. En cas de doute, prenez sa température avec un thermomètre.",
+      "sleep": "Estimé à partir des mouvements : une lecture calme au lit peut compter comme du sommeil.",
+      "activity": "Les pas sont comptés par la montre au poignet. Un trajet en voiture ou à moto peut en ajouter quelques-uns."
+    },
+    "stats": {
+      "heart": {
+        "resting": "au repos",
+        "highestRecess": "le plus haut, à la récréation",
+        "lowestNight": "le plus bas, la nuit"
+      },
+      "oxygen": {
+        "average": "moyenne du jour",
+        "lowest": "le plus bas",
+        "count": "mesures aujourd'hui"
+      },
+      "temperature": {
+        "average": "moyenne du jour",
+        "highest": "la plus haute",
+        "interval": "entre deux mesures"
+      },
+      "sleep": {
+        "average": "moyenne sur 7 nuits",
+        "bedtime": "coucher moyen",
+        "wakeups": "réveils par nuit"
+      }
+    }
   },
   "healthConsent": {
     "title": "Suivre la santé de {{name}} ?",
@@ -715,7 +814,11 @@
   "units": {
     "bpm": "bpm",
     "celsius": "°C",
-    "percent": "%"
+    "percent": "%",
+    "steps": "pas",
+    "minutes": "{{count}} min",
+    "durationHm": "{{h}} h {{m}}",
+    "durationH": "{{h}} h"
   },
   "settings": {
     "title": "Paramètres",

@@ -21,7 +21,7 @@ import {
   momSession,
 } from './family';
 import { buildActivities } from './activity';
-import { HEALTH_DATA_POLICY, buildHealthConsents } from './health';
+import { HEALTH_DATA_POLICY, buildGraceHealth, buildHealthConsents, buildNathanHealth } from './health';
 import { PLACES } from './places';
 import { daysBefore, iso, minutesBefore } from './time';
 import type { MockDb } from './types';
@@ -54,6 +54,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
       healthConsents: [],
       healthAlertSettings: [],
       healthDataPolicy: { ...HEALTH_DATA_POLICY },
+      healthReadings: [],
     };
   }
 
@@ -74,6 +75,7 @@ export function buildScenario(scenario: ScenarioName, now: Date = new Date()): M
     healthConsents: buildHealthConsents(now),
     healthAlertSettings: [],
     healthDataPolicy: { ...HEALTH_DATA_POLICY },
+    healthReadings: [buildNathanHealth(now), buildGraceHealth(now)],
   };
 
   switch (scenario) {

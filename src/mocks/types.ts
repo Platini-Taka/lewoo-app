@@ -5,6 +5,7 @@ import type { Message } from '@/features/chat';
 import type { Contact } from '@/features/contacts';
 import type { Geofence } from '@/features/geofences';
 import type { HealthAlertSettings, HealthConsent, HealthDataPolicy } from '@/features/health';
+import type { HealthReadings } from '@/features/health/types';
 import type { Position, Trip } from '@/features/location';
 import type { Watch, WatchActivity } from '@/features/watches';
 
@@ -32,4 +33,6 @@ export interface MockDb {
   /** Health alerts saved by the parent (none: the defaults, all off). */
   healthAlertSettings: HealthAlertSettings[];
   healthDataPolicy: HealthDataPolicy;
+  /** Latest health measures reported by each watch (simulated, "Demo" badge). */
+  healthReadings: HealthReadings[];
 }

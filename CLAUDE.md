@@ -30,7 +30,7 @@ src/
 │  ├─ ui/        Button, Card, Badge, Chip, Toggle, Field, ListRow, SegmentedControl, Avatar, EmptyState, ErrorState
 │  ├─ map/       AppMap.tsx (interface unique), AppMap.placeholder.tsx (dessin), types.ts (Coordinate, Marker, Circle, Route)
 │  ├─ motion/    FadeIn, SlideUp, PressScale, Pulse : aujourd'hui sans effet, ils affichent seulement leur contenu
-│  ├─ theme/     colors.ts, typography.ts, spacing.ts, platform.ts
+│  ├─ theme/     colors.ts, typography.ts, spacing.ts, platform.ts, health.ts (couleurs des écrans santé, thème clair)
 │  ├─ i18n/      fr.json, en.json, index.ts (français par défaut, langue détectée avec expo-localization)
 │  └─ lib/       dates, distances, formatage, wrapper expo-secure-store
 ├─ mocks/        données simulées + scenarios.ts (normal, sos, offline, lowBattery)
@@ -75,6 +75,7 @@ src/
 npm install @tanstack/react-query zustand zod react-hook-form @hookform/resolvers i18next react-i18next
 npx expo install expo-localization expo-secure-store expo-font @expo-google-fonts/plus-jakarta-sans
 npx expo install react-native-svg   # anneau d'activité (accord de l'utilisateur, étape 5)
+npx expo install expo-linear-gradient   # écrans santé (accord de l'utilisateur, étape santé 1)
 ```
 Plus ce qui est déjà dans le projet généré, `@expo/vector-icons` (jeu d'icônes imposé, absent du modèle SDK 58) et l'outillage ESLint installé par `npx expo lint` (eslint, eslint-config-expo).
 

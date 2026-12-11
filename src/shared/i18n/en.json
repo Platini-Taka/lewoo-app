@@ -666,7 +666,106 @@
     "alertsRow": "Health alerts",
     "alertsOff": "Off",
     "alertsOn_one": "{{count}} alert on",
-    "alertsOn_other": "{{count}} alerts on"
+    "alertsOn_other": "{{count}} alerts on",
+    "hero": {
+      "heartUsual": "Their heart is beating as usual",
+      "heartPeak": "Peak of {{peak}} bpm at the {{time}} break, normal after exercise. Usual range: {{min}} to {{max}}.",
+      "activityGoal": "{{percent}}% of their goal",
+      "activityStale": "Data up to {{time}}. Charge their watch."
+    },
+    "summary": {
+      "inRange": "{{count}} of {{total}} within their usual range",
+      "inRangeHint": "Compared with their last 30 days",
+      "toWatch_one": "{{count}} measure to keep an eye on",
+      "toWatch_other": "{{count}} measures to keep an eye on",
+      "watchMetrics": "Their watch: {{metrics}}",
+      "compatibleWatches": "See compatible watches"
+    },
+    "subtitle": {
+      "lastMeasure": "Last measure",
+      "spo2": "SpO2, last measure",
+      "wrist": "On the wrist",
+      "lastNight": "Last night",
+      "today": "Today"
+    },
+    "statusLabel": {
+      "unmeasured": "Not measured",
+      "heart": {
+        "usual": "As usual",
+        "below": "Lower than usual",
+        "above": "Higher than usual"
+      },
+      "oxygen": {
+        "usual": "Usual",
+        "below": "Lower than usual",
+        "above": "Higher than usual"
+      },
+      "temperature": {
+        "usual": "Usual",
+        "below": "Lower than usual",
+        "above": "Higher than usual"
+      },
+      "sleep": {
+        "usual": "Good night",
+        "below": "Shorter than usual",
+        "above": "Longer than usual"
+      },
+      "activity": {
+        "usual": "Within their usual range",
+        "below": "Less than usual",
+        "above": "More than usual"
+      }
+    },
+    "goalPercent": "{{percent}}% of the goal",
+    "usualRange": "Usual range: {{min}} to {{max}}",
+    "measuredLegend": "{{time}} · reliability {{reliability}}",
+    "reliability": {
+      "good": "good",
+      "medium": "medium",
+      "low": "low"
+    },
+    "sleepWindow": "In bed {{from}} · up {{to}}",
+    "nightMode": {
+      "title": "Watch night mode",
+      "text": "Network off from {{from}} to {{to}}, the watch still measures sleep"
+    },
+    "highlightTitle": "Key point",
+    "aboutTitle": "About this measure",
+    "highlight": {
+      "heartPeak": "Peak of {{peak}} bpm at the {{time}} break, normal after exercise.",
+      "oxygenAllInRange": "All {{count}} measures today are within their usual range.",
+      "temperatureRecessSun": "Slight rise around {{time}}, after break time in the sun. It is back within their usual range.",
+      "sleepEarlier": "{{name}} went to bed {{minutes}} earlier than usual."
+    },
+    "about": {
+      "heart": "Heart rate rises naturally when {{name}} runs or plays. A loose watch can distort the measure.",
+      "oxygen": "The watch measures every hour, when {{name}} is still. Movement and cold can distort the measure.",
+      "temperature": "On the wrist, temperature is often lower than body temperature and varies with sun or effort. If in doubt, take their temperature with a thermometer.",
+      "sleep": "Estimated from movement: reading quietly in bed can count as sleep.",
+      "activity": "Steps are counted by the watch on the wrist. A car or motorbike ride can add a few."
+    },
+    "stats": {
+      "heart": {
+        "resting": "at rest",
+        "highestRecess": "highest, at break time",
+        "lowestNight": "lowest, at night"
+      },
+      "oxygen": {
+        "average": "daily average",
+        "lowest": "lowest",
+        "count": "measures today"
+      },
+      "temperature": {
+        "average": "daily average",
+        "highest": "highest",
+        "interval": "between two measures"
+      },
+      "sleep": {
+        "average": "average over 7 nights",
+        "bedtime": "average bedtime",
+        "wakeups": "wake-ups per night"
+      }
+    }
   },
   "healthConsent": {
     "title": "Track {{name}}'s health?",
@@ -715,7 +814,11 @@
   "units": {
     "bpm": "bpm",
     "celsius": "°C",
-    "percent": "%"
+    "percent": "%",
+    "steps": "steps",
+    "minutes": "{{count}} min",
+    "durationHm": "{{h}} h {{m}} min",
+    "durationH": "{{h}} h"
   },
   "settings": {
     "title": "Settings",
