@@ -16,6 +16,8 @@ export const healthColors = {
   surface: '#FFFFFF',
   page: '#F7F7FB',
   brand: '#4F46E5',
+  /** Text on a light indigo background (chosen channel). */
+  brandDark: '#3730A3',
   /** Status "usual". */
   ok: '#08765A',
   /** Status "to watch". */

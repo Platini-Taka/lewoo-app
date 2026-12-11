@@ -6,6 +6,8 @@ export const geofenceSchema = z.object({
   id: idSchema,
   watchId: idSchema,
   name: z.string().trim().min(1).max(30),
+  /** What the place is, when known: lets texts say "à l'école" / "à la maison". */
+  kind: z.enum(['home', 'school', 'other']).optional(),
   center: latLngSchema,
   /** Radius in metres. Minimum: watch.capabilities.minGeofenceRadiusM (checked in rules.ts). */
   radiusM: z.number().positive(),

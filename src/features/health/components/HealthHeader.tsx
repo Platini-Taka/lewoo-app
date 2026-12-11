@@ -94,9 +94,14 @@ export function SafetyLine({
   } else if (position) {
     const here = position;
     const zone = zones.find((item) => item.enabled && isInsideCircle(here, item.center, item.radiusM));
-    text = zone
-      ? t('health.safety.inZone', { zone: zone.name, ago: ago(here.recordedAt) })
-      : t('health.safety.atPlace', { place: here.placeLabel, ago: ago(here.recordedAt) });
+    const at = here.recordedAt;
+    text = !zone
+      ? t('health.safety.atPlace', { place: here.placeLabel, ago: ago(at) })
+      : zone.kind === 'home'
+        ? t('health.safety.atHome', { ago: ago(at) })
+        : zone.kind === 'school'
+          ? t('health.safety.atSchool', { ago: ago(at) })
+          : t('health.safety.inZone', { zone: zone.name, ago: ago(at) });
   } else {
     text = ago(watch.lastSeenAt);
   }
@@ -109,6 +114,7 @@ export function SafetyLine({
       accessibilityRole="button"
       accessibilityLabel={`${text}. ${battery}`}
       accessibilityHint={t('health.safety.hint', { name: watch.childName })}
+      hitSlop={10}
       style={({ pressed }) => [styles.safety, pressed ? styles.pressed : null]}
     >
       <View style={[styles.safetyDot, offline ? styles.offlineDot : styles.safeDot]} />
@@ -158,7 +164,7 @@ const styles = StyleSheet.create({
     borderColor: healthColors.surface,
     backgroundColor: metricColors.heart.strong,
   },
-  safety: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+  safety: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 24 },
   safetyDot: { width: 8, height: 8, borderRadius: 4, borderWidth: 0 },
   safeDot: {
     backgroundColor: healthColors.safeDot,

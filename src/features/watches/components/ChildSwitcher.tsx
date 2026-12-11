@@ -75,10 +75,10 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: 4,
     padding: 3,
-    borderRadius: 24,
+    borderRadius: 21,
     backgroundColor: withAlpha(healthColors.shadow, 0.06),
   },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingLeft: 5, paddingRight: 14, borderRadius: 20 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 36, paddingLeft: 4, paddingRight: 14, borderRadius: 18 },
   pillActive: {
     backgroundColor: healthColors.surface,
     shadowColor: healthColors.shadow,

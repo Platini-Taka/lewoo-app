@@ -208,7 +208,7 @@ describe('health components: rows, chips, header', () => {
       </>,
     );
     expect(screen.getByText('7 h 45')).toBeTruthy();
-    expect(screen.getByText("Plus courte que d'habitude")).toBeTruthy();
+    expect(screen.getByText('Plus courte que d’habitude')).toBeTruthy();
     expect(screen.getByText('Non mesuré')).toBeTruthy();
     expect(screen.queryByText(/bpm/)).toBeNull();
   });
@@ -249,9 +249,10 @@ describe('HealthComponentsGallery (developer menu)', () => {
   it('shows the components with the data of Nathan and Grâce', async () => {
     setMockScenario('normal');
     await renderWithProviders(<HealthComponentsGallery />);
-    expect(await screen.findByText("Son cœur bat comme d'habitude")).toBeTruthy();
+    expect(await screen.findByText('Son cœur bat comme d’habitude')).toBeTruthy();
     expect(await screen.findByText('54 % de son objectif')).toBeTruthy();
     expect(screen.getByText('4 sur 4 dans ses habitudes')).toBeTruthy();
     expect(screen.getByText('1 mesure à surveiller')).toBeTruthy();
+    expect(await screen.findByText(/^En sécurité à l’école · /)).toBeTruthy();
   });
 });

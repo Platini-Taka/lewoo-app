@@ -774,7 +774,9 @@
       "atPlace": "{{place}} · {{ago}}",
       "offline": "Watch offline since {{time}}",
       "battery": "Battery {{percent}}",
-      "hint": "Opens {{name}}'s position"
+      "hint": "Opens {{name}}'s position",
+      "atSchool": "Safe at school · {{ago}}",
+      "atHome": "Safe at home · {{ago}}"
     },
     "alertsOffShort": "Health alerts off",
     "adjust": "Set up",
@@ -848,11 +850,12 @@
       "hint": "When a measure drops below your threshold"
     },
     "notMeasured": "{{name}}'s watch does not measure this.",
-    "threshold": "Threshold you choose ({{unit}})",
     "channels": "Receive by",
     "notification": "Notification",
     "sms": "SMS",
-    "save": "Save"
+    "save": "Save",
+    "thresholdLabel": "Threshold you choose",
+    "thresholdA11y": "Threshold for {{title}}, in {{unit}}"
   },
   "units": {
     "bpm": "bpm",

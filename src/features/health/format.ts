@@ -8,7 +8,7 @@ import type { I18nText, Metric, MetricStat, MetricUnit } from './types';
 /** "6 240", "36,7" (fr) or "6,240", "36.7" (en). Keeps the decimals the value has. */
 export function formatNumber(value: number, language: string): string {
   const [whole = '0', decimals] = String(Math.abs(value)).split('.');
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, language === 'fr' ? ' ' : ',');
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, language === 'fr' ? '\u00A0' : ',');
   const sign = value < 0 ? '-' : '';
   if (!decimals) return `${sign}${grouped}`;
   return `${sign}${grouped}${language === 'fr' ? ',' : '.'}${decimals}`;

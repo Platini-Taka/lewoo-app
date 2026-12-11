@@ -9,6 +9,7 @@ import { useAppStore } from '@/store';
 import { HealthAlertsView } from '../components/HealthAlertsView';
 import { HealthConsentView } from '../components/HealthConsentView';
 import { HealthHomeView } from '../components/HealthHomeView';
+import { MetricDetailView } from '../components/MetricDetailView';
 import { healthRepository } from '../repository';
 import { healthAlertsFormSchema, parseThreshold } from '../schemas';
 
@@ -19,6 +20,11 @@ const homeProps = {
   onAddWatch: jest.fn(),
   onEnableTracking: jest.fn(),
   onOpenAlerts: jest.fn(),
+  onOpenPosition: jest.fn(),
+  onOpenOffline: jest.fn(),
+  onOpenMetric: jest.fn(),
+  onOpenActivity: jest.fn(),
+  onOpenWatches: jest.fn(),
 };
 
 describe('health repository', () => {
@@ -64,14 +70,42 @@ describe('health alerts form schema', () => {
 });
 
 describe('HealthHomeView', () => {
-  it('consent given: what the watch measures and the health alerts row', async () => {
+  it('Nathan: heart hero, 4 sur 4, one row per measure with its value, Demo badge and note', async () => {
     setMockScenario('normal');
+    useAppStore.setState({ selectedWatchId: NATHAN_WATCH_ID });
     const onOpenAlerts = jest.fn();
-    await renderWithProviders(<HealthHomeView {...homeProps} onOpenAlerts={onOpenAlerts} />);
-    expect(await screen.findByText('Suivi de la santé activé pour Nathan')).toBeTruthy();
+    const onOpenMetric = jest.fn();
+    await renderWithProviders(<HealthHomeView {...homeProps} onOpenAlerts={onOpenAlerts} onOpenMetric={onOpenMetric} />);
+    expect(await screen.findByText('Son cœur bat comme d’habitude')).toBeTruthy();
+    expect(screen.getByLabelText('Rythme cardiaque : 88 BPM')).toBeTruthy();
+    expect(screen.getByText('4 sur 4 dans ses habitudes')).toBeTruthy();
+    expect(screen.getByText('98 %')).toBeTruthy();
+    expect(screen.getByText('36,7 °C')).toBeTruthy();
+    expect(screen.getByText('Habituelle · au poignet')).toBeTruthy();
+    expect(screen.getByText('6\u00A0240 pas')).toBeTruthy();
+    expect(screen.getByText('78 % de l’objectif')).toBeTruthy();
+    expect(screen.getByText('9 h 10')).toBeTruthy();
+    expect(screen.getByText('Démo')).toBeTruthy();
     expect(screen.getByText('Mesures indicatives, pas un avis médical.')).toBeTruthy();
-    await fireEvent.press(await screen.findByRole('button', { name: /Alertes santé/ }));
+    expect(screen.queryByText('Non mesuré')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: /^Oxygène/ }));
+    expect(onOpenMetric).toHaveBeenCalledWith('oxygen');
+    await fireEvent.press(await screen.findByRole('button', { name: /Alertes santé désactivées/ }));
     expect(onOpenAlerts).toHaveBeenCalled();
+  });
+
+  it('Grâce: activity ring, short night to watch, heart / oxygen / temperature never show a value', async () => {
+    setMockScenario('normal');
+    useAppStore.setState({ selectedWatchId: GRACE_WATCH_ID });
+    await renderWithProviders(<HealthHomeView {...homeProps} />);
+    expect(await screen.findByText('54 % de son objectif')).toBeTruthy();
+    expect(screen.getByText('1 mesure à surveiller')).toBeTruthy();
+    expect(screen.getByText('Plus courte que d’habitude')).toBeTruthy();
+    expect(screen.getByText('7 h 45')).toBeTruthy();
+    expect(screen.getAllByText('Non mesuré')).toHaveLength(3);
+    expect(screen.queryByText(/bpm/i)).toBeNull();
+    expect(screen.queryByText(/°C/)).toBeNull();
+    expect(screen.getByText('Montre hors ligne depuis 14 h 12')).toBeTruthy();
   });
 
   it('no consent: only an invitation, no data', async () => {
@@ -82,6 +116,42 @@ describe('HealthHomeView', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Activer le suivi de la santé' }));
     expect(onEnableTracking).toHaveBeenCalled();
     expect(screen.queryByText('Alertes santé')).toBeNull();
+  });
+});
+
+describe('MetricDetailView', () => {
+  const detailProps = { onBack: jest.fn(), onOpenMetric: jest.fn(), onOpenAlerts: jest.fn() };
+
+  it('Nathan, heart: big value, status, usual range, key point, stats and note', async () => {
+    setMockScenario('normal');
+    useAppStore.setState({ selectedWatchId: NATHAN_WATCH_ID });
+    const onOpenMetric = jest.fn();
+    await renderWithProviders(<MetricDetailView metric="heart" {...detailProps} onOpenMetric={onOpenMetric} />);
+    expect(await screen.findByText('Sa plage : 82 à 95')).toBeTruthy();
+    expect(screen.getByText('Habituel')).toBeTruthy();
+    expect(screen.getByText('Rythme au repos stable toute la semaine. Le pic de 12 h 30, c’est la récréation.')).toBeTruthy();
+    expect(screen.getByText('le plus haut, à la récréation')).toBeTruthy();
+    expect(screen.getByText('Démo')).toBeTruthy();
+    expect(screen.getByText('Mesures indicatives, pas un avis médical.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: /Sommeil/ }));
+    expect(onOpenMetric).toHaveBeenCalledWith('sleep');
+  });
+
+  it('Nathan, sleep: night mode switch, no health alerts button', async () => {
+    setMockScenario('normal');
+    useAppStore.setState({ selectedWatchId: NATHAN_WATCH_ID });
+    await renderWithProviders(<MetricDetailView metric="sleep" {...detailProps} />);
+    expect(await screen.findByText('Sa plage : 8 h 30 à 9 h 30')).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Mode nuit de la montre' })).toBeTruthy();
+    expect(screen.queryByText('Régler les alertes santé')).toBeNull();
+  });
+
+  it('Grâce, heart: not measured, no value', async () => {
+    setMockScenario('normal');
+    useAppStore.setState({ selectedWatchId: GRACE_WATCH_ID });
+    await renderWithProviders(<MetricDetailView metric="heart" {...detailProps} />);
+    expect(await screen.findByText('Cœur : non mesuré')).toBeTruthy();
+    expect(screen.queryByText(/bpm/i)).toBeNull();
   });
 });
 
@@ -127,7 +197,7 @@ describe('HealthAlertsView', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Enregistrer' }));
     expect(await screen.findByText('Entrez votre seuil.')).toBeTruthy();
 
-    await fireEvent.changeText(screen.getByLabelText('Seuil choisi par vous (bpm)'), '130');
+    await fireEvent.changeText(screen.getByLabelText('Seuil pour Rythme cardiaque élevé, en bpm'), '130');
     await fireEvent.press(screen.getByRole('button', { name: 'Enregistrer' }));
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
     await expect(healthRepository.getAlertSettings(NATHAN_WATCH_ID)).resolves.toMatchObject({
@@ -141,6 +211,6 @@ describe('HealthAlertsView', () => {
     await renderWithProviders(<HealthAlertsView watchId={GRACE_WATCH_ID} onBack={jest.fn()} onSaved={jest.fn()} />);
     expect(await screen.findByRole('switch', { name: 'Rythme cardiaque élevé' })).toBeDisabled();
     expect(screen.getAllByText('La montre de Grâce ne mesure pas cette valeur.')).toHaveLength(3);
-    expect(screen.queryByLabelText('Seuil choisi par vous (bpm)')).toBeNull();
+    expect(screen.queryByLabelText('Seuil pour Rythme cardiaque élevé, en bpm')).toBeNull();
   });
 });

@@ -14,6 +14,11 @@ export default function HealthScreen() {
       onAddWatch={() => router.push('/watch/my-watches')}
       onEnableTracking={() => router.push('/health-consent')}
       onOpenAlerts={() => router.push('/health/alerts')}
+      onOpenPosition={() => router.navigate('/position')}
+      onOpenOffline={() => router.push('/watch/offline')}
+      onOpenMetric={(metric) => router.push({ pathname: '/health/[metric]', params: { metric } })}
+      onOpenActivity={() => router.push('/watch/activity')}
+      onOpenWatches={() => router.push('/watch/my-watches')}
     />
   );
 }

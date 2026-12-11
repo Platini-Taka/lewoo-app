@@ -28,7 +28,10 @@ export {
   HealthComponentsGallery,
   HealthConsentView,
   HealthHomeView,
+  MetricDetailView,
+  type DetailMetric,
   type HealthAlertsViewProps,
   type HealthConsentViewProps,
   type HealthHomeViewProps,
+  type MetricDetailViewProps,
 } from './components';

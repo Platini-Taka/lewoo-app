@@ -658,7 +658,7 @@
     },
     "invite": {
       "title": "Suivre la santé de {{name}} ?",
-      "message": "Activez le suivi pour voir son activité, son sommeil et, si sa montre le permet, son cœur, son oxygène et sa température. Rien n'est affiché sans votre accord.",
+      "message": "Activez le suivi pour voir son activité, son sommeil et, si sa montre le permet, son cœur, son oxygène et sa température. Rien n’est affiché sans votre accord.",
       "action": "Activer le suivi de la santé"
     },
     "trackingOn": "Suivi de la santé activé pour {{name}}",
@@ -668,10 +668,10 @@
     "alertsOn_one": "{{count}} alerte activée",
     "alertsOn_other": "{{count}} alertes activées",
     "hero": {
-      "heartUsual": "Son cœur bat comme d'habitude",
+      "heartUsual": "Son cœur bat comme d’habitude",
       "heartPeak": "Pic à {{peak}} bpm à la récréation de {{time}}, normal après un effort. Sa plage : {{min}} à {{max}}.",
       "activityGoal": "{{percent}} % de son objectif",
-      "activityStale": "Données jusqu'à {{time}}. Rechargez sa montre."
+      "activityStale": "Données jusqu’à {{time}}. Rechargez sa montre."
     },
     "summary": {
       "inRange": "{{count}} sur {{total}} dans ses habitudes",
@@ -686,37 +686,37 @@
       "spo2": "SpO2, dernière mesure",
       "wrist": "Au poignet",
       "lastNight": "Nuit dernière",
-      "today": "Aujourd'hui"
+      "today": "Aujourd’hui"
     },
     "statusLabel": {
       "unmeasured": "Non mesuré",
       "heart": {
         "usual": "Habituel",
-        "below": "Plus bas que d'habitude",
-        "above": "Plus haut que d'habitude"
+        "below": "Plus bas que d’habitude",
+        "above": "Plus haut que d’habitude"
       },
       "oxygen": {
         "usual": "Habituel",
-        "below": "Plus bas que d'habitude",
-        "above": "Plus haut que d'habitude"
+        "below": "Plus bas que d’habitude",
+        "above": "Plus haut que d’habitude"
       },
       "temperature": {
         "usual": "Habituelle",
-        "below": "Plus basse que d'habitude",
-        "above": "Plus haute que d'habitude"
+        "below": "Plus basse que d’habitude",
+        "above": "Plus haute que d’habitude"
       },
       "sleep": {
         "usual": "Bonne nuit",
-        "below": "Plus courte que d'habitude",
-        "above": "Plus longue que d'habitude"
+        "below": "Plus courte que d’habitude",
+        "above": "Plus longue que d’habitude"
       },
       "activity": {
         "usual": "Dans ses habitudes",
-        "below": "Moins que d'habitude",
-        "above": "Plus que d'habitude"
+        "below": "Moins que d’habitude",
+        "above": "Plus que d’habitude"
       }
     },
-    "goalPercent": "{{percent}} % de l'objectif",
+    "goalPercent": "{{percent}} % de l’objectif",
     "usualRange": "Sa plage : {{min}} à {{max}}",
     "measuredLegend": "{{time}} · fiabilité {{reliability}}",
     "reliability": {
@@ -732,15 +732,15 @@
     "highlightTitle": "À retenir",
     "aboutTitle": "À propos de cette mesure",
     "highlight": {
-      "heartRestingStable": "Rythme au repos stable toute la semaine. Le pic de {{time}}, c'est la récréation.",
+      "heartRestingStable": "Rythme au repos stable toute la semaine. Le pic de {{time}}, c’est la récréation.",
       "oxygenAllInRange": "Les {{count}} mesures du jour sont dans sa plage habituelle.",
       "temperatureRecessSun": "Légère hausse vers {{time}}, après la récréation au soleil. Elle est revenue dans ses habitudes.",
-      "sleepEarlier": "{{name}} s'est couché {{minutes}} plus tôt que d'habitude."
+      "sleepEarlier": "{{name}} s’est couché {{minutes}} plus tôt que d’habitude."
     },
     "about": {
       "heart": "Le rythme monte naturellement quand {{name}} court ou joue. Une montre mal serrée peut fausser la mesure.",
       "oxygen": "La montre mesure toutes les heures, quand {{name}} est immobile. Le mouvement et le froid peuvent fausser la mesure.",
-      "temperature": "Au poignet, la température est souvent plus basse que celle du corps et varie avec le soleil ou l'effort. En cas de doute, prenez sa température avec un thermomètre.",
+      "temperature": "Au poignet, la température est souvent plus basse que celle du corps et varie avec le soleil ou l’effort. En cas de doute, prenez sa température avec un thermomètre.",
       "sleep": "Estimé à partir des mouvements : une lecture calme au lit peut compter comme du sommeil.",
       "activity": "Les pas sont comptés par la montre au poignet. Un trajet en voiture ou à moto peut en ajouter quelques-uns."
     },
@@ -753,7 +753,7 @@
       "oxygen": {
         "average": "moyenne du jour",
         "lowest": "le plus bas",
-        "count": "mesures aujourd'hui"
+        "count": "mesures aujourd’hui"
       },
       "temperature": {
         "average": "moyenne du jour",
@@ -768,13 +768,15 @@
     },
     "statusAtWrist": "{{status}} · au poignet",
     "seeDay": "Voir la journée",
-    "seeActivity": "Voir l'activité",
+    "seeActivity": "Voir l’activité",
     "safety": {
       "inZone": "En sécurité · {{zone}} · {{ago}}",
       "atPlace": "{{place}} · {{ago}}",
       "offline": "Montre hors ligne depuis {{time}}",
       "battery": "Batterie {{percent}}",
-      "hint": "Ouvre la position de {{name}}"
+      "hint": "Ouvre la position de {{name}}",
+      "atSchool": "En sécurité à l’école · {{ago}}",
+      "atHome": "En sécurité à la maison · {{ago}}"
     },
     "alertsOffShort": "Alertes santé désactivées",
     "adjust": "Régler",
@@ -790,11 +792,11 @@
     "rangeLegend": "Sa plage (30 derniers jours)",
     "unmeasuredDetail": {
       "title": "{{metric}} : non mesuré",
-      "message": "La montre de {{name}} ne mesure pas cette donnée. Aucune valeur n'est affichée."
+      "message": "La montre de {{name}} ne mesure pas cette donnée. Aucune valeur n’est affichée."
     },
     "noData": {
       "title": "Pas encore de mesures",
-      "message": "La montre de {{name}} n'a encore envoyé aucune mesure."
+      "message": "La montre de {{name}} n’a encore envoyé aucune mesure."
     },
     "a11y": {
       "heart": "Rythme cardiaque : {{value}} BPM",
@@ -825,7 +827,7 @@
       "title": "Indicatives",
       "text": "Ces mesures ne remplacent pas un avis médical."
     },
-    "accept": "J'accepte le suivi de la santé de mon enfant, selon la politique de confidentialité.",
+    "accept": "J’accepte le suivi de la santé de mon enfant, selon la politique de confidentialité.",
     "privacyLink": "Lire la politique de confidentialité",
     "activate": "Activer le suivi de la santé",
     "later": "Plus tard",
@@ -848,11 +850,12 @@
       "hint": "Quand une mesure descend sous votre seuil"
     },
     "notMeasured": "La montre de {{name}} ne mesure pas cette valeur.",
-    "threshold": "Seuil choisi par vous ({{unit}})",
     "channels": "Recevoir par",
     "notification": "Notification",
     "sms": "SMS",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "thresholdLabel": "Seuil choisi par vous",
+    "thresholdA11y": "Seuil pour {{title}}, en {{unit}}"
   },
   "units": {
     "bpm": "bpm",

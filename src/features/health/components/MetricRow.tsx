@@ -57,18 +57,18 @@ export function MetricRow({ metric, divider, onPress }: { metric: Metric; divide
         <MetricIcon metric={metric.key} color={colors.ink} />
       </View>
       <View style={styles.texts}>
-        <HealthText size={15} weight="bold">
+        <HealthText size={16} weight="bold">
           {name}
         </HealthText>
         <View style={styles.status}>
           {metric.status !== 'unmeasured' ? <StatusFace status={metric.status} accessibilityLabel={status} /> : null}
-          <HealthText size={12.5} weight="bold" color={statusColor(metric.status)} style={styles.shrink}>
+          <HealthText size={13.5} weight="bold" color={statusColor(metric.status)} style={styles.shrink}>
             {status}
           </HealthText>
         </View>
       </View>
       <View style={styles.end}>
-        <HealthText size={18} weight="extraBold" tracking={-0.2} numberOfLines={1}>
+        <HealthText size={19} weight="extraBold" tracking={-0.2} numberOfLines={1}>
           {value}
         </HealthText>
         {rail}
@@ -87,10 +87,10 @@ export function UnmeasuredRow({ metric, divider }: { metric: Metric; divider: bo
       <View style={[styles.tile, styles.dashed]}>
         <MetricIcon metric={metric.key} size={19} color={healthColors.faint} />
       </View>
-      <HealthText size={15} weight="bold" color={healthColors.unmeasuredName} style={styles.texts}>
+      <HealthText size={16} weight="bold" color={healthColors.unmeasuredName} style={styles.texts}>
         {name}
       </HealthText>
-      <HealthText size={12.5} weight="semiBold" color={healthColors.muted}>
+      <HealthText size={13.5} weight="semiBold" color={healthColors.muted}>
         {status}
       </HealthText>
     </View>
@@ -98,13 +98,13 @@ export function UnmeasuredRow({ metric, divider }: { metric: Metric; divider: bo
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10 },
   divider: { borderBottomWidth: 1, borderBottomColor: healthColors.line },
   pressed: { opacity: 0.7 },
-  tile: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tile: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   dashed: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: healthColors.unmeasuredBorder },
-  texts: { flex: 1, minWidth: 0, gap: 1 },
+  texts: { flex: 1, minWidth: 0, gap: 4 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   shrink: { flexShrink: 1 },
-  end: { alignItems: 'flex-end', gap: 5 },
+  end: { alignItems: 'flex-end', gap: 7 },
 });

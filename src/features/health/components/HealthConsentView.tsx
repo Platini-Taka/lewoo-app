@@ -1,10 +1,11 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { MissingWatchState, useWatch } from '@/features/watches';
 import { useErrorText } from '@/shared/i18n';
-import { colors, radius, spacing } from '@/shared/theme';
+import { colors, healthColors, metricColors, spacing } from '@/shared/theme';
 import {
   AppText,
   Button,
@@ -20,6 +21,7 @@ import {
 } from '@/shared/ui';
 
 import { useSetHealthConsent } from '../hooks';
+import { HealthText } from './HealthUi';
 
 export interface HealthConsentViewProps {
   watchId: string | undefined;
@@ -87,7 +89,7 @@ export function HealthConsentView({ watchId, onDone, onOpenPrivacy, onBack }: He
       }
     >
       <View style={styles.hero}>
-        <Icon name="heart-outline" size={40} color="primary" />
+        <Ionicons name="heart" size={40} color={metricColors.heart.strong} accessible={false} />
       </View>
       <ScreenHeading title={t('healthConsent.title', { name: watch.data.childName })} subtitle={t('healthConsent.intro')} />
 
@@ -95,15 +97,15 @@ export function HealthConsentView({ watchId, onDone, onOpenPrivacy, onBack }: He
         {POINTS.map((point) => (
           <View key={point.key} style={styles.point} accessible>
             <View style={styles.pointIcon}>
-              <Icon name={point.icon} size={20} color="primary" />
+              <Icon name={point.icon} size={18} color="primary" />
             </View>
             <View style={styles.flex}>
-              <AppText variant="bodyStrong" color="text">
+              <HealthText size={15} weight="bold">
                 {t(`healthConsent.${point.key}.title`)}
-              </AppText>
-              <AppText variant="caption" color="textSecondary">
+              </HealthText>
+              <HealthText size={13} color={healthColors.muted} lineHeight={18}>
                 {t(`healthConsent.${point.key}.text`)}
-              </AppText>
+              </HealthText>
             </View>
           </View>
         ))}
@@ -131,17 +133,28 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.primaryLight,
+    backgroundColor: metricColors.heart.soft,
   },
-  points: { gap: spacing.md },
+  points: {
+    gap: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    backgroundColor: healthColors.surface,
+    shadowColor: healthColors.shadow,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
+  },
   point: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   pointIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.md,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.primaryLight,
   },
   flex: { flex: 1 },
   footer: { gap: spacing.sm },
